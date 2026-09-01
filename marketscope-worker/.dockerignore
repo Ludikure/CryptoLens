@@ -1,4 +1,5 @@
-# Keep the build context tiny. The Dockerfile only needs package*.json, src/, server/.
+# Keep the build context tiny. The Dockerfile needs package*.json, src/, server/, plus test/ and
+# scripts/ for the in-image test gate (3 MB + 0.2 MB).
 # Everything below would either bloat the context (the 2.2GB dump, the 1GB db) or is
 # rebuilt inside the image.
 
@@ -18,8 +19,6 @@ models/
 # Training / analysis / local junk not needed at runtime
 ml-training
 csv_exports*
-test
-scripts
 *.csv
 .git
 .DS_Store

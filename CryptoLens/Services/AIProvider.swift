@@ -45,11 +45,10 @@ enum AIProviderType: String, Codable, CaseIterable, Identifiable {
             ("gemini-2.5-flash", "Gemini 2.5 Flash (fast)"),
         ]
         case .deepseek: return [
-            // R1 is the reasoning-tuned model — exposes a `reasoning_content` field with its
-            // thinking, then a final answer. Strong fit for our rule-based prompt at ~6x cheaper
-            // than Sonnet 4.6.
-            ("deepseek-reasoner", "DeepSeek R1 (reasoning, cheap)"),
-            ("deepseek-chat", "DeepSeek V3 (general purpose)"),
+            // V4 (2026). Both think by default and expose `reasoning_content`; the worker
+            // allowlists exactly these two and routes any older persisted pick to v4-pro.
+            ("deepseek-v4-pro", "DeepSeek V4 Pro (reasoning)"),
+            ("deepseek-v4-flash", "DeepSeek V4 Flash (fast, cheap)"),
         ]
         }
     }

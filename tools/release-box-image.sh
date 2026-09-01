@@ -108,7 +108,7 @@ echo "== build on the box: $image"
   baked=\$(sudo -n docker run --rm --entrypoint sh '$image' -c 'echo \$GIT_SHA');
   [ \"\$baked\" = '$sha' ] || { echo \"smoke FAILED: image reports \$baked\" >&2; exit 1; };
   echo \"   built, GIT_SHA=\${baked:0:12}\";
-  echo '== local images on the box (nothing prunes these):';
+  echo '== local images on the box (older -local builds are pruned after a verified deploy):';
   sudo -n docker image ls marketscope --format '   {{.Repository}}:{{.Tag}}  {{.Size}}  {{.CreatedSince}}'"
 
 if [[ $deploy -eq 0 ]]; then
@@ -130,6 +130,19 @@ sleep 5
 served="$(health_build)"
 if [[ "$served" == "$sha" ]]; then
   echo "== live: $HEALTH_URL serves ${served:0:12}"
+  # Prune older local builds now that the new one is verified live. Keep TWO: the image just
+  # deployed and the one it replaced (the instant rollback target). ~250 MB each and nothing
+  # else on the box removes them (2026-08-28d). An image a container still holds is left alone.
+  "${SSH[@]}" bash -s -- "$short" "${before:0:12}" <<'EOF' || echo "   (prune skipped: $?)"
+set -u
+cur="$1-local"; prev="$2-local"
+for t in $(sudo -n docker image ls marketscope --format '{{.Tag}}' | grep -- '-local$'); do
+  if [ "$t" = "$cur" ] || [ "$t" = "$prev" ]; then continue; fi
+  if sudo -n docker image rm "marketscope:$t" >/dev/null 2>&1; then echo "   pruned marketscope:$t"; else echo "   kept marketscope:$t (in use)"; fi
+done
+echo "== local images on the box now:"
+sudo -n docker image ls marketscope --format '   {{.Repository}}:{{.Tag}}  {{.Size}}  {{.CreatedSince}}'
+EOF
 else
   echo "WARNING: $HEALTH_URL serves '${served:0:12}' (expected $short) — check the tunnel/app" >&2
   exit 1

@@ -65,7 +65,7 @@ Auth gate at `index.ts:158` routes through D1 validation for every endpoint EXCE
 
 | Path | Method | Auth | Purpose |
 |---|---|---|---|
-| `/` `/health` | GET | none | Liveness check |
+| `/` `/health` | GET | none | Liveness + remote diagnostics: `build` (GIT_SHA), `providers` (key presence), `liquidations` collector state, and since 2026-09-01 `snapshots.{oi,depth}` freshness of the two cron-written snapshot series (newest BTCUSDT row; `healthy` = under 45 min). `?probe=finnhub` / `?probe=liquidations` run live diagnostics on the box |
 | `/register` | POST | X-App-ID only (IP rate-limited 3/24h) | Issue auth token for a new device; idempotent for existing device_id with valid token |
 | `/pending-setups` | POST/GET | required | Register conditional setups for entry-zone touch monitoring |
 | `/watchlist` | POST | required | Set symbols to monitor + ML thresholds (symbols are sanitized + uppercased) |
@@ -598,16 +598,46 @@ remains:
 
 ## ⏰ Dated action items
 
-- **2026-09-03 — drop `ICXUSDT` and `STORJUSDT` from `ARCHIVE_CRYPTO`** (`marketscope-worker/src/index.ts`).
-  Binance delists them that day (surfaced by the exchange-announcements feed, 2026-08-23; ICX also
-  carries a Monitoring Tag). After the delist the cron burns a slot per minute per symbol fetching
-  candles that never update and scoring stale prices — fault-isolated, so nothing breaks, it just
-  runs quietly wrong. Leave them in until the date so the archive captures the final tape.
-  **Do NOT remove them from `csv_exports_v14` or any future training set** — see the note below.
+- None open. (The 2026-09-03 ICX/STORJ delist is handled in code: `DELISTED_AT` +
+  `activeArchiveCrypto()` in `marketscope-worker/src/index.ts` drop them from the live pass at
+  03:00 UTC that day automatically. They stay in `ARCHIVE_CRYPTO` and in every training set.)
 
 ## Recent Architectural Decisions
 
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
+
+### 2026-09-01 — Maintenance pass: delist gate, DeepSeek V4, the image now runs its own tests, image pruning, snapshot health
+
+User: *"what can we improve in the app?"* then *"fix what is necessary."* The necessary set, each
+verified against the live box (`/health` on `587f3367`, cron 200, liquidation feed at 118k
+messages) before touching anything:
+
+- **ICX/STORJ delist is now automatic.** `DELISTED_AT` + `activeArchiveCrypto(nowMs)` filter the
+  symbol pass at 2026-09-03 03:00 UTC (Binance's standard hour). Nothing to remember on the day,
+  the archive captures the final tape, training keeps both symbols. Pinned by
+  `test/archive-delist.test.ts` on both sides of the instant.
+- **DeepSeek allowlist was dead.** Both copies (`callLLM` and the legacy `/analyze` branch) named
+  `deepseek-reasoner`/`deepseek-chat`; the published model table lists only `deepseek-v4-pro`,
+  `deepseek-v4-flash` (and a vision preview). One module constant now, default v4-pro,
+  `max_tokens` 16000 because the 2026-08-28 pilot showed reasoning draws the cap down (documented
+  max 384K), and an empty-content 200 is logged as the reasoning-ate-the-cap signature. iOS picker
+  updated; a stale persisted pick falls back to the default rather than 400ing.
+- **The Dockerfile runs `npm test` in the build stage.** Closes the gap the 2026-08-28d entry
+  stated: the release script ran the suite on arm64 while the image built amd64, and vitest is
+  pruned from the runtime image. `.dockerignore` now admits `test/` (3 MB) and `scripts/` (which
+  `fwd-span.test.ts` reads). `export-envelope.test.ts` self-skips without its gitignored data.
+- **`tools/release-box-image.sh` prunes older `-local` images** after the deploy is verified live,
+  keeping the current and the previous (rollback) tags. Images a container still holds are left.
+- **`/health.snapshots`** reports `oi_snapshots` / `depth_snapshots` freshness from the newest
+  BTCUSDT row (an index seek; a table-wide MAX would scan ~500k rows every 30s healthcheck).
+  These were the "probably fine" series the 2026-08-22f entry flagged as deserving the same
+  surface the liquidation collector got.
+
+Also committed the stray one-line `llm_selection_run.py` change (Sonnet cap 300 → 600) with its
+comment corrected. Deliberately NOT done, because they are decisions or features rather than
+fixes: reconciling the scanner's 1 ATR @ 5R with the analysis's stop/target geometry (a
+pre-declared test), feeding paper positions into the journal's attribution, the auto-analysis
+model-pref sync, the crash-model feature prune and tail-shape features.
 
 ### 2026-08-28h — Paper trader shipped: MarketScope signal → simulated order → real Coinbase book
 

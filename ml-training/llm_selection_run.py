@@ -50,9 +50,10 @@ def call(judge, system, user):
                 'messages': [{'role': 'system', 'content': system}, {'role': 'user', 'content': user}]}
         headers = {'Authorization': f'Bearer {key}', 'Content-Type': 'application/json'}
     else:
-        # 300, not 200: Sonnet wrote reasons past the 12-word ask and 1 of 3 pilot rows was cut
-        # off mid-JSON. A truncated row is lost data, not a judgment.
-        body = {'model': j['model'], 'max_tokens': 300, 'system': system,
+        # 600: Sonnet writes reasons past the 12-word ask — at a 200 cap 1 of 3 pilot rows was cut
+        # off mid-JSON, so the cap carries generous headroom. A truncated row is lost data, not a
+        # judgment.
+        body = {'model': j['model'], 'max_tokens': 600, 'system': system,
                 'messages': [{'role': 'user', 'content': user}]}
         headers = {'x-api-key': key, 'anthropic-version': '2023-06-01', 'Content-Type': 'application/json'}
     req = urllib.request.Request(j['url'], data=json.dumps(body).encode(), headers=headers, method='POST')

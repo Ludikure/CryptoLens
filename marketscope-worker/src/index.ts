@@ -156,7 +156,16 @@ const ALLOWED_MODELS = ['claude-sonnet-5', 'claude-sonnet-4-6', 'claude-opus-4-8
 // non-default `temperature`/`top_p`/`top_k` with a 400. They use adaptive thinking + the `effort`
 // knob instead. (Sonnet 4.6 / Opus 4.6 / Haiku 4.5 still accept the legacy budget_tokens path.)
 const EFFORT_MODELS = new Set(['claude-sonnet-5', 'claude-opus-4-7', 'claude-opus-4-8']);
-const DEEPSEEK_MODELS = ['deepseek-reasoner', 'deepseek-chat'];
+// DeepSeek V4 (2026): the API serves `deepseek-v4-pro` / `deepseek-v4-flash`; the old
+// `deepseek-reasoner` / `deepseek-chat` names are no longer in the published model table (checked
+// 2026-09-01). Both V4 models think by default (effort high) and return the chain-of-thought in
+// `reasoning_content` beside `content`. The 2026-08-28 pilot showed reasoning DRAWS DOWN
+// max_tokens (a 200-token cap returned empty content), so the cap leaves room for it (documented
+// maximum is 384K). An unknown model falls back to the default — that is what keeps a stale
+// persisted pick on the phone routing to a live model instead of 400ing.
+const DEEPSEEK_MODELS = ['deepseek-v4-pro', 'deepseek-v4-flash'];
+const DEEPSEEK_DEFAULT = 'deepseek-v4-pro';
+const DEEPSEEK_MAX_TOKENS = 16000;
 const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-pro'];
 
 // Single multi-provider LLM call. Routes to Claude / Gemini / DeepSeek (model allowlisted per
@@ -174,15 +183,18 @@ async function callLLM(env: Env, opts: { provider?: string; model?: string; syst
 
   if (provider === 'deepseek') {
     if (!env.DEEPSEEK_API_KEY) return { ok: false, status: 503, error: 'DeepSeek not configured' };
-    const model = DEEPSEEK_MODELS.includes(opts.model ?? '') ? opts.model! : 'deepseek-reasoner';
+    const model = DEEPSEEK_MODELS.includes(opts.model ?? '') ? opts.model! : DEEPSEEK_DEFAULT;
     const resp = await fetch('https://api.deepseek.com/v1/chat/completions', {
       method: 'POST',
       headers: { 'Authorization': `Bearer ${env.DEEPSEEK_API_KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ model, max_tokens: 8000, temperature: 0, messages: [{ role: 'system', content: opts.system }, { role: 'user', content: opts.prompt }] }),
+      body: JSON.stringify({ model, max_tokens: DEEPSEEK_MAX_TOKENS, temperature: 0, messages: [{ role: 'system', content: opts.system }, { role: 'user', content: opts.prompt }] }),
     });
     if (!resp.ok) return httpErr(resp.status);
     const r = await resp.json() as any;
-    return { ok: true, text: r?.choices?.[0]?.message?.content || '', model };
+    const text = r?.choices?.[0]?.message?.content || '';
+    // A 200 with empty `content` is the reasoning-ate-the-cap signature, not a quiet model.
+    if (!text) console.warn(`[deepseek] ${model} returned empty content (finish_reason=${r?.choices?.[0]?.finish_reason ?? '?'})`);
+    return { ok: true, text, model };
   }
 
   if (provider === 'gemini') {
@@ -967,6 +979,10 @@ export default {
       // actual failure was a socket that opened and then delivered nothing, forever.
       let liquidations: any = null;
       try { liquidations = (globalThis as any).__marketscopeLiqStatus?.() ?? null; } catch { /* never fail /health */ }
+      // OI + depth snapshot freshness (see snapshotHealth). `healthy:false` with a recent `latest`
+      // means the cron's symbol pass stopped writing them; `latest:null` means the table is missing.
+      let snapshots: any = null;
+      try { snapshots = await snapshotHealth(env); } catch { /* never fail /health */ }
       // `/health?probe=finnhub` does ONE live market-status ping and returns the upstream HTTP
       // status (cached 60s) — so "key present but badge still red" is diagnosable in one curl:
       //   403 = market-status is a premium endpoint (free-tier key) · 401 = bad key · 429 = rate limit.
@@ -1000,7 +1016,7 @@ export default {
         }
         return json({ status: 'ok', build, finnhub: probe });
       }
-      return json({ status: 'ok', build, providers, ...(liquidations ? { liquidations } : {}) });
+      return json({ status: 'ok', build, providers, ...(liquidations ? { liquidations } : {}), ...(snapshots ? { snapshots } : {}) });
     }
 
     // Dead-man's-switch for the cron pipeline. Public (no auth) so an external uptime
@@ -1160,12 +1176,11 @@ export default {
         const provider = body.provider || 'claude';
 
         if (provider === 'deepseek') {
-          // DeepSeek (OpenAI-compatible API). Models: deepseek-reasoner (R1) + deepseek-chat (V3).
-          // R1 returns a `reasoning_content` field with its thinking, then `content` with the
+          // DeepSeek (OpenAI-compatible API). Same allowlist + default as callLLM (module scope).
+          // The model returns `reasoning_content` with its thinking, then `content` with the
           // final answer — we keep only `content` and normalize to Claude's response shape.
           if (!env.DEEPSEEK_API_KEY) return json({ error: 'DeepSeek not configured' }, 503);
-          const DEEPSEEK_MODELS = ['deepseek-reasoner', 'deepseek-chat'];
-          const model = DEEPSEEK_MODELS.includes(body.model) ? body.model : 'deepseek-reasoner';
+          const model = DEEPSEEK_MODELS.includes(body.model) ? body.model : DEEPSEEK_DEFAULT;
 
           const resp = await fetch('https://api.deepseek.com/v1/chat/completions', {
             method: 'POST',
@@ -1175,7 +1190,7 @@ export default {
             },
             body: JSON.stringify({
               model,
-              max_tokens: 8000,  // R1's reasoning + answer can be long
+              max_tokens: DEEPSEEK_MAX_TOKENS,  // reasoning draws down the cap — see DEEPSEEK_MODELS
               temperature: 0,
               messages: [
                 { role: 'system', content: body.system },
@@ -3432,6 +3447,44 @@ const ARCHIVE_CRYPTO = [
   'ARBUSDT', 'SUIUSDT', 'PENDLEUSDT', 'SEIUSDT', 'TIAUSDT', 'JUPUSDT', 'PEPEUSDT',
 ];
 
+// Binance delists these at 2026-09-03 03:00 UTC (exchange-announcements feed, 2026-08-23; 03:00 is
+// Binance's standard delist hour). They STAY in ARCHIVE_CRYPTO so the archive captures the final
+// tape, and leave the live pass automatically at that instant — after it, a slot per minute per
+// symbol would fetch candles that never update and score a stale price (fault-isolated, quietly
+// wrong). Training KEEPS them: the dataset's first non-survivors (CLAUDE.md 2026-08-23c).
+const DELISTED_AT: Record<string, number> = {
+  ICXUSDT: Date.UTC(2026, 8, 3, 3),
+  STORJUSDT: Date.UTC(2026, 8, 3, 3),
+};
+export function activeArchiveCrypto(nowMs: number = Date.now()): string[] {
+  return ARCHIVE_CRYPTO.filter(s => !(s in DELISTED_AT) || nowMs < DELISTED_AT[s]);
+}
+
+// Freshness of the two cron-written snapshot series (oi_snapshots / depth_snapshots) for /health.
+// They had no health surface — the same "cron-driven over the working REST path, probably fine"
+// assumption that hid a dead liquidation collector for six weeks (2026-08-22f). Judged on the
+// newest BTCUSDT row: BTC is always in ARCHIVE_CRYPTO, and the (symbol, timestamp) PK makes this
+// an index seek where a table-wide MAX would scan ~500k rows on every 30s container healthcheck.
+// Cadence is ~20 min per symbol, so 45 min of silence is a stall, not a gap. Never throws — a
+// missing table (fresh box; the cron creates them lazily) reports `latest: null`.
+export const SNAPSHOT_STALE_SEC = 45 * 60;
+export function snapshotVerdict(latestSec: number | null, nowSec: number): { latest: number | null; ageSec: number | null; healthy: boolean } {
+  if (latestSec == null || !Number.isFinite(latestSec)) return { latest: null, ageSec: null, healthy: false };
+  const ageSec = Math.max(0, nowSec - latestSec);
+  return { latest: latestSec, ageSec, healthy: ageSec <= SNAPSHOT_STALE_SEC };
+}
+async function snapshotHealth(env: Env): Promise<Record<string, ReturnType<typeof snapshotVerdict>>> {
+  const nowSec = Math.floor(Date.now() / 1000);
+  const out: Record<string, ReturnType<typeof snapshotVerdict>> = {};
+  for (const [name, table] of [['oi', 'oi_snapshots'], ['depth', 'depth_snapshots']] as const) {
+    try {
+      const row = await env.DB.prepare(`SELECT MAX(timestamp) AS t FROM ${table} WHERE symbol = 'BTCUSDT'`).first() as any;
+      const t = row?.t; out[name] = snapshotVerdict(typeof t === 'number' ? t : null, nowSec);
+    } catch { out[name] = snapshotVerdict(null, nowSec); }
+  }
+  return out;
+}
+
 const ML_THRESHOLD = 0.65;            // on the CALIBRATED scale (2026-08-21, was 0.70): the live curve's
                                       // 60-70 band realizes ~66% and the honest PAV map only exceeds 70 at
                                       // raw >= ~79, which made 0.70 pass only a few bars a month. 0.65 looks
@@ -3622,7 +3675,7 @@ async function checkAllDeviceScores(env: Env) {
 
   const watchlistSymbols = new Set<string>();
   for (const list of watchlistsByDevice.values()) for (const s of list) watchlistSymbols.add(s);
-  const allSymbols = [...new Set([...watchlistSymbols, ...ARCHIVE_CRYPTO])];
+  const allSymbols = [...new Set([...watchlistSymbols, ...activeArchiveCrypto()])];
 
   const predictions = await computeSymbolPredictions(env, allSymbols);
 
