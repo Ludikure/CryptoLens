@@ -103,6 +103,44 @@ distribution of next-swing / prior-leg size, vs a shuffled-returns null (L8).
 3. Battery 3: no level class REAL. F1 ≈ 50-70% — he is right that a lower-timeframe close is weak
    evidence. F4 has no mode at 1.0 beyond the shuffled null.
 
-## RESULT
+## RESULT — Battery 1 (entry signals): none SUPPORTED
+
+`cred_signals.py`, as pre-declared. Standard trade (2 ATR / 3R / 72h, net), excess over the matched
+control; CIs by the wider cluster bootstrap (calendar week every time); Holm across 24.
+
+| signal | LONG n · excess [95% CI] · half-yrs | SHORT n · excess [95% CI] · half-yrs | verdict |
+|---|---|---|---|
+| S1 SFP | 10,198 · −0.007 [−0.076, +0.063] · 6/13 | 9,691 · +0.003 [−0.063, +0.071] · 6/13 | inconclusive both |
+| S2 CDC reclaim | 8,403 · −0.028 [−0.088, +0.038] · 4/13 | 7,322 · +0.011 [−0.058, +0.085] · 9/13 | inconclusive both |
+| S3 flip retest (limit) | 15,777 · −0.009 [−0.076, +0.065] · 5/13 | 16,622 · +0.018 [−0.060, +0.095] · 7/13 | inconclusive both |
+| S4 MSB→OTE (limit) | 9,356 · −0.024 [−0.104, +0.060] · 5/13 | 9,042 · **−0.083** [−0.159, −0.009] · 3/13 | SHORT **NOT SUPPORTED** |
+| S5 TK cross | 1,164 · **+0.108** [−0.028, +0.243] · 9/12 · p 0.055 | 1,677 · +0.061 [−0.066, +0.191] · 7/12 | inconclusive both |
+| S6 Kumo breakout | 4,823 · +0.019 [−0.063, +0.105] · 7/13 | 5,599 · +0.007 [−0.075, +0.098] · 6/13 | inconclusive both |
+| S7 RSI 30/70 | 3,829 · −0.034 [−0.125, +0.065] · 5/13 | 3,917 · **−0.071** [−0.149, +0.018] · 3/13 | SHORT **NOT SUPPORTED** |
+| S8 RSI 50 held | 8,895 · **+0.057** [−0.018, +0.134] · **13/13** · p 0.070 | 9,070 · +0.026 [−0.059, +0.114] · 7/13 | inconclusive both |
+| S9 RSI failure swing | 2,387 · +0.008 · 9/13 | 2,372 · −0.065 [−0.161, +0.033] · 4/13 | inconclusive both |
+| S10 RSI trendline | 8,754 · −0.020 · 4/13 | 9,286 · +0.020 · 10/13 | inconclusive both |
+| S11 candle reversal | 7,605 · −0.056 [−0.139, +0.030] · **2/13** | 6,374 · −0.065 [−0.143, +0.024] · 3/13 | inconclusive both (negative) |
+| S12 breakout with trend | 2,561 · −0.023 · 5/10 | 3,924 · −0.053 · 3/11 | inconclusive both |
+
+Every Holm p = 1.000. Sanity gate passed (matched control vs take-all: LONG −0.030 vs −0.043, SHORT
++0.011 vs +0.013). Raw net R per trade sits between −0.13 and +0.11R; most of every raw effect is
+the momentum state the control removes.
+
+- **The trapped-trader reversals (S1 SFP, S2 CDC) are indistinguishable from an equally strong
+  bar** — the one prediction I was unsure of came back null.
+- **Two leads, both below every bar:** the Ichimoku TK cross above the cloud (LONG +0.11R over
+  matched bars, 1,164 events, p 0.055 before correction) and RSI crossing above 50 and holding
+  (LONG +0.057R, positive in **all 13 half-years**, p 0.070). After Holm across 24, neither is close.
+- **Reversal candles after a trend and RSI 70/30 lose** relative to matched bars on both sides
+  (2-5 of 13 half-years) — "buy the reversal pattern" underperforms simply being in that state.
+- S12b (breakouts AGAINST the trend, secondary): LONG −0.037R net, SHORT +0.014R — no fade edge
+  either.
+
+## RESULT — Battery 2 (management)
+
+*(not yet run)*
+
+## RESULT — Battery 3 (levels and facts)
 
 *(not yet run)*
