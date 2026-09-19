@@ -137,9 +137,35 @@ the momentum state the control removes.
 - S12b (breakouts AGAINST the trend, secondary): LONG −0.037R net, SHORT +0.014R — no fade edge
   either.
 
-## RESULT — Battery 2 (management)
+## RESULT — Battery 2 (management): nothing clears the bar; two near-misses on LONG
 
-*(not yet run)*
+`cred_management.py`, as pre-declared. Startup checks passed: the custom HOLD reproduces `_payoff`
+exactly for every symbol/side/geometry; time-stop, tighten and close-stop equal a bar-by-bar
+reference on 800 sampled trades. App geometry, the envelope's tradable entries, net R, Δ vs HOLD:
+
+| policy | LONG (n 34,322, HOLD −0.0070) | SHORT (n 46,588, HOLD −0.0044) |
+|---|---|---|
+| M1 time stop 12h (< +0.5R) | +0.001 [−0.050, +0.049] · 9/13 | −0.004 [−0.042, +0.034] · 8/13 |
+| M2 take profit at 90% | −0.003 [−0.005, −0.000] · 7/13 | −0.001 · 8/13 |
+| M3 interim level → break-even | +0.009 [−0.015, +0.031] · 10/13 | +0.005 · 10/13 |
+| **M4 trail under swings, no target** | **+0.030** [+0.008, +0.051] · **12/13** · Holm **0.060** | +0.033 [−0.014, +0.084] · 8/13 |
+| **M5 stop only on a 4H close** | **+0.019** [+0.010, +0.029] · 8/13 · Holm 0.000 | −0.012 [−0.030, +0.005] · 7/13 |
+| **M6 the tracker's 6h tighten (live)** | −0.004 [−0.015, +0.007] · 8/13 | +0.001 [−0.012, +0.013] · 8/13 |
+| LIVE full rule (half-off + BE + tighten), secondary | −0.008 · 7/13 | +0.005 · 7/13 |
+
+Verdicts: **no policy is HELPS or HURTS**. The two near-misses, both LONG only:
+
+- **M4 trailing, no target** passes magnitude, CI and consistency (12/13) but fails Holm. Its p sat
+  within Monte Carlo error of the line, so per the standing rule it was re-estimated over 20 seeds:
+  seed-median Holm **0.060** (clears 0.05 in 5 of 20). INCONCLUSIVE, leaning positive — and at the
+  3R geometry (secondary) +0.050R [+0.023, +0.082], 12/13. Consistent with [[strategy-variance-harvest]]:
+  on LONG, letting winners run beats capping them. SHORT is not significant.
+- **M5 stop on the 4H close** is statistically real (Holm 0.000 at every seed) but +0.019R is under
+  the +0.02R bar and 8/13 is under 70% — **below materiality by the pre-declared rule**, and it
+  loses on SHORT (−0.012R). Wicks through a LONG stop partly recover; short-side wicks do not.
+- **The tracker's 6-hour tighten rule is immaterial** (−0.004 / +0.001) — the second live rule
+  measured today, and the second to do nothing to expectancy.
+
 
 ## RESULT — Battery 3 (levels and facts)
 
