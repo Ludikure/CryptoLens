@@ -37,7 +37,7 @@ from typing import Literal
 import numpy as np
 import pandas as pd
 
-MODULE_VERSION = '1.1.0'   # 1.1.0: entry_mode='limit' (per-row resting limit price)
+MODULE_VERSION = '1.2.0'   # 1.1.0: entry_mode='limit' · 1.2.0: be_trigger_r / be_partial (break-even stop)
 Anchor = Literal['legacy_open', 'bar_close']
 Entry = Literal['pullback', 'market', 'market_with_slippage', 'limit']
 
@@ -87,6 +87,13 @@ class PayoffParams:
     # Arm B: enter at market this many path bars after the signal, to separate the LEVEL from the
     # DELAY. Applies to market modes only.
     delay_bars: int = 0
+    # BREAK-EVEN MANAGEMENT (1.2.0; docs/research/break-even-stop.md). None = the stop never moves,
+    # which is every result published before 1.2.0. With a trigger, once price has travelled
+    # `be_trigger_r` x risk in favour the stop moves to the entry price, LIVE FROM THE NEXT BAR (an
+    # hourly bar cannot order its own high and low). `be_partial` of the position is closed AT the
+    # trigger price when it arms (0 = none; the box's tracker uses 0.5 at 1R).
+    be_trigger_r: float | None = None
+    be_partial: float = 0.0
 
 
 def _first_true(mask: np.ndarray, never: int) -> np.ndarray:
@@ -342,6 +349,29 @@ def simulate(
     lost = (si < never) & ~won
     r = np.where(won, R, np.where(lost, -1.0, np.clip(to_r, -1.0, R)))
 
+    armed = np.zeros(len(r), bool)
+    be_exit = np.zeros(len(r), bool)
+    if p.be_trigger_r is not None:
+        if not (0 < p.be_trigger_r < R):
+            raise ValueError(f'be_trigger_r must sit between 0 and the target ({R:g}R)')
+        trig = entry + sg * p.be_trigger_r * risk
+        bi = _first_true((gh >= trig[:, None]) if side == 'LONG' else (gl <= trig[:, None]), never)
+        # Arms only if the trigger bar comes strictly BEFORE the initial stop's bar (a tie goes to
+        # the stop, the module's standing convention) and before the hold window ends.
+        armed = (bi < si) & (bi < never)
+        k = np.arange(gh.shape[1])[None, :]
+        after = k > bi[:, None]                                  # break-even stop live from bi+1
+        back = ((gl <= entry[:, None]) if side == 'LONG' else (gh >= entry[:, None])) & after
+        bei = _first_true(back, never)
+        # After arming: target first -> R; break-even first -> 0; neither -> timeout close, which
+        # cannot sit below entry (the break-even stop would have fired), so the clip floor is 0.
+        rest = np.where(qi < bei, R, np.where(bei < never, 0.0, np.clip(to_r, 0.0, R)))
+        # The target can be reached IN the trigger bar (qi == bi): that is a win for the remainder.
+        rest = np.where(qi <= bi, R, rest)
+        managed = p.be_partial * p.be_trigger_r + (1.0 - p.be_partial) * rest
+        r = np.where(armed, managed, r)
+        be_exit = armed & (bei < qi) & (bei < never) & ~(qi <= bi)
+
     # Fees are charged in R, so they scale with how wide the stop is in percent terms. The floor
     # stops a near-zero ATR from producing an unbounded fee.
     fee_r = p.fee_pct / np.clip(apct * p.stop_atr, 0.05, None)
@@ -352,6 +382,9 @@ def simulate(
         'oppR': np.where(filled, r - fee_r, 0.0),
         'fillR': np.where(filled, r - fee_r, np.nan),
     })
+    if p.be_trigger_r is not None:
+        out['armed'] = armed.astype(np.int8)          # reached the trigger before the initial stop
+        out['be_exit'] = be_exit.astype(np.int8)      # the remainder left at break-even
     prov.nan_counts = {c: int(out[c].isna().sum()) for c in ('oppR', 'fillR')}
     return out, prov
 
