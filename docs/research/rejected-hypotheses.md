@@ -5,6 +5,22 @@ re-proposing anything** — "did we try X?" lives here. Methodology for all of t
 [[edge-methodology]]. When something here gets revived and works, move it to its own note
 and link back.
 
+## Forward liquidation heatmap (Coinglass-style, from OI deltas) — REJECTED 2026-09-19
+[[liquidation-heatmap-forward]], pre-declared `1e0541a`. Forward map = OI increases attributed to
+the prevailing price, spread over 10/25/50/100x (40/30/20/10), clusters removed when price trades
+through them; graded on the box's OWN observed liquidations, 10 symbols, 2026-08-23 → 09-19,
+113,718 events, within visited buckets only (liq $ per hour spent).
+```
+forward map HOT vs COLD          2.23x [1.77, 2.68]  39/40 symbol-weeks   <- looks strong
+SAME map pasted on another coin  2.05x [1.66, 2.50]  40/40                <- kills it
+where the two disagree, own map  1.08x [0.61, 1.78]  16/38                <- coin flip
+prior-7d-extreme rule (1 line)   2.75x [1.76, 4.70]  39/40                <- beats the model
+50/50 long-short split           2.23x  (identical - long_percent adds nothing)
+tiers alone: 25x 2.24 | 50x 1.89 | 10x 1.71 | 100x 1.33
+```
+The model knows the distance profile (positions liquidate at 1/leverage from recent price), not
+where THIS coin's positions sit. The observed map + the 7d-extreme rule carry the whole effect.
+
 ## CryptoCred's TA rules — entries, management, level quality — REJECTED 2026-09-19
 [[cryptocred-battery]], pre-declared `25a6137`, 24 symbols, 4H, 2020 → 2026-06, Holm per battery.
 ```
