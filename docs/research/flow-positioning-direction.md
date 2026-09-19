@@ -1,0 +1,166 @@
+# Pre-declared: do spot flow and derivatives positioning predict BTC direction (4h / 24h / 72h)?
+
+**Status: PRE-DECLARATION. Written and committed before any number in the RESULT section was
+computed. Nothing below may change after the first result is seen; any later change is labelled
+post-hoc.**
+
+Related: [[untested-four]] (T3: conditional direction FAILED), [[cascade-exhaustion]],
+[[liquidation-features]], [[whale-trap-validation]], [[edge-direction-primitive]],
+[[edge-methodology]], [[rejected-hypotheses]].
+
+## The hypothesis (user specification, 2026-09-19, verbatim in intent)
+
+Public spot-trading and derivatives-positioning data improve predictions of BTC returns over the
+next 4, 24 and 72 hours beyond a baseline using only price, volume and volatility.
+
+- **H1 spot-supported continuation** — a rise with unusually strong aggressive spot buying across
+  exchanges is followed by more positive returns than a comparable rise without it.
+- **H2 leverage-driven fragility** — a rise with unusually rapid OI growth, high funding and weak
+  spot buying is followed by lower returns and more downside than a comparable spot-supported rise.
+- **H3 post-liquidation recovery** — after a sharp decline, a large OI reduction with fading
+  aggressive selling is followed by stronger returns than a comparable decline without them.
+- **H4 persistent selling** — a decline with sustained aggressive spot selling and rising OI is
+  followed by more negative returns than a comparable decline without them.
+- **H5 conditions** — the effects differ by trend/sideways and high/low volatility; any
+  condition-specific rule must improve unseen-data performance.
+
+**Prior evidence, stated so it cannot be forgotten:** direction on clean data has been a coin flip
+in every test this project has run, conditionally included (T3, eight extreme states, none
+survive). This test differs in its INPUTS (multi-exchange aggressive flow, OI in coin units) and
+its HORIZONS (4h is new). The prior is a null.
+
+## Data (all public; availability rules in brackets)
+
+| series | source | granularity | available at |
+|---|---|---|---|
+| spot price, volume, aggressive-buy volume | Binance spot 5m klines (`taker_buy`) | 5m | bar close |
+| spot aggressive buy / sell | Bybit spot trades (`side` = taker side) | tick → 5m | bar close |
+| spot aggressive buy / sell | OKX spot trades (`side` = taker side) | tick → 5m | bar close |
+| perp aggressive buy / sell | Binance USD-M 5m klines (`taker_buy`) | 5m | bar close |
+| open interest, **in BTC** | Binance USD-M metrics `sum_open_interest` | 5m snapshot | **snapshot time + 5 min** (one bar lag) |
+| funding | Binance USD-M settled rate, standardised to **per 8h** (`rate × 8 / interval_h`) | per settlement | settlement time |
+
+OI is used in coin units, so a dollar OI rise caused only by price appreciation is not counted as
+new positioning. OI is read as positioning INTENSITY, never as net long or short.
+
+**Sample:** 2022-11-10 (Bybit spot's first file, the start of the three-exchange sample) →
+2026-09-18. The first 90 days serve only as trailing-statistics warm-up.
+
+- **Development:** 2022-11-10 → 2025-08-31.
+- **Final untouched test (holdout):** 2025-09-01 → end of data. Evaluated ONCE, after every
+  development decision is committed.
+
+## Observation grid and outcome
+
+Predictions are made hourly, at the close of each HH:00 5-minute bar (time *t*). Execution is
+assumed at the close of the NEXT 5-minute bar (*t* + 5m, a one-bar signal-to-execution delay). The
+outcome for horizon *H* ∈ {4h, 24h, 72h} is the Binance spot log return from *t* + 5m to
+*t* + 5m + *H*, divided by the trailing volatility scale σ_H = rv7d(5m) · √(12·H) — a vol-scaled
+return, so one calm and one violent year weigh alike. P(up) targets are sign(raw return) > 0.
+
+## Features — every threshold and scale from TRAILING data only
+
+Trailing z-scores use the hourly-sampled series over the previous **30 days** (funding: **90 days**),
+excluding the current observation.
+
+- **Baseline B (price / volume / volatility):** log returns r1h, r4h, r24h, r72h; realised vol rv24
+  and rv7d (5-minute returns); rv24/rv7d; spot volume z (24h volume, log, trailing z).
+- **F1 spot flow (3 exchanges):** pooled imbalance (Σbuy − Σsell)/(Σbuy + Σsell) over 1h, 4h, 24h,
+  each trailing-z'd; breadth = (#exchanges with 4h-imbalance z > 0 − #exchanges with z < 0) / 3.
+- **F2 perp flow:** Binance perp imbalance over 1h, 4h, 24h, trailing-z'd.
+- **F3 OI:** log change of OI (BTC) over 1h, 4h, 24h, trailing-z'd.
+- **F4 funding:** last settled per-8h rate, level and 90-day trailing z.
+- **Combined C:** B + F1 + F2 + F3 + F4.
+
+## Layer A — does the information exist? (answers the headline hypothesis)
+
+Models, with **no hyperparameter search at all**: L2 logistic regression (C = 1.0) for P(up) and
+ridge regression (α = 1.0) for the vol-scaled return, features standardised on each training fold.
+Seven feature sets per horizon: B, B+F1, B+F2, B+F3, B+F4, C.
+
+**Development walk-forward:** expanding window. Train 2022-11-10 (after warm-up) → fold start;
+validate on 2023-11-01→2024-04-30, 2024-05-01→10-31, 2024-11-01→2025-04-30, 2025-05-01→08-31.
+**Purge:** a training row is dropped if its outcome window (t, t + 5m + H] reaches the fold start.
+
+**Primary metric:** out-of-sample log-loss of P(up), candidate minus baseline B (negative =
+better). Secondary: Brier score, IC (Spearman, prediction vs realised vol-scaled return),
+out-of-sample R² difference, directional accuracy, calibration (decile reliability).
+
+**Uncertainty:** moving-block bootstrap over the hourly series, block = max(48h, 2H), 2,000
+resamples; effective n reported as hours / H.
+
+**Pass on development:** Δlog-loss < 0 in ≥ 3 of 4 folds AND pooled one-sided bootstrap p < 0.05
+after **Holm correction across the 15 tests** (5 candidate sets × 3 horizons). Only sets that pass
+are carried to the holdout, where each must show Δlog-loss < 0 with one-sided p < 0.05 (Holm across
+the carried sets).
+
+## Layer B — the conditional hypotheses H1-H4
+
+Events are ONSETS, so persistent states are not counted many times: a **rise onset** is an hour
+where the 4h move z = r4h / σ_4h first reaches **≥ +1.0** after being below it for the previous 24
+hours; a **decline onset** reaches **≤ −1.0**; a **sharp decline onset** reaches **≤ −1.5**. Each onset
+is then classified by the flow state at that hour (z thresholds fixed now: "unusual/high/large" =
+|z| ≥ 1.0):
+
+| | event set | treated | comparison | predicted sign |
+|---|---|---|---|---|
+| H1 | rise onsets | spot 4h imbalance z ≥ 1 AND breadth ≥ +1/3 | spot 4h imbalance z < 0 | + returns |
+| H2 | rise onsets | OI 4h z ≥ 1 AND funding z ≥ 1 AND spot 4h imbalance z < 0 | spot 4h imbalance z ≥ 1 | − returns, + downside |
+| H3 | sharp-decline onsets | OI 4h z ≤ −1 AND selling fading: spot+perp 1h imbalance > their 4h imbalance | all other sharp-decline onsets | + returns |
+| H4 | decline onsets | spot 24h imbalance z ≤ −1 AND OI 4h z ≥ +1 | all other decline onsets | − returns |
+
+**Contrast:** within the event set, OLS of the forward vol-scaled return on [treated flag, move z,
+rv24/rv7d] — the flag coefficient, so comparable move sizes are compared. **Downside (H2):**
+difference in P(forward return ≤ −1σ_H). Bootstrap over events, blocked by calendar week.
+**Holm across 12 tests** (4 hypotheses × 3 horizons), one-sided in the predicted direction.
+**Pass:** Holm p < 0.05 on development, same sign in ≥ 3 of 4 folds, AND same sign with one-sided
+p < 0.05 on the holdout. **Threshold robustness:** re-run at |z| ≥ 0.5 and ≥ 1.5 — a pass whose sign
+flips at either is reported as a finely tuned threshold and REJECTED.
+
+**H5:** for any H1-H4 contrast, the regime split (trending = |r72h| / σ_72h ≥ 1, else sideways;
+high vol = rv7d above its trailing 180-day median) is estimated on development folds only. A
+condition-specific rule is adopted only if it improves the pooled development out-of-fold contrast,
+and it is then held to the same holdout bar. At most 4 regimes per hypothesis; no other splits.
+
+## Layer C — does it trade?
+
+**One predefined rule** (no search): each hour, signal = +1 if P(up, 24h) > 0.52, −1 if < 0.48,
+else 0. Position = mean of the last 24 hourly signals (each forecast is held for its 24h horizon as
+a 1/24 tranche). Traded as the Binance USDT perpetual at the price 5 minutes after the signal.
+
+**Costs:** 0.07% fee + 0.02% spread/slippage per side on every unit of turnover; funding paid or
+received on the position at each actual settlement. **Comparison:** the identical rule driven by
+baseline B's probabilities; results reported at matched volatility (baseline scaled to the
+candidate's realised volatility), plus exposure, turnover, max drawdown, worst day.
+
+**Pass (holdout only):** candidate net annualised return exceeds baseline's by **≥ 5 percentage
+points** at matched volatility, one-sided block-bootstrap (7-day blocks) p < 0.05, positive in
+≥ 3 of the 4 holdout quarters, still positive after removing the best 5% of days, and the
+candidate's own net return > 0.
+
+## Acceptance (from the specification)
+
+- **Predictive value:** Layer A or Layer B passes on development AND holdout, with uncertainty.
+- **Trading value:** Layer C passes.
+- **Reject or narrow** any hypothesis whose improvement disappears after costs, fails on unseen
+  periods, or needs finely tuned thresholds. **Forward paper trading** (step 12) starts only if
+  Layer C passes; it is not a substitute for the holdout.
+
+## Power, stated before running
+
+About 25,000 hourly predictions in development and 9,000 in the holdout, but they overlap: the
+effective n is about 6,000 / 1,000 / 330 at 4h / 24h / 72h in development. A log-loss gain of
+0.001 (an AUC near 0.52) is at the edge of detectability at 24h and below it at 72h. Layer B's
+onset counts are unknown until the data is built and are reported before any contrast.
+
+## Predictions, recorded before running
+
+1. Layer A: no feature set passes the holdout at 24h or 72h. If anything passes it is at 4h, and
+   F2 (perp flow) is the likeliest.
+2. H1-H4: none passes. H2's downside difference is the most likely to show a sign, and fail Holm.
+3. H5 adopts no condition-specific rule.
+4. Layer C fails after costs.
+
+## RESULT
+
+*(not yet run)*

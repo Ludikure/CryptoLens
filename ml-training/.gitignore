@@ -6,3 +6,4 @@ stock_klines/
 *.pkl
 stj_cache/
 stj_confirm/
+flow_data/
