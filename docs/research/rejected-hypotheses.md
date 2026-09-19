@@ -5,6 +5,22 @@ re-proposing anything** — "did we try X?" lives here. Methodology for all of t
 [[edge-methodology]]. When something here gets revived and works, move it to its own note
 and link back.
 
+## Spot flow + derivatives positioning → BTC direction (4h / 24h / 72h) — REJECTED 2026-09-19
+[[flow-positioning-direction]], pre-declared at `cc8ffaa`, dev verdicts `0e36916` before a one-time
+holdout (2025-09 → 2026-09). Three-exchange spot aggressive flow (Binance/Bybit/OKX), Binance perp
+flow, OI in BTC, per-8h funding; 31,584 hourly predictions; fixed models, 4 purged folds, Holm.
+```
+Layer A  flow / OI within ±0.002 log-loss of a price-vol baseline; funding HURTS (+0.05..+0.24)
+H1 spot-supported continuation   wrong sign in dev (0/4 folds), flat in holdout
+H2 leverage-driven fragility     untestable: the conjunction occurs 0 (dev) / 1 (holdout) times
+H3 post-liquidation recovery     predicted sign 3-4/4 folds, fails Holm (27 events); holdout 24h
+                                 +0.36σ p 0.03 on 9 events - a lead, not a finding
+H4 persistent selling            untestable at z≥1 (3 events); exploratory z≥0.5: predicted sign
+H5 regime rule (H3 72h side/lo)  adopted on 5 events, FAILED holdout
+Trading rule (24h, after costs)  -45%/yr net (baseline -59%); both lose BEFORE costs
+```
+Price-up and aggressive-buying are nearly the same event, so "rally without buying" barely exists.
+
 ## ⚠️ "S/R levels are real locations (+4.3pp vs random)" — RETRACTED 2026-09-19
 [[level-chart-lines]]. The [[strategy-levels]] control discarded every random line within ~0.6%
 of ANY past swing price — 98.4% of crypto candidates — so it compared levels with the prices the

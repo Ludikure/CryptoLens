@@ -359,7 +359,8 @@ def trade(P, t_idx_j, prob, lo=0.48, hi=0.52, fee=0.0007, slip=0.0002):
 def perf(net, t):
     ann = net.mean() * 24 * 365; vol = net.std() * np.sqrt(24 * 365)
     eq = np.cumsum(net); dd = (eq - np.maximum.accumulate(eq)).min()
-    daily = pd.Series(net, index=t).groupby(t.dt.floor('D')).sum()
+    # .to_numpy() on both: a Series key aligns on INDEX, and t's index is 0..n, not the timestamps
+    daily = pd.Series(net).groupby(t.dt.floor('D').to_numpy()).sum()
     return dict(ann=ann, vol=vol, sharpe=ann / vol if vol > 0 else np.nan, mdd=dd, worst_day=daily.min())
 
 
@@ -506,7 +507,8 @@ def holdout(F, P, A, Bpass, H5):
             pc, rc = fit_predict(tr, te, cols(CANDS[k]), H)
             d = logloss(pc, te[f'up{H}'].to_numpy()) - logloss(pb, te[f'up{H}'].to_numpy())
             boot = block_boot_mean(d, max(48, 2 * H))
-            rows[(k, H)] = dict(dll=d.mean(), p=(boot >= 0).mean(), ic=spearman(rc, te[f'y{H}']), ic_b=spearman(rb, te[f'y{H}']),
+            rows[(k, H)] = dict(dll=d.mean(), p=(boot >= 0).mean(), ic=spearman(rc, te[f'y{H}'].to_numpy()),
+                                ic_b=spearman(rb, te[f'y{H}'].to_numpy()),
                                 carried=(k, H) in carried)
         if H == 24:
             probs24 = {'B': pb, 'C': fit_predict(tr, te, cols(CANDS['C']), 24)[0], 't': te['t'], 'j': te['j'].to_numpy()}
@@ -542,9 +544,10 @@ def holdout(F, P, A, Bpass, H5):
     scale = pC['vol'] / pB['vol'] if pB['vol'] > 0 else 1.0
     diff = netC - netB * scale
     boot = block_boot_mean(diff, 168)
-    q = pd.Series(diff, index=t).groupby(t.dt.tz_convert(None).dt.to_period('Q')).sum()
-    daily = pd.Series(netC, index=t).groupby(t.dt.floor('D')).sum()
+    q = pd.Series(diff).groupby(t.dt.tz_convert(None).dt.to_period('Q').to_numpy()).sum()
+    daily = pd.Series(netC).groupby(t.dt.floor('D').to_numpy()).sum()
     trimmed = daily.sort_values().iloc[:int(len(daily) * 0.95)].sum()
+    print(f"    quarterly C − B (matched vol): " + "  ".join(f"{k}: {v:+.2%}" for k, v in q.items()))
     print(f"\n  LAYER C (holdout, 24h rule)")
     for k, pf, d in (('B', pB, dB), ('C', pC, dC)):
         print(f"    {k}: ann {pf['ann']:+.2%} vol {pf['vol']:.2%} Sharpe {pf['sharpe']:+.2f} maxDD {pf['mdd']:+.2%} worst day {pf['worst_day']:+.2%} "

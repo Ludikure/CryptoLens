@@ -1,8 +1,7 @@
 # Pre-declared: do spot flow and derivatives positioning predict BTC direction (4h / 24h / 72h)?
 
-**Status: PRE-DECLARATION. Written and committed before any number in the RESULT section was
-computed. Nothing below may change after the first result is seen; any later change is labelled
-post-hoc.**
+**Status: RESULT IN — REJECTED (2026-09-19). Pre-declared at `cc8ffaa`; development verdicts
+committed at `0e36916` before the holdout was evaluated once.**
 
 Related: [[untested-four]] (T3: conditional direction FAILED), [[cascade-exhaustion]],
 [[liquidation-features]], [[whale-trap-validation]], [[edge-direction-primitive]],
@@ -210,6 +209,60 @@ five events are evidence.
 **Layer C on development (out-of-fold, informational):** baseline −12.3%/yr, combined −13.0%/yr
 net; costs are −20.5%/yr for both — turnover, not direction, decides this rule.
 
-## HOLDOUT RESULT
+## HOLDOUT RESULT (2026-09-19) — REJECTED on both acceptance criteria
 
-*(not yet run)*
+`flow_direction_test.py --holdout`, 2025-09-01 → 2026-09-15, 9,120 hourly predictions. One re-run
+repaired DISPLAY bugs only (IC, worst day and the quarterly split printed NaN / 0-of-0 because a
+pandas groupby aligned on the wrong index); no model, decision or verdict number is computed from
+those fields.
+
+**Nothing was carried from development in Layers A or B**, so the holdout numbers below are
+descriptive. For the record, holdout Δlog-loss vs baseline: every set within ±0.006, the best
+B+F1 at 72h −0.00202 (uncorrected p 0.037 — one of 15, and it had failed development 1/4 folds).
+
+**H5's adopted rule FAILED:** H3 72h restricted to sideways / low volatility, β +0.115, p 0.43,
+5 treated events.
+
+**Layer C — FAIL.**
+
+| holdout | net ann. | vol | Sharpe | max DD | gross | funding | costs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| baseline B rule | −58.9% | 31.9% | −1.85 | −68.2% | −39.8% | −0.9% | −18.1% |
+| combined C rule | −45.0% | 32.3% | −1.39 | −59.0% | −21.1% | −1.1% | −22.9% |
+
+C beat B by +14.6%/yr at matched volatility, positive in 4 of 5 (partial) quarters — but p 0.12,
+C's own net return is −45%/yr, and without its best 5% of days it is deeply negative. Both rules
+LOSE BEFORE costs: the baseline's momentum/volatility weights, learned on the 2023-25 advance,
+bet long into a year in which BTC fell (holdout IC of the baseline −0.10 at 24h). Costs of
+18-23%/yr alone would sink any edge this size.
+
+### What narrows, rather than rejects
+
+- **H3 post-liquidation recovery** is the only hypothesis with the predicted sign across
+  development folds (3-4 of 4) AND at 24h in the holdout (β +0.36σ, p 0.03, 9 treated events —
+  not carried, not a finding). Worth a forward log, not a rule.
+- **H4 persistent selling** — EXPLORATORY, post-hoc threshold |z| ≥ 0.5 (not the declared 1.0):
+  predicted negative sign in development (24h β −0.51, 14 events) and holdout (4h −0.39, 24h
+  −0.23, p 0.07 / 0.09, 10 events). A lead for a separately pre-declared test.
+- **H2 leverage-driven fragility is not testable in this market**: a rise onset with an OI surge,
+  high funding AND spot selling occurred 0 times in development and once in the holdout (≤ 2 at
+  a looser threshold). Leverage-led rallies here come WITH spot buying, not against it.
+- **H1 spot-supported continuation**: wrong sign in development (0/4 folds), flat in the holdout.
+  Rallies without spot buying are themselves rare (37 of 296 onsets): price up and aggressive
+  buying are nearly the same event, so the "without buying" comparison barely exists.
+- **Funding as a linear predictor is actively harmful** out of sample (+0.05 to +0.24 log-loss in
+  development) — its level shifts regime, and a fixed weight extrapolates.
+
+### Predictions scored
+
+1. No Layer A set passes at 24h/72h — **held** (none passes at any horizon).
+2. No H1-H4 passes — **held**; H2's downside test never ran (0 events).
+3. H5 adopts no rule — **failed**: it adopted one (on 5 events), which then failed the holdout.
+4. Layer C fails after costs — **held**; it fails before costs too.
+
+### Status against the specification
+
+- **Predictive value: NOT MET.** No repeatable improvement over the baseline on unseen data.
+- **Trading value: NOT MET.** Step 12 (forward paper trading) is therefore NOT started.
+- Direction remains unpredictable from price, volume, volatility, multi-exchange aggressive flow,
+  OI and funding at 4h, 24h and 72h — the eleventh test to reach that result from a new direction.
