@@ -37,9 +37,9 @@ from typing import Literal
 import numpy as np
 import pandas as pd
 
-MODULE_VERSION = '1.0.0'
+MODULE_VERSION = '1.1.0'   # 1.1.0: entry_mode='limit' (per-row resting limit price)
 Anchor = Literal['legacy_open', 'bar_close']
-Entry = Literal['pullback', 'market', 'market_with_slippage']
+Entry = Literal['pullback', 'market', 'market_with_slippage', 'limit']
 
 
 def _git_sha() -> str | None:
@@ -242,6 +242,8 @@ def simulate(
         raise ValueError('pullback entry needs a positive depth; use entry_mode="market" for depth 0')
     if entry_mode != 'pullback' and depth_atr != 0:
         raise ValueError(f'entry_mode={entry_mode!r} takes no depth (got {depth_atr})')
+    if entry_mode == 'limit' and 'limit_px' not in feat.columns:
+        raise ValueError("entry_mode='limit' needs a per-row `limit_px` column in `feat`")
 
     loc = locate(feat, path, symbol=symbol, anchor=anchor,
                  span_h=p.wait_h + p.hold_h + p.delay_bars, bar_hours=p.bar_hours,
@@ -256,8 +258,16 @@ def simulate(
     sg = 1.0 if side == 'LONG' else -1.0
     never = p.wait_h + p.hold_h + p.delay_bars + 10
 
+    # `resting` = a passive order that fills only if price comes to it. 'pullback' places it a fixed
+    # ATR depth from the signal price; 'limit' (1.1.0) takes an arbitrary per-row price, for levels
+    # whose distance varies row to row (a trendline). Everything downstream — the touch test, the
+    # fill at the level, the hold window — is the SAME code, and `limit` with
+    # limit_px = price - sg*d*atr must reproduce `pullback` at depth d exactly; callers assert it.
+    resting = entry_mode in ('pullback', 'limit')
     if entry_mode == 'pullback':
         entry = e_ - sg * depth_atr * a_          # AGAINST the direction: a better price
+    elif entry_mode == 'limit':
+        entry = feat['limit_px'].to_numpy(np.float64)[r_]
     elif entry_mode == 'market':
         entry = e_.copy()
     else:                                          # market_with_slippage
@@ -268,11 +278,11 @@ def simulate(
     # instantly on every bar — a market entry with forced slippage, reported as "chasing". That is
     # where the -0.129R / -0.195R numbers shipped into both prompts came from. A pullback entry must
     # be on the against-direction side of price; anything else must not use the touch test.
-    if entry_mode == 'pullback':
+    if resting:
         assert np.all(sg * (e_ - entry) >= -1e-12), \
             f'{symbol}: pullback entry is not against the direction — the fill test would be inverted'
 
-    if entry_mode == 'pullback':
+    if resting:
         # The TRIGGER may sit beyond the entry (arm A: trade through, don't just touch), but the
         # FILL price stays at the level — that is what a resting limit order does.
         trig = entry - sg * p.trigger_penetration_atr * a_
