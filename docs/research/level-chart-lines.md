@@ -104,7 +104,8 @@ candidates — the prices the market only ever passed through, never turned at. 
 and that is the whole "+4.3pp". Against an ordinary price at the same distance, swing levels
 hold slightly WORSE, on both markets. The distance mismatch contributes too (original control
 median 1.80 ATR from price vs events 1.24), but the filter is the larger part: within a single
-distance bucket the original control still sits 1-6pp below the matched one.
+distance bucket the original control still sits 2-8pp below the matched one (crypto 1.7-6.5pp,
+stock 2.5-7.7pp).
 
 ### The classes (crypto, 24 symbols, 2020-2026, 390,970 resolved events)
 
