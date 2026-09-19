@@ -1,7 +1,6 @@
 # Pre-declared: does moving the stop to break-even at +1R help or hurt?
 
-**Status: PRE-DECLARATION. Written and committed before any payoff number was computed.** (Only
-row counts of the entry population were looked at.)
+**Status: RESULT IN — NO MATERIAL DIFFERENCE (2026-09-19). Pre-declared at `263abbe`; no amendments.**
 
 Related: [[cryptocred-rules-map]] (item B1), [[stop-width]], [[stop-target-joint]],
 [[strategy-targets-bands]] (the composite-band execution), [[strategy-variance-harvest]].
@@ -68,6 +67,62 @@ share where HOLD went on to the **full stop** (the save); standard deviation of 
    pattern is real but is the minority case.
 5. BE cuts the standard deviation of R by ≥ 10%.
 
-## RESULT
+## RESULT (2026-09-19) — NO MATERIAL DIFFERENCE. The live rule stays; it buys a smoother ride at no cost in expectancy.
 
-*(not yet run)*
+`python3 break_even_test.py`, as pre-declared, no amendments. Both startup assertions passed
+(`be_trigger_r=None` reproduces module 1.1.0 exactly; the vectorised break-even logic equals a
+bar-by-bar reference on 9,000 sampled rows). Tradable population, app geometry, net R per trade:
+
+| | LONG (4 ATR / 1.5R, n 34,322) | SHORT (2 ATR / 1.5R, n 46,588) |
+|---|---|---|
+| A hold | −0.0070 · sd 0.71 · win 47.8% | −0.0044 · sd 1.03 · win 46.4% |
+| B break-even @1R | −0.0081 · sd 0.70 · win 46.7% | +0.0011 · sd 1.00 · win 42.1% |
+| **C live rule** (half off + BE) | −0.0119 · sd 0.67 · win 48.4% | −0.0006 · sd 0.93 · win **51.8%** |
+| **B − A** | **−0.0011** [−0.004, +0.002], 7/13 | **+0.0056** [−0.004, +0.015], 9/13 |
+| **C − A** | **−0.0048** [−0.009, +0.000], 5/13 | **+0.0038** [−0.013, +0.021], 9/13 |
+
+Every one of the 40 policy × side × geometry × population cells is inside ±0.02R — the largest is
+C − A = −0.017R on LONG at the 3R geometry (all-bars CI [−0.032, −0.002]): capping half the
+position at 1R costs a little when the target is far, as the R:R gradient predicts. Trigger level
+(0.5R … 1.25R) changes nothing.
+
+### CryptoCred's "graveyard" is real, and it is the minority case
+
+Among trades that reached +1R and then came back to entry (where the break-even stop fires):
+
+| | LONG app | SHORT app | LONG 3R | SHORT 3R |
+|---|---:|---:|---:|---:|
+| share of all trades | 1.8% | 9.7% | 13.9% | 13.5% |
+| HOLD went on to the TARGET (the graveyard) | 3.8% | 12.8% | 3.1% | 3.1% |
+| HOLD went on to the FULL STOP (the save) | 19.6% | 29.7% | 34.1% | 30.1% |
+| HOLD timed out (mean) | 76.6% (+0.24R) | 57.5% (+0.08R) | 62.8% (+0.40R) | 66.8% (+0.25R) |
+| HOLD's mean on these trades, vs 0 for break-even | +0.048R | −0.058R | +0.002R | −0.042R |
+
+Being stopped at break-even and then watching the target print happens in 3-13% of break-even
+exits; being saved from a full loss is 2-10× as common. The two roughly cancel — as the
+no-free-lunch prior said they must unless price has memory at that point. It has almost none:
+a hair of mean reversion on longs (break-even costs 0.05R on those trades), a hair of momentum on
+shorts (it saves 0.06R).
+
+### What the live rule actually does
+
+It does not change what you earn; it changes how it feels. **C raises the win rate by 1-7 points
+and cuts the standard deviation of R by 6-20%** (SHORT: win 46.4% → 51.8%, sd 1.03 → 0.93) with
+expectancy unchanged at the app's 1.5R geometry. That is also why the Record tab's win count
+overstates the edge (see the 2026-09-19 decision entry: 16W/14L at roughly zero expectancy) — the
+partial turns would-be scratches into recorded wins.
+
+### Predictions scored
+
+1. B − A inside ±0.02R — **held** (−0.001 / +0.006).
+2. BE hurts LONG, neutral-to-helpful SHORT — **held in sign**, immaterial in size.
+3. C − A negative at 3R, ≈ 0 at 1.5R — **held** (−0.017 LONG 3R; −0.005 / +0.004 at 1.5R).
+4. Graveyard share smaller than save share — **held** in all eight cells.
+5. BE cuts sd by ≥ 10% — **failed for B** (1-5%); only C reaches it (6-20%).
+
+### Limits
+
+Hourly paths; the break-even stop fills exactly at entry (no slippage) and is live from the bar
+after the trigger; entries are market fills at the 4H close on envelope-allowed bars, not the LLM's
+chosen levels; the tracker's separate 6-hour stop-tighten rule is NOT tested here. **No code
+change.** If targets ever move out to ≥ 3R, revisit the half-off: that is where it starts to cost.

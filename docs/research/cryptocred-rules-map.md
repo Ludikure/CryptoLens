@@ -48,6 +48,9 @@ none. That is an honest teacher, and it means every rule here is a hypothesis, n
    box's tracker moves to break-even at +1R on every setup, and that rule has never been measured
    against holding the stop or moving it to new structure.** Directly testable; changes live
    behaviour if it matters.
+   **→ TESTED 2026-09-19 ([[break-even-stop]]): no material difference in expectancy (every cell
+   inside ±0.02R); his "graveyard" is 3-13% of break-even exits, the saves 2-10× as common. The
+   live rule stays — it lifts win rate and cuts variance at no cost.**
 2. **Time stops (L7, L13).** "Real breaks move away fast"; a trade that stalls at the level for N
    bars is failing. A management rule, not a direction call — measurable as expectancy by bars
    spent near entry.

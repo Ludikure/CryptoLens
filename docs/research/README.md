@@ -51,6 +51,7 @@ for the graph/backlink view). Links use `[[note-name]]` wikilink syntax.
   cell it unlocks (ML≥70 = 6.3% of bars). Pre-declared test, nothing shipped, nothing measured yet.
 
 ### The graveyard
+- [[break-even-stop]] — the tracker's +1R break-even / half-off rule vs holding the stop: no material difference in expectancy; lower variance, higher win rate. Stays.
 - [[cryptocred-rules-map]] — CryptoCred's 12 TA lessons: ~110 rules mapped to the vault (tested / worth testing / closed category). Top untested: the break-even stop rule.
 - [[what-we-tried]] — **START HERE for "has this been tested?"** Synthesis of every strategy and
   feature tried, grouped by the SIX WAYS a hypothesis dies. Read before proposing anything.
