@@ -1,7 +1,7 @@
 # Audit: Bysik & Ślepaczuk (2026), "Machine Learning-Based Bitcoin Trading Under Transaction Costs"
 
-**Status: AUDIT + PRE-DECLARED PLACEBO. The paper was read in full before this note; the placebo
-design below was written and committed before any placebo number was computed.**
+**Status: DONE (2026-09-19) — covered; not reproduced. Placebo pre-declared at `c673967`; the data check
+forced a labelled window/convention amendment; the pre-declared prediction failed (see RESULT).**
 
 Source: https://arxiv.org/html/2606.00060v1. Related: [[regime-hold]], [[five-hypotheses]] (H3
 defensive flat), [[flow-positioning-direction]] (Layer C died of turnover), [[what-we-tried]].
@@ -60,6 +60,66 @@ skill, at comparable exposure? If yes, the result is exposure + retention, not p
 The paper's Sharpe sits inside the placebo's 5th-95th percentile band at 70-90% exposure, and
 funding for a long-biased perp book is of the same order as its +9pp/yr ARC gap over buy-and-hold.
 
-## RESULT
+## RESULT (2026-09-19) — not a new mechanism; the headline is a best-of-216 whose edge equals the funding it omits
 
-*(not yet run)*
+### Data check (pre-declared) — FAILED as declared, then resolved (amendment, labelled)
+
+On 2018-01 → 2026-01 buy-and-hold gave ARC 26.3% against the paper's 56.3%. The paper's 27 test folds
+of 3 months end 2026-01-01, so its out-of-sample window starts **2019-04-01**: there B&H reproduces
+**ARC 57.3%** (paper 56.3%) and **max DD −77.2%** (−77.8%). Its **Sharpe (0.82) does not reproduce**
+under mean/sd (1.03) — a different convention — so every comparison was made **relative to
+buy-and-hold in one convention**: the paper's headline is Sharpe ×1.33, ARC +9.1pp, max DD +10.4pp
+better. A first placebo run on the wrong window was discarded unread for decisions.
+
+### Placebo (pre-declared) — the prediction FAILED
+
+The same rule (0.20% bar, 10 bp per change, long-only, close-to-close) driven by skill-free i.i.d.
+forecasts, calibrated to 251 changes, 1,000 seeds per exposure:
+
+| time in market | Sharpe / B&H p50 (p95) | ARC − B&H p50 | P(Sharpe ≥ ×1.33) |
+|---|---|---|---|
+| 50% | 0.62 (1.05) | −37.1pp | 0.3% |
+| 70% | 0.75 (1.10) | −26.9pp | 0.4% |
+| 90% | 0.87 (1.06) | −14.1pp | 0.0% |
+
+Random timing LOSES to buy-and-hold (on/off exposure costs Sharpe ≈ √exposure), so the paper's
+×1.33 sits above the 95th percentile at every exposure. **I predicted it would sit inside the band;
+it does not.** Post-hoc (labelled): random-SIGN forecasts whose size scales with trailing 24h
+volatility — the realistic no-skill null for a return regression, i.e. pure volatility timing — reach
+×1.33 in at most 1.2% of runs. Neither random timing nor volatility timing produces the headline.
+
+### Why that still does not make it an edge
+
+1. **Selection.** About **216 configurations** were run (3 models × 3 feature tiers × 3 selection
+   rules × 2 losses × 2 execution modes × 2 directions); the headline was not pre-specified.
+   Neighbouring long-only cost-aware XGBoost variants score **Sharpe 0.27** (OHLCV only), 0.83
+   (IC-best, ARC 50.5% — below B&H), 1.06, 1.09 and **1.22** (OHLCV+TA). With ~216 tries, a
+   1-in-250 result is expected more often than not (~58% if independent). The paper's own paired
+   block bootstrap agrees: ΔSharpe vs B&H +0.27, CI [−0.46, +0.95], **Holm p 0.89**.
+2. **Funding omitted.** The data are Binance USD-M futures; a long perp paid **+12.8%/yr on
+   average (2020-2025)** — ~9.0-11.5%/yr at 70-90% time in market, **the same size as the +9.1pp
+   ARC gap**. On spot there is no funding, but at the user's venue spot costs 0.25-0.60%/side, not
+   10 bp: ~251 changes cost roughly an extra 11%/yr. Coinbase dated futures carry the basis
+   (~10%/yr contango) — the same drag under another name. **At executable costs the gap to
+   buy-and-hold closes on every route available to this user.**
+3. **No execution delay:** the position chosen at the close of hour t earns t → t+1, filled at the
+   close that produced the signal.
+4. **The features are Mode 1** (OHLCV + technical indicators + EGARCH) — the category this vault has
+   closed for direction at 4h-30d. The paper's 1-hour horizon is shorter than anything tested here,
+   and it is the one untested dimension.
+
+### Answer to the audit question
+
+**Is the cost-aware retention rule materially different from MarketScope's logic?**
+- **As an execution rule — yes.** MarketScope's setups exit on fixed stops, targets and time; the
+  flow test's trading rule lost 18-23%/yr to turnover exactly because nothing held a position
+  through weak signals. The retention band is a sound, reusable principle: *do not trade unless the
+  forecast clears the round-trip cost by a margin*. Worth adopting for any FUTURE signal that
+  clears its own bar (e.g. H3), and for the paper bot's exit logic.
+- **As a source of returns — no.** It adds no information. The paper's edge, if any, lives in hourly
+  OHLCV/TA forecast timing, is fragile across neighbouring choices, is not significant against
+  buy-and-hold by the authors' own test, and is the size of the funding it leaves out.
+
+**Recommendation: record as covered; do NOT reproduce the ML search.** Reproducing would re-run a
+Mode-1 search whose best case, at this user's costs, ties buy-and-hold. The unseen data available
+(2026-01 → 2026-09) holds ~25 position changes — no power to confirm anything.
