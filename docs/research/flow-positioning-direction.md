@@ -161,6 +161,55 @@ onset counts are unknown until the data is built and are reported before any con
 3. H5 adopts no condition-specific rule.
 4. Layer C fails after costs.
 
-## RESULT
+## DEVELOPMENT RESULT (2026-09-19) — committed BEFORE the holdout was evaluated
+
+Data: 405,792 five-minute bars 2022-11-10 → 2026-09-18; 31,584 hourly predictions (22,464 dev,
+9,120 holdout). Spot volume share: Binance 71.6%, Bybit 16.1%, OKX 12.3%; OKX missing 0.10% of
+bars, everything else complete; 4,173 funding settlements.
+
+**Harness fixes made before any result existed** (none changes a pre-declared rule): funding
+settlement timestamps sit 1-2 ms past the 5-minute boundary for 39% of settlements, so an
+exact-match lookup dropped those payments — now snapped to their bar; 346 OI snapshots report 0
+(mostly 2024-07-10..15), producing infinite OI-change z-scores — dropped as feed dropouts (with them
+gone no 5-minute OI change exceeds 10%); timestamps converted unit-safely; H5 implemented as
+declared (regimes chosen on training data, scored out-of-fold) and, for the holdout, on ALL
+development events.
+
+**Layer A — no feature set passes.** Out-of-fold Δlog-loss vs baseline B (negative = better):
+
+| set | 4h | 24h | 72h |
+|---|---|---|---|
+| B+F1 spot flow | −0.00060 (p 0.27, 2/4) | +0.00042 (1/4) | +0.00100 (1/4) |
+| B+F2 perp flow | +0.00019 (2/4) | −0.00064 (p 0.23, 3/4) | −0.00049 (p 0.35, 2/4) |
+| B+F3 OI | −0.00001 (2/4) | +0.00028 (1/4) | +0.00161 (1/4) |
+| B+F4 funding | **+0.047** (0/4) | **+0.128** (2/4) | **+0.236** (1/4) |
+| C all | +0.053 (1/4) | +0.132 (2/4) | +0.250 (0/4) |
+
+Every Holm p = 1.000. Flow and OI sit within ±0.002 of the baseline; funding makes forecasts
+substantially WORSE out of sample (the funding level shifts regime between training and test, so a
+fixed linear weight extrapolates badly), and it drags the combined set down with it. **No set is
+carried to the holdout.**
+
+**Layer B — none passes.**
+
+| | 4h | 24h | 72h | events (treated / comparison) |
+|---|---|---|---|---|
+| H1 | β −0.022, 0/4 folds | −0.093, 0/4 | −0.277, 0/4 | 145 / 37 — sign OPPOSITE to predicted |
+| H2 | untestable | untestable | untestable | **0** / 147 — the conjunction never occurs at a rise onset |
+| H3 | +0.133, 4/4, p 0.20 | +0.158, 3/4, p 0.25 | +0.266, 4/4, p 0.096 (Holm 0.57) | 27 / 214 |
+| H4 | untestable | untestable | untestable | **3** / 280 |
+
+H3 is the only hypothesis with the predicted sign, consistent across folds, and it fails Holm on
+27 treated events.
+
+**H5 — one rule ADOPTED, flagged fragile:** H3 at 72h restricted to the sideways / low-volatility
+regime: restricted out-of-fold β +0.993 vs unrestricted +0.533, p 0.004, Holm 0.025. **It rests on
+5 treated events.** It is carried to the holdout because the pre-declared rule says so, not because
+five events are evidence.
+
+**Layer C on development (out-of-fold, informational):** baseline −12.3%/yr, combined −13.0%/yr
+net; costs are −20.5%/yr for both — turnover, not direction, decides this rule.
+
+## HOLDOUT RESULT
 
 *(not yet run)*

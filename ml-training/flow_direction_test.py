@@ -64,6 +64,9 @@ def panel():
     # fomc_surprise_test.py defect)
     m['ts'] = (pd.to_datetime(m['create_time'], utc=True) - pd.Timestamp(0, tz='UTC')) // pd.Timedelta('1ms')
     m = m.sort_values('ts')
+    # 346 snapshots since 2022-10 report OI = 0 (mostly 2024-07-10..15): feed dropouts, not flat OI.
+    # Dropped, so the last valid snapshot carries forward; with them gone no 5m change exceeds 10%.
+    m = m[m['oi'].astype(float) > 0]
     avail = (m['ts'] + BAR_MS).to_numpy()
     P['oi'] = pd.Series(m['oi'].astype(float).to_numpy(), index=avail).reindex(idx, method='ffill')
 
@@ -454,6 +457,15 @@ def h5(F):
                 inf = (ev_['t'] >= a) & (ev_['t'] < b)
                 keep_u.append(inf)
                 keep_r.append(inf & regime_key(ev_).isin(chosen))
+            # The regimes the HOLDOUT uses are chosen on ALL development events (not the last fold's
+            # training window), per the pre-declaration: "estimated on development folds only".
+            chosen_all = []
+            for g in range(4):
+                m = regime_key(ev_) == g
+                c = contrast(ev_[m], tr_[m], cm_[m], H, sign) if m.sum() else None
+                if c is not None and c['beta'] * sign > 0:
+                    chosen_all.append(g)
+            chosen_last = chosen_all
             U = np.logical_or.reduce(keep_u); R = np.logical_or.reduce(keep_r)
             cu = contrast(ev_[U], tr_[U], cm_[U], H, sign)
             cr = contrast(ev_[R], tr_[R], cm_[R], H, sign) if R.sum() else None
@@ -471,7 +483,7 @@ def h5(F):
         if ok:
             adopted.append((k, v['chosen']))
         print(f"  {k[0]} {k[1]:>2}h  unrestricted β {u['beta']:+.3f} (n {u['n_t']}) | restricted β {r['beta']:+.3f} (n {r['n_t']}) "
-              f"p {r['p']:.3f} holm {adj[k]:.3f}  last regimes {[names[g] for g in v['chosen']]}  {'ADOPT' if ok else '-'}")
+              f"p {r['p']:.3f} holm {adj[k]:.3f}  holdout regimes {[names[g] for g in v['chosen']]}  {'ADOPT' if ok else '-'}")
     return adopted
 
 
