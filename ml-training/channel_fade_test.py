@@ -207,7 +207,7 @@ def main():
                             pool = {k: v.index.to_numpy() for k, v in fm.dropna(subset=['r1', 'r6']).groupby(keys)}
                             pick_tr, pick_ix = [], []
                             for ti, tr in enumerate(first.itertuples()):
-                                k = tuple(getattr(tr, x) for x in keys); k = k[0] if len(k) == 1 else k
+                                k = tuple(getattr(tr, x) for x in keys)     # pandas keys a list-groupby by TUPLE, even of one
                                 ix = pool.get(k)
                                 if ix is None or len(ix) < CTRL_MIN_CELL:
                                     continue

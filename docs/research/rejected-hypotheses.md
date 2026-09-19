@@ -5,6 +5,21 @@ re-proposing anything** — "did we try X?" lives here. Methodology for all of t
 [[edge-methodology]]. When something here gets revived and works, move it to its own note
 and link back.
 
+## FADING the channel rails (long the bottom, short the top) — REJECTED 2026-09-18
+[[channel-rail-fade]], pre-declared at `540ea37`, no amendments. Resting limit at the line, first
+fill per line, 2 ATR stop / 6 ATR target / 72h, net of 0.171%, per FILLED trade:
+```
+N=10 pivots  pooled -0.126 [-0.163,-0.090]  gross -0.088   0/13 periods   8,560 trades
+N=3  pivots  pooled -0.086 [-0.110,-0.064]  gross -0.049   0/13 periods  24,494 trades
+rail - depth-matched random limit (same momentum state)   -0.082 / -0.053   CI excludes 0
+falling channel, LONG the bottom rail (the marked bottoms) -0.177 / -0.147   the worst cell
+falling channel, SHORT the top rail                        -0.089 / -0.047   least bad, not > 0
+```
+Loses BEFORE fees, in every half-year, at both scales. The rail is special in the WRONG
+direction: monotone in how visible the level is (random slope -0.053 → matched price -0.044 →
+horizontal pivot -0.104 → fitted rail -0.126). With [[channel-breakout]] this brackets the
+pattern: the break nets ~0, the bounce loses. Untested lead only: a stop-ENTRY at the rail.
+
 ## Trendline / channel BREAKOUT as an entry — REJECTED 2026-09-18
 [[channel-breakout]], pre-declared at `93c69d8`. Prompted by a hindsight-drawn BTC 4H falling
 channel ("riding these could have made thousands"). 24 symbols, 2020-01 → 2026-06, ~9,400
