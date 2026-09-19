@@ -67,7 +67,16 @@ def main():
         print(f"  {name} (|z| >= {u}): onsets {len(ev)}, treated {int(tr.sum())}, comparison {int(cm.sum())}")
         for H in T.HOURS:
             ok = ev[f'y{H}'].notna()
-            rows[(name, H)] = T.contrast(ev[ok], tr[ok], cm[ok], H, sign)
+            # p at its seed-MEDIAN over 20 bootstrap seeds: the first run's single-seed p (0.008)
+            # sat inside its own Monte Carlo error of the Holm threshold and printed a false PASS.
+            runs = []
+            for seed in range(20):
+                T.RNG = np.random.default_rng(1000 + seed)
+                runs.append(T.contrast(ev[ok], tr[ok], cm[ok], H, sign))
+            if runs[0] is None:
+                rows[(name, H)] = None; continue
+            r = dict(runs[0]); r['p'] = float(np.median([x['p'] for x in runs]))
+            rows[(name, H)] = r
     ps = {k: v['p'] for k, v in rows.items() if v is not None}
     adj = dict(zip(ps, T.holm(list(ps.values())))) if ps else {}
     print(f"\n  {'hyp':<5}{'H':>4}{'β':>9}{'95% CI':>20}{'p':>8}{'p_holm':>8}{'n_t':>6}{'n_c':>6}")
