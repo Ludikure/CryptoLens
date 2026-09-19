@@ -25,7 +25,14 @@ The `WORN_Nx_distrust` rule (distrust heavily-tested levels) has **no empirical 
 3+-tested levels hold as often as fresh ones. `FLIP_ROLE`-stronger is unsupported (and
 backwards on stocks). **The tag taxonomy is decoration.**
 
-## Finding 2 — but the levels themselves are REAL
+> **⚠️ RETRACTED 2026-09-19 — [[level-chart-lines]].** The control below kept only random lines
+> NOT within ~0.6% of any swing price in the symbol's whole history — 1.6% of candidates on crypto,
+> 3.2% on stocks: the prices the market only passed through. Against a random price at the same
+> distance, the same events hold **−1.27pp** (crypto) / **−0.73pp** (stock), CIs below zero.
+> Swing levels are not better locations than any other price. The numbers below are kept as the
+> record of what was measured, not as a finding.
+
+## Finding 2 — but the levels themselves are REAL (RETRACTED — see above)
 Control: random horizontal lines (not on any swing), same distances, same outcome logic.
 ```
                     CRYPTO          STOCK

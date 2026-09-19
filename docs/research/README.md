@@ -40,7 +40,8 @@ for the graph/backlink view). Links use `[[note-name]]` wikilink syntax.
 ### Strategy & execution
 - [[strategy-targets-bands]] — band defaults, crypto runner widening, target selection.
 - [[strategy-counter-trend]] — counter-trend reversal setups.
-- [[strategy-levels]] — S/R validation: levels are real (+4.3pp vs random), tags are noise.
+- [[strategy-levels]] — S/R validation: tags are noise; the "+4.3pp vs random" was a control artifact (retracted 2026-09-19, [[level-chart-lines]]).
+- [[level-chart-lines]] — the chart's own lines (S/R clusters, VWAP, POC/VA) vs a same-distance random price: none is a level.
 - [[strategy-mixed-gate]] — 🟡 OPEN: the `biases_MIXED` ML gate sits above the base rate of the
   cell it unlocks (ML≥70 = 6.3% of bars). Pre-declared test, nothing shipped, nothing measured yet.
 

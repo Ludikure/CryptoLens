@@ -5,6 +5,21 @@ re-proposing anything** — "did we try X?" lives here. Methodology for all of t
 [[edge-methodology]]. When something here gets revived and works, move it to its own note
 and link back.
 
+## ⚠️ "S/R levels are real locations (+4.3pp vs random)" — RETRACTED 2026-09-19
+[[level-chart-lines]]. The [[strategy-levels]] control discarded every random line within ~0.6%
+of ANY past swing price — 98.4% of crypto candidates — so it compared levels with the prices the
+market only ever passed through. Same events vs a random price at the same distance:
+```
+crypto  original method +4.29pp  →  distance-matched  -1.27pp [-2.00,-0.60]
+stock   original method +5.57pp  →  distance-matched  -0.73pp [-1.35,-0.12]
+chart's own lines, crypto:  S/R clusters -0.67 · swings -0.80 · VAH -1.16 · VAL +0.15
+                            VWAP +1.10 · POC +1.44 (14/14 half-years; under the +2pp bar)
+```
+Price "rejects" ~9 times in 10 at ANY horizontal line. Every `LV.sample_control`-based "vs
+random" number (daily close +6.69, channel +4.09, "visited prices hold 5-7pp better") inherits the
+filter; within-object comparisons do not. **Before quoting a level effect, check what the control
+was allowed to be.**
+
 ## FADING the channel rails (long the bottom, short the top) — REJECTED 2026-09-18
 [[channel-rail-fade]], pre-declared at `540ea37`, no amendments. Resting limit at the line, first
 fill per line, 2 ATR stop / 6 ATR target / 72h, net of 0.171%, per FILLED trade:
@@ -94,7 +109,7 @@ gross EV/trade            crypto +0.005..+0.059%   stock ~0   → break-even rou
 walk-forward @0.10% fees  0-2 / 6 positive folds   (negative EVERY year incl. 2022 bear)
 ```
 Files under the same coin-flip null as every other direction test. Fully consistent with
-[[strategy-levels]]: a level is a real REACTION *location* (+4.3pp hold rate) but that reaction
+[[strategy-levels]]: a level was thought a real REACTION *location* (+4.3pp hold rate — retracted 2026-09-19, a control artifact) but that reaction
 carries **no tradeable directional EV** — a location, not a direction signal. Short horizons are
 where fees bite hardest, and there was no gross edge to spend on them anyway. The "it's an observed
 event, not a prediction" framing did not rescue it.
@@ -150,7 +165,7 @@ asymmetric UX for baseline users whose prompt couldn't interpret Stoch-routed no
 `ml-training/level_validation.py`, 58k+ retests. Test-count and FLIP_ROLE do **not** predict
 hold vs break — 3+-tested levels hold as often as fresh (crypto 88.7% vs 89.1%), flip is
 flat/backwards. The `WORN_Nx_distrust` rule had no basis. **But the levels themselves are
-real**: swing levels hold +4.3pp vs random lines on both markets (so the *detection* stays;
+real** (RETRACTED 2026-09-19 — the control excluded prices near any swing; vs a same-distance random price they hold −1.3/−0.7pp): swing levels hold +4.3pp vs random lines on both markets (so the *detection* stays;
 only the *strength scoring* was decoration). Acted on: neutralized prompt tags + removed the
 `entry_at_worn_level_4+_tests` conviction downgrade. Full write-up: [[strategy-levels]].
 

@@ -1,7 +1,7 @@
 # Pre-declared: are the lines the chart actually draws (S/R clusters, VWAP, POC / value area) real levels?
 
-**Status: PRE-DECLARATION. Written and committed before any number in the RESULT section was
-computed.**
+**Status: RESULT IN (2026-09-19) — no chart line is a level; the harness check failed and exposed a
+control artifact behind [[strategy-levels]] Finding 2. Pre-declaration committed at `2b1715f`.**
 
 Related: [[strategy-levels]], [[channel-rail-fade]], [[level-daily-close]], [[edge-methodology]].
 
@@ -83,6 +83,70 @@ point estimate); mean rejection size in ATR.
    hold ~5-7pp better than unvisited ones), but the matched control lines are ALSO mostly at
    visited prices, so little should remain. INCONCLUSIVE or NOT A LEVEL.
 
-## RESULT
+## RESULT (2026-09-19) — none of the chart's lines is a level; and the "+4.3pp" they were validated on was a control artifact
 
-*(not yet run)*
+### The harness check FAILED, and why (post-hoc, labelled)
+
+The pre-declared check required `swing` to show a positive gap. It measured **−0.80pp**
+[−1.32, −0.29]. Per the rule, nothing was read until that was explained.
+`ml-training/level_control_diagnostic.py` calls the ORIGINAL code unchanged
+(`LV.evaluate_symbol`, `LV.sample_control`) with only a recorder around `LV.forward_outcome`:
+
+| | crypto (original archive) | stock (original archive) |
+|---|---|---|
+| original events vs original control | **+4.29pp** — reproduces Finding 2 exactly | +5.57pp |
+| SAME events vs a distance-matched control | **−1.27pp** [−2.00, −0.60] | **−0.73pp** [−1.35, −0.12] |
+| candidate control lines REMOVED by the original's "not near any swing" filter | **98.4%** (194,283 of 197,351) | 96.8% |
+
+So the harness is fine; the ORIGINAL control was not. `sample_control` discarded any random line
+within ~0.6% of **any swing price in the symbol's entire history**, keeping under 2% of
+candidates — the prices the market only ever passed through, never turned at. Those break more,
+and that is the whole "+4.3pp". Against an ordinary price at the same distance, swing levels
+hold slightly WORSE, on both markets. The distance mismatch contributes too (original control
+median 1.80 ATR from price vs events 1.24), but the filter is the larger part: within a single
+distance bucket the original control still sits 1-6pp below the matched one.
+
+### The classes (crypto, 24 symbols, 2020-2026, 390,970 resolved events)
+
+Read after the harness check was explained — post-hoc in that sense, and labelled so.
+
+| line on the chart | events | hold | same-distance random | gap | 95% CI | half-years + | verdict |
+|---|---:|---:|---:|---:|---|---:|---|
+| `swing` (reference) | 101,674 | 89.86% | 90.66% | **−0.80pp** | [−1.32, −0.29] | 2/14 | NOT A LEVEL |
+| **`sr_cluster` — the R/S lines** | 161,448 | 89.87% | 90.54% | **−0.67pp** | [−1.18, −0.14] | 2/14 | NOT A LEVEL |
+| `vwap` (rolling 24h) | 39,833 | 92.52% | 91.42% | +1.10pp | [+0.63, +1.55] | 12/14 | NOT A LEVEL |
+| `poc` | 34,270 | 92.50% | 91.07% | +1.44pp | [+0.89, +1.96] | **14/14** | NOT A LEVEL |
+| `vah` | 25,697 | 89.28% | 90.43% | −1.16pp | [−1.83, −0.51] | 2/14 | NOT A LEVEL |
+| `val` | 28,048 | 91.49% | 91.34% | +0.15pp | [−0.71, +0.92] | 9/14 | NOT A LEVEL |
+
+**"Rejection" happens ~9 times in 10 at every line — and at random lines just as often.** A
+0.5 ATR bounce before a 0.5 ATR close-through is the ordinary behaviour of price near any
+horizontal line; the lines add nothing on top of it. The S/R lines and swing pivots are
+significantly WORSE than a random price, the same sign as [[channel-rail-fade]] (a limit on a
+visible pivot lost 0.05-0.08R more than one the same distance away). VWAP and POC are the only
+positive classes — small, but consistent (POC positive in all 14 half-years) — and both sit under
+the pre-declared +2pp bar, so by the rule every class is NOT A LEVEL. First-appearance-only cuts
+match the headline (swing −0.97, sr_cluster −0.77), so re-sampling persistent levels did not
+drive it.
+
+### Predictions scored
+
+1. `swing` +2 to +5pp — **FAILED**, and the failure is the finding.
+2. `sr_cluster` ≈ `swing` — **held** (−0.67 vs −0.80).
+3. `vwap` ≈ 0 — **failed**: +1.10pp and one of only two positive classes.
+4. POC/VAH/VAL between 0 and +2pp — **half held**: POC +1.44, VAL +0.15, VAH −1.16.
+
+### What else this reaches
+
+Every "vs random" figure computed with `LV.sample_control` inherits the filter: Finding 2's
++4.3pp, the daily-close / 4H-close / swing "+6.95 / +6.69 / +5.13pp" of [[level-daily-close]],
+the "+4.09 / +4.23pp vs random line" of [[level-trend-channels]], and the "visited prices hold
+~5-7pp better" standing conclusion. Their WITHIN-object comparisons (daily close vs other 4H
+close; channel vs horizontal through the same pivot) compared like with like and are unaffected.
+The corrected standing conclusion: **no horizontal level this project detects holds better than
+an arbitrary price at the same distance; prices the market passed through without turning hold
+worse.**
+
+Pre-declared consequence: every class is proposed for removal from the chart; the user decides.
+Not touched here: the prompt's Tagged Levels / Structure Levels and the target selection that
+snaps TP to levels, which rest on the retracted +4.3pp — flagged, not changed.
