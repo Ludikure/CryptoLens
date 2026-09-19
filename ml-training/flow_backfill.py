@@ -22,6 +22,12 @@ from datetime import date, timedelta
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'flow_data')
 START = date(2022, 11, 10)          # Bybit spot's first file: the start of the three-exchange sample
 END = date(2026, 9, 18)
+# Pre-sample extension (docs/research/flow-presample-h3-h4.md): FLOW_START / FLOW_END override the
+# window. Files are keyed by month/day, so both runs write into the same directories.
+if os.environ.get('FLOW_START'):
+    START = date.fromisoformat(os.environ['FLOW_START'])
+if os.environ.get('FLOW_END'):
+    END = date.fromisoformat(os.environ['FLOW_END'])
 BAR = 300_000                        # 5 minutes, ms
 UA = {'User-Agent': 'Mozilla/5.0'}
 
@@ -92,7 +98,8 @@ def binance_klines(kind):
 def binance_funding():
     d = os.path.join(OUT, 'binance_fund'); os.makedirs(d, exist_ok=True)
     jobs = [(f'{y}-{m:02d}', f'https://data.binance.vision/data/futures/um/monthly/fundingRate/BTCUSDT/BTCUSDT-fundingRate-{y}-{m:02d}.zip')
-            for y, m in months(date(2022, 8, 1), date(END.year, END.month - 1, 1))]
+            for y, m in months(date(START.year - (START.month <= 3), (START.month - 4) % 12 + 1, 1),
+                               date(END.year, END.month - 1, 1))]   # 3 months early: funding z warm-up
 
     def one(tag, url):
         fn = os.path.join(d, f'{tag}.csv')

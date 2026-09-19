@@ -36,12 +36,14 @@ def cat(pattern, **kw):
     return pd.concat([pd.read_csv(f, **kw) for f in fs], ignore_index=True)
 
 
-def panel():
+def panel(t0=None, drop=()):
+    """`t0` moves the start (pre-sample test); `drop` blanks venues ('by', 'ok') to measure venue substitution."""
+    t0 = T0 if t0 is None else t0
     spot = cat(f'{FD}/binance_spot/*.csv').drop_duplicates('ts').set_index('ts').sort_index()
     perp = cat(f'{FD}/binance_perp/*.csv').drop_duplicates('ts').set_index('ts').sort_index()
     by = cat(f'{FD}/bybit_spot/*.csv').groupby('ts')[['buy', 'sell']].sum()
     ok = cat(f'{FD}/okx_spot/*.csv').groupby('ts')[['buy', 'sell']].sum()
-    t_first, t_last = int(T0.value // 10**6), int(spot.index.max())
+    t_first, t_last = int((t0 - pd.Timestamp(0, tz='UTC')) // pd.Timedelta('1ms')), int(spot.index.max())
     idx = np.arange(t_first, t_last + BAR_MS, BAR_MS)
     P = pd.DataFrame(index=idx)
     P['close'] = spot['close'].reindex(idx)
@@ -53,6 +55,8 @@ def panel():
     P['pbuy'] = perp['taker_buy'].reindex(idx)
     P['psell'] = (perp['volume'] - perp['taker_buy']).reindex(idx)
     P['pclose'] = perp['close'].reindex(idx)
+    for v in drop:
+        P[f'buy_{v}'] = np.nan; P[f'sell_{v}'] = np.nan
 
     # OI in BTC. Snapshot at create_time T is used from T + 5m on (one-bar availability lag).
     cols = ['create_time', 'symbol', 'oi', 'oi_usd', 'c1', 'c2', 'c3', 'c4']
@@ -101,7 +105,7 @@ def trailing_z(x, n, min_n):
     return ((s - mu) / sd).to_numpy()
 
 
-def features(P):
+def features(P, start=None):
     close = P['close'].to_numpy()
     lr = np.diff(np.log(close), prepend=np.nan)
     ts = P.index.to_numpy()
@@ -155,7 +159,7 @@ def features(P):
     F['movez4'] = F['r4h'] / (per_bar * np.sqrt(48))
     F['trend'] = (F['r72h'].abs() / (per_bar * np.sqrt(864)) >= 1).astype(int)
     F['hivol'] = (F['rv7d'] > pd.Series(F['rv7d']).shift(1).rolling(180 * 24, min_periods=90 * 24).median()).astype(int)
-    F = F[F['t'] >= T0 + pd.Timedelta(hours=WARM_H)].reset_index(drop=True)
+    F = F[F['t'] >= (T0 if start is None else start) + pd.Timedelta(hours=WARM_H)].reset_index(drop=True)
     return F
 
 
