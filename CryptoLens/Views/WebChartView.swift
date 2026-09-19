@@ -300,7 +300,8 @@ final class ChartWebViewStore: NSObject, WKNavigationDelegate {
         let selected = tfs[min(max(idx, 0), tfs.count - 1)]
         let payload = ChartPayload.build(tf: selected.candles.isEmpty ? result.tf1 : selected,
                                          symbol: result.symbol,
-                                         watchLevels: WatchLevels.build(result: result),
+                                         watchLevels: WatchLevels.forChart(WatchLevels.build(result: result),
+                                                                           showStructural: flag("chart_levels", true)),
                                          dark: dark, panels: panels, showVolume: flag("chart_vol", true),
                                          logScale: flag("chart_log", false))
         shared.push(payload)

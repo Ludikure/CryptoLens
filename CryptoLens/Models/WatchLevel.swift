@@ -67,6 +67,12 @@ enum WatchLevels {
         return build(result: result, maxLevels: maxLevels, includeSetup: !closed)
     }
 
+    /// The Chart tab's "Levels" chip. Off hides the structural context (S/R, swings, VWAP, volume
+    /// profile) and keeps a live setup's entry/stop/targets, which are the trade itself.
+    static func forChart(_ levels: [WatchLevel], showStructural: Bool) -> [WatchLevel] {
+        showStructural ? levels : levels.filter { $0.role.isSetupLevel }
+    }
+
     static func build(result: AnalysisResult, maxLevels: Int, includeSetup: Bool) -> [WatchLevel] {
         let price = result.daily.price
         // Belt-and-braces on the ATR fallback (2026-07-31). `??` only catches a NIL atr, never a

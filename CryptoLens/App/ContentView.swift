@@ -521,6 +521,7 @@ struct ChartScreenView: View {
     @AppStorage("chart_adx") private var chAdx = false
     @AppStorage("chart_vol") private var chVol = true
     @AppStorage("chart_log") private var chLog = false
+    @AppStorage("chart_levels") private var chLevels = true   // S/R, VWAP, volume-profile lines
 
     private var selectedSymbol: String { service.currentSymbol ?? Constants.allCoins[0].id }
 
@@ -536,7 +537,7 @@ struct ChartScreenView: View {
         let ts = r.map { Int($0.timestamp.timeIntervalSince1970) } ?? 0
         // Flips when the server closes the setup, so its lines come off without a new analysis.
         let setupClosed = r.flatMap { res in res.tradeSetups.first.map { tracked.isClosed($0, symbol: res.symbol) } } ?? false
-        return "\(r?.symbol ?? "")|\(ts)|\(chartTFIndex)|\(panelsList.joined(separator: ","))|\(chVol)|\(chLog)|\(colorScheme == .dark)|\(setupClosed)"
+        return "\(r?.symbol ?? "")|\(ts)|\(chartTFIndex)|\(panelsList.joined(separator: ","))|\(chVol)|\(chLog)|\(chLevels)|\(colorScheme == .dark)|\(setupClosed)"
     }
 
     private func rebuildChart() {
@@ -546,7 +547,7 @@ struct ChartScreenView: View {
         chartPayload = ChartPayload.build(
             tf: selected.candles.isEmpty ? result.tf1 : selected,
             symbol: result.symbol,
-            watchLevels: WatchLevels.build(result: result),
+            watchLevels: WatchLevels.forChart(WatchLevels.build(result: result), showStructural: chLevels),
             dark: colorScheme == .dark, panels: panelsList, showVolume: chVol, logScale: chLog)
     }
 
@@ -555,6 +556,7 @@ struct ChartScreenView: View {
         Button { isOn.wrappedValue.toggle() } label: {
             Text(title)
                 .font(.caption2).fontWeight(.medium)
+                .lineLimit(1).fixedSize()   // the row scrolls rather than wrapping "MAC/D"
                 .padding(.horizontal, 9).padding(.vertical, 4)
                 .background(isOn.wrappedValue ? Color.accentColor.opacity(0.22) : Color(.systemGray5))
                 .foregroundStyle(isOn.wrappedValue ? Color.accentColor : .secondary)
@@ -579,8 +581,14 @@ struct ChartScreenView: View {
                 .padding(.horizontal, 12)
 
                 HStack(spacing: 6) {
-                    panelChip("RSI", $chRsi); panelChip("MACD", $chMacd); panelChip("Stoch", $chStoch)
-                    panelChip("ADX", $chAdx); panelChip("Vol", $chVol); panelChip("Log", $chLog)
+                    // Scrolls sideways when the chips outgrow a narrow phone, instead of wrapping.
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 6) {
+                            panelChip("Levels", $chLevels)
+                            panelChip("RSI", $chRsi); panelChip("MACD", $chMacd); panelChip("Stoch", $chStoch)
+                            panelChip("ADX", $chAdx); panelChip("Vol", $chVol); panelChip("Log", $chLog)
+                        }
+                    }
                     // ⟲ reset (native — the chart page takes no touches): autoscale + newest bar.
                     Button { ChartWebViewStore.shared.reset() } label: {
                         Image(systemName: "arrow.counterclockwise")
@@ -590,9 +598,8 @@ struct ChartScreenView: View {
                             .background(Color(.tertiarySystemFill), in: RoundedRectangle(cornerRadius: 6))
                     }
                     .buttonStyle(.plain)
-                    Spacer()
-                    Link("TradingView", destination: URL(string: "https://www.tradingview.com")!)
-                        .font(Theme.micro).foregroundStyle(.tertiary)
+                    // No "TradingView" text link here: the chart's own attribution logo (LWC v5
+                    // default, bottom-left of the price pane) already credits it and links out.
                 }
                 .padding(.horizontal, 12)
 
