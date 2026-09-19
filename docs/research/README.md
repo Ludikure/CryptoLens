@@ -41,6 +41,7 @@ for the graph/backlink view). Links use `[[note-name]]` wikilink syntax.
 - [[strategy-targets-bands]] — band defaults, crypto runner widening, target selection.
 - [[strategy-counter-trend]] — counter-trend reversal setups.
 - [[strategy-levels]] — S/R validation: tags are noise; the "+4.3pp vs random" was a control artifact (retracted 2026-09-19, [[level-chart-lines]]).
+- [[fomc-surprise-btc]] — Fed rate SURPRISES move BTC: 2.8× the 2h range, hawkish → down (r −0.41); contemporaneous, not a forecast.
 - [[level-chart-lines]] — the chart's own lines (S/R clusters, VWAP, POC/VA) vs a same-distance random price: none is a level.
 - [[strategy-mixed-gate]] — 🟡 OPEN: the `biases_MIXED` ML gate sits above the base rate of the
   cell it unlocks (ML≥70 = 6.3% of bars). Pre-declared test, nothing shipped, nothing measured yet.

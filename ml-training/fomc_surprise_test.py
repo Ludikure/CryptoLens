@@ -56,8 +56,9 @@ def boot_mean(x, rng, n=N_BOOT):
 def main():
     ev = pd.read_csv(EV, parse_dates=['date_time_et'])
     ev = ev[ev['Date'] >= '2020-01-01'].copy()
+    # .timestamp(), not astype('int64'): the datetime unit is not guaranteed to be ns (it is ms here)
     ev['t_utc'] = (ev['date_time_et'].dt.tz_localize('America/New_York').dt.tz_convert('UTC')
-                   .dt.floor('h').astype('int64') // 10**9)
+                   .dt.floor('h').map(lambda x: int(x.timestamp())))
     ev = ev.rename(columns={'PC_y': 'PC_surp'})
     # days to exclude from baselines: every FOMC statement or minutes day (UTC dates)
     usmpd_min = pd.read_csv(EV)['Date']
