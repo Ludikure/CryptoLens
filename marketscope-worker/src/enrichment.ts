@@ -335,12 +335,43 @@ function surpriseOf(actual: string | null, forecast: string | null): string | nu
   if (a < e * 0.99) return 'MISS';
   return 'IN-LINE';
 }
+// ONE process-wide copy of the calendar (2026-09-19). FairEconomy rate-limits by IP — HTTP 429 with
+// `retry-after: 255` measured from the box — and this was called uncached from the per-minute cron's
+// precheck AND every analysis. A throttled call returned [], which silently switched the whole
+// macro guard off (pre- and post-event alike) for as long as the limit held. Now: refresh at most
+// every CAL_TTL_MS, never before Retry-After, and serve the last good copy through any failure.
+// The per-event flags (isUpcoming etc.) are recomputed from `nowMs` on every call, so a cached copy
+// is exactly as correct as a fresh one for timing; only newly-published actuals can lag.
+const CAL_URL = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json';
+const CAL_TTL_MS = 15 * 60 * 1000;
+const CAL_STALE_MAX_MS = 7 * 24 * 3600 * 1000;
+let calCache: { fetchedAt: number; items: any[] } | null = null;
+let calBlockedUntil = 0;
+
+/** Test hook: forget the cached calendar and any rate-limit backoff. */
+export function resetEconomicCalendarCache(): void { calCache = null; calBlockedUntil = 0; }
+
+async function loadCalendar(nowMs: number): Promise<any[] | null> {
+  const usable = () => (calCache && nowMs - calCache.fetchedAt < CAL_STALE_MAX_MS ? calCache.items : null);
+  if ((calCache && nowMs - calCache.fetchedAt < CAL_TTL_MS) || nowMs < calBlockedUntil) return usable();
+  try {
+    const r = await fetch(CAL_URL, { headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)' } });
+    if (r.status === 429) {
+      const ra = Number(r.headers.get('retry-after'));
+      calBlockedUntil = nowMs + (Number.isFinite(ra) && ra > 0 ? ra * 1000 : 5 * 60 * 1000);
+      console.warn(`[econ-calendar] 429 from FairEconomy; backing off ${Math.round((calBlockedUntil - nowMs) / 1000)}s, serving ${calCache ? 'cached' : 'NO'} calendar`);
+    } else if (r.ok) {
+      const arr = await r.json();
+      if (Array.isArray(arr)) { calCache = { fetchedAt: nowMs, items: arr }; return arr; }
+    }
+  } catch { /* network error: fall through to the last good copy */ }
+  return usable();
+}
+
 export async function fetchEconomicEvents(nowMs: number): Promise<EconomicEventOut[]> {
   try {
-    const r = await fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.json', { headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)' } });
-    if (!r.ok) return [];
-    const arr = await r.json() as any[];
-    if (!Array.isArray(arr)) return [];
+    const arr = await loadCalendar(nowMs);
+    if (!arr) return [];
     const etMidnight = etStartOfDayMs(nowMs);
     const out: EconomicEventOut[] = [];
     for (const it of arr) {
