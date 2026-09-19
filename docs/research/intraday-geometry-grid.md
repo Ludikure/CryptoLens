@@ -1,6 +1,7 @@
 # Pre-declared: is ANY stop × target geometry profitable at 1H / 2H / 4H scale, after costs?
 
-**Status: PRE-DECLARATION. Written and committed before the grid was computed.** (A descriptive
+**Status: RESULT IN — REJECTED (2026-09-19). Pre-declared at `b60a332`, development committed at
+`c6ad3be` before the one holdout look.** (A descriptive
 single-cell check — 0.25 ATR stop / 0.75 ATR target on BTC — was run earlier the same day and is
 quoted under "Prior"; nothing else has been computed.)
 
@@ -81,6 +82,31 @@ of the three are negative in development already. Best of all 300 cells is long-
 at +0.054R — drift, not eligible. (Display bug: the win% column printed 0.0 for `both`, whose
 averaged R never equals the target; not a verdict field, fixed.)
 
-## HOLDOUT RESULT
+## HOLDOUT RESULT (2026-09-19) — REJECTED: no geometry is profitable at 1H / 2H / 4H scale
 
-*(not yet run)*
+2025-01 → 2026-08, 72,750 entries per cell, the three carried cells evaluated once:
+
+| carried cell | holdout net R | 95% CI | gross R | Holm p | half-years > 0 | |
+|---|---:|---|---:|---:|---:|---|
+| 1H · 3 ATR · R:R 5 · momentum | −0.055 | [−0.080, −0.030] | +0.024 | 1.00 | 1/14 | FAIL |
+| 2H · 3 ATR · R:R 5 · momentum | −0.021 | [−0.053, +0.014] | +0.033 | 1.00 | 5/14 | FAIL |
+| 4H · 3 ATR · R:R 5 · momentum | +0.003 | [−0.048, +0.059] | +0.038 | 1.00 | 9/14 | FAIL |
+
+**The whole 300-cell map is one line: net ≈ gross − fee, with gross ≈ 0.** A tight stop does not
+change the odds (win rate sits at the zero-edge rate for its R:R under every rule); it only makes
+the fixed round-trip cost a larger share of R — 0.78R at 0.25 ATR on the 1H scale, 0.03R at 3 ATR on
+the 4H scale. The best corner of the grid (widest stop, farthest target, slowest scale) gets to
+about zero net and no further. The small positive gross (+0.02 to +0.04R at R:R 5) is the fat-tail
+convexity [[strategy-variance-harvest]] already measured, and it is smaller than the cost.
+
+### Predictions scored
+
+1. No carried cell passes — **held.**
+2. Monotone in stop size and in R:R — **held** at every scale.
+3. Best eligible cell ≥ 2 ATR × R:R ≥ 3, within ±0.03R of zero — **held** for 2H/4H (−0.024, +0.016);
+   1H slightly outside (−0.047).
+4. `momentum` / `fade` within ±0.02R of `both` — **held** (largest gap 0.007R).
+
+**Consequence:** lower timeframes and tighter stops are closed as a direction-free idea — they make
+the cost problem worse by construction. Any future intraday idea must first show a gross edge larger
+than its fee in R: at a 1 ATR stop that is 0.20R (1H), 0.13R (2H), 0.09R (4H) per trade.

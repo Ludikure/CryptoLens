@@ -5,6 +5,18 @@ re-proposing anything** — "did we try X?" lives here. Methodology for all of t
 [[edge-methodology]]. When something here gets revived and works, move it to its own note
 and link back.
 
+## Tight stops / far targets on 1H-2H-4H scale (e.g. risk 0.25 ATR for 0.75) — REJECTED 2026-09-19
+[[intraday-geometry-grid]], pre-declared `b60a332`. 300 cells: ATR scale {1H,2H,4H} × stop
+{0.25…3 ATR} × R:R {1…5} × {both, momentum, fade, long, short}; BTC/ETH/SOL/XRP/DOGE 5-minute
+paths, 0.18% round trip; best cell per scale chosen on 2020-24, judged once on 2025-26.
+```
+net R ≈ −(fee in R) everywhere; gross within ±0.04R of zero; win rate = the zero-edge rate
+fee in R:  0.25 ATR stop → 0.78 (1H) / 0.53 (2H) / 0.36 (4H);   3 ATR stop → 0.07 / 0.04 / 0.03
+carried (3 ATR × 5R × momentum):  1H −0.055R   2H −0.021R   4H +0.003R [−0.05,+0.06]   all FAIL
+```
+A tight stop never changes the odds, only the fee's share of R. Any intraday idea needs a GROSS edge
+above its fee in R first (1 ATR stop: 0.20R / 0.13R / 0.09R).
+
 ## Spot flow + derivatives positioning → BTC direction (4h / 24h / 72h) — REJECTED 2026-09-19
 [[flow-positioning-direction]], pre-declared at `cc8ffaa`, dev verdicts `0e36916` before a one-time
 holdout (2025-09 → 2026-09). Three-exchange spot aggressive flow (Binance/Bybit/OKX), Binance perp
