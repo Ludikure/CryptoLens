@@ -58,6 +58,29 @@ stops; at tight stops the fee term dominates and the sign is not in doubt.
    of zero.
 4. `momentum` and `fade` are within ±0.02R of `both` everywhere: no direction information.
 
-## RESULT
+## DEVELOPMENT RESULT (2026-09-19) — committed before the holdout
+
+197,441 entries per cell (5 coins, 2020-06 → 2024-12). Mean NET R per entry, direction-agnostic:
+
+| stop (ATR) | 1H: R:R 1 / 2 / 3 / 5 | 2H | 4H | fee in R (1H / 2H / 4H) |
+|---|---|---|---|---|
+| 0.25 | −0.80 / −0.77 / −0.76 / −0.76 | −0.54 … −0.52 | −0.36 … −0.35 | 0.78 / 0.53 / 0.36 |
+| 0.5 | −0.39 … −0.38 | −0.27 … −0.26 | −0.18 … −0.16 | 0.39 / 0.27 / 0.18 |
+| 1 | −0.20 … −0.18 | −0.13 … −0.10 | −0.09 … −0.05 | 0.20 / 0.13 / 0.09 |
+| 2 | −0.10 … −0.08 | −0.07 … −0.04 | −0.045 / −0.030 / −0.017 / −0.005 | 0.10 / 0.07 / 0.04 |
+| 3 | −0.065 … −0.053 | −0.044 … −0.027 | −0.030 / −0.014 / −0.006 / **+0.001** | 0.07 / 0.04 / 0.03 |
+
+**Net R ≈ −(fee in R) in every cell**: gross is within ±0.025R of zero everywhere (1H gross map:
+−0.012 … +0.025), so the geometry only decides how large the fee is in R. Both gradients are
+monotone — wider stop and higher R:R are better at every scale (prediction 2 held). Rules are
+indistinguishable (1H: both −0.300, momentum −0.303, fade −0.296; prediction 4 held).
+
+**Carried to the holdout** (best eligible cell per scale — all three are the grid's corner, 3 ATR ×
+R:R 5 × momentum): 1H net −0.047R (gross +0.019), 2H −0.024R (+0.020), **4H +0.016R** (+0.046). Two
+of the three are negative in development already. Best of all 300 cells is long-only 4H 3 ATR × 5R
+at +0.054R — drift, not eligible. (Display bug: the win% column printed 0.0 for `both`, whose
+averaged R never equals the target; not a verdict field, fixed.)
+
+## HOLDOUT RESULT
 
 *(not yet run)*

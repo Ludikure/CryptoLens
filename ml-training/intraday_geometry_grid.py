@@ -173,7 +173,7 @@ def main():
         for s in STOPS:
             row = m.xs(s, level='stop')
             print(f"  stop {s:>4} ATR " + "".join(f"{row.loc[r, 'net']:>+10.3f}" for r in RRS)
-                  + f"{row['fee'].mean():>11.2f}{row.loc[3.0, 'win'] * 100:>10.1f}")
+                  + f"{row['fee'].mean():>11.2f}{(D.loc[(sc, s, 3.0, 'long'), 'win'] + D.loc[(sc, s, 3.0, 'short'), 'win']) * 50:>10.1f}")
     print("\n  same map, GROSS (before costs), 1H scale: " + "  ".join(
         f"stop {s}: " + "/".join(f"{D.loc[(1, s, r, 'both'), 'gross']:+.3f}" for r in RRS) for s in STOPS))
 
