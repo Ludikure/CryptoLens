@@ -142,4 +142,7 @@ Some continuation for two more hours, nothing reliable after, and six post-hoc t
   been kept on principle as "untestable". FOMC only — CPI and payrolls remain unmeasured.
 - A stop sized for a normal afternoon sits inside the FOMC 2h range almost three times over.
 
-Nothing ships. Scope: surviving large caps, 53 meetings, one regime of Fed policy (2020-2026).
+**Shipped 2026-09-19 (`23b3674`):** the macro guard stays IMMINENT for 4h after an FOMC
+announcement. Found while shipping it (`f7b4286`): the calendar feed was rate-limited and returned
+nothing, so the guard had been silently off whenever the limit held. Scope: surviving large caps,
+53 meetings, one regime of Fed policy (2020-2026).
