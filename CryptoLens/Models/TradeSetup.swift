@@ -121,6 +121,13 @@ struct TradeOutcome: Codable {
     var state: SetupState
     var pendingExpiresAt: Date?    // 12h after creation for conditional setups
     var reEvalResult: ReEvalResult?
+    /// The server row's own `terminal` flag. `resolved` alone misses a server-only terminal: the
+    /// 7-day untriggered prune closes a row whose state stays 'active' with nothing hit. False on
+    /// legacy and pre-2026-09-19 snapshots, where `resolved` is the only evidence.
+    var serverTerminal: Bool
+
+    /// Whether the setup is finished, by the server's word or the local state machine's.
+    var isClosed: Bool { serverTerminal || resolved }
 
     /// TERMINAL state — the trade is fully done and excursion tracking should STOP.
     /// True only on a hard close: invalidated, expired, stop hit, or TP2 hit.
@@ -152,6 +159,7 @@ struct TradeOutcome: Codable {
         maxFavorable = 0; maxAdverse = 0; outcomeTime = nil
         breakevenActivated = false; partialTaken = false
         state = .active; pendingExpiresAt = nil; reEvalResult = nil
+        serverTerminal = false
     }
 
     init(from decoder: Decoder) throws {
@@ -169,6 +177,7 @@ struct TradeOutcome: Codable {
         state = (try? c.decode(SetupState.self, forKey: .state)) ?? .active
         pendingExpiresAt = try? c.decodeIfPresent(Date.self, forKey: .pendingExpiresAt)
         reEvalResult = try? c.decodeIfPresent(ReEvalResult.self, forKey: .reEvalResult)
+        serverTerminal = (try? c.decode(Bool.self, forKey: .serverTerminal)) ?? false
     }
 
     var result: String {

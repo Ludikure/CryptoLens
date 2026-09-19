@@ -55,7 +55,19 @@ enum WatchLevels {
     /// Assemble the near-price levels worth watching for this analysis, ranked and de-duplicated.
     /// Filters to within ~2.5×ATR of price (the "in play" band the prompt tags), merges levels
     /// closer than 0.2×ATR (keeping the higher-priority role), and caps the count to avoid clutter.
+    ///
+    /// The setup's entry/stop/targets are drawn only while the server still has that setup open.
+    /// The analysis keeps its own frozen copy, so without this check a setup the server invalidated
+    /// or resolved kept its lines on the chart for as long as the analysis stayed cached.
+    @MainActor
     static func build(result: AnalysisResult, maxLevels: Int = 8) -> [WatchLevel] {
+        let closed = result.tradeSetups.first.map {
+            TrackedSetupsSnapshot.shared.isClosed($0, symbol: result.symbol)
+        } ?? false
+        return build(result: result, maxLevels: maxLevels, includeSetup: !closed)
+    }
+
+    static func build(result: AnalysisResult, maxLevels: Int, includeSetup: Bool) -> [WatchLevel] {
         let price = result.daily.price
         // Belt-and-braces on the ATR fallback (2026-07-31). `??` only catches a NIL atr, never a
         // ZERO one — and the worker used to round every price-shaped value to 2dp, so on any
@@ -88,8 +100,8 @@ enum WatchLevels {
             for h in ms.swingHighs.prefix(2) { raw.append((h, .resistance, "Swing high")) }
             for l in ms.swingLows.prefix(2) { raw.append((l, .support, "Swing low")) }
         }
-        // Trade setup levels — always kept.
-        if let setup = result.tradeSetups.first {
+        // Trade setup levels — always kept while the setup is live.
+        if includeSetup, let setup = result.tradeSetups.first {
             raw.append((setup.entry, .entry, "Entry"))
             raw.append((setup.stopLoss, .stop, "Stop"))
             raw.append((setup.tp1, .target, "TP1"))

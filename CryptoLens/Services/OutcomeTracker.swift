@@ -34,8 +34,17 @@ enum OutcomeTracker {
     /// analysis refresh, at app launch, and when the Outcome dashboard opens. Best-effort — on
     /// any failure the previous snapshot keeps serving (offline dashboards).
     static func refresh() async {
-        guard let resp = await WorkerTrackedSetupsService.fetch() else { return }
+        guard let resp = await WorkerTrackedSetupsService.fetch() else {
+            // Offline or failed: views that have seen nothing yet (a cold launch) get the last disk
+            // snapshot rather than no answer at all.
+            if await MainActor.run(body: { !TrackedSetupsSnapshot.shared.loaded }) {
+                let cached = await allServerSetupsAsync()
+                await MainActor.run { TrackedSetupsSnapshot.shared.publish(cached) }
+            }
+            return
+        }
         let setups = resp.setups.compactMap { TrackedSetup(dto: $0) }
+        await MainActor.run { TrackedSetupsSnapshot.shared.publish(setups) }
         let flats = resp.flats.map { dto in
             FlatOutcome(symbol: dto.symbol,
                         priceAtFlat: dto.priceAtSetup,
@@ -99,6 +108,13 @@ enum OutcomeTracker {
 
     private static func mergedFlatsLocked(symbol: String? = nil) -> [FlatOutcome] {
         serverFlatsLocked().filter { symbol == nil || $0.symbol == symbol } + legacyFlatsLocked(symbol: symbol)
+    }
+
+    /// The raw server snapshot from disk, off the main thread.
+    private static func allServerSetupsAsync() async -> [TrackedSetup] {
+        await withCheckedContinuation { continuation in
+            ioQueue.async { continuation.resume(returning: serverSetupsLocked()) }
+        }
     }
 
     // MARK: - Active Setups Query
@@ -541,6 +557,7 @@ struct TrackedSetup: Codable, Identifiable {
 
         var o = TradeOutcome()
         o.state = SetupState(rawValue: dto.state) ?? .active
+        o.serverTerminal = dto.terminal
         o.entryHit = dto.entryHit
         if let hitAt = dto.entryHitAt { o.entryHitTime = Date(timeIntervalSince1970: hitAt / 1000) }
         o.stopHit = dto.stopHit
@@ -631,4 +648,45 @@ struct OutcomeStats {
     let falseFlats: Int
     let falseFlatRate: Double
     let recentSetups: [TrackedSetup]
+}
+
+/// The server's tracked-setup rows, in memory and observable, for views that must redraw when the
+/// server's verdict on a setup changes. `OutcomeTracker.refresh()` publishes into it.
+///
+/// It exists for the chart overlay (2026-09-19). An analysis carries its own copy of each setup,
+/// frozen at analysis time, so the chart went on drawing Entry / Stop / TP1 / TP2 for a setup the
+/// server had already invalidated ("ML_WIN below 50%" an hour after registration) — lines for a
+/// trade that no longer existed, on the screen the user reads to decide whether to trade.
+@MainActor
+final class TrackedSetupsSnapshot: ObservableObject {
+    static let shared = TrackedSetupsSnapshot()
+
+    @Published private(set) var setups: [TrackedSetup] = []
+    /// False until the first publish, so a cold launch can tell "no rows" from "not loaded yet".
+    private(set) var loaded = false
+
+    func publish(_ rows: [TrackedSetup]) {
+        loaded = true
+        setups = rows
+    }
+
+    /// Whether the server has closed the row this analysis setup was registered as.
+    ///
+    /// The analysis response and the server row carry different ids, so the match is by geometry
+    /// (the journal links them the same way). Among identical geometries the NEWEST row decides —
+    /// a re-run can register the same numbers again, and that fresh row is the live one.
+    ///
+    /// Hides only on positive evidence. No matching row — not yet synced, offline, or older than
+    /// the endpoint's 200-row window — keeps the setup drawn, as before this existed.
+    func isClosed(_ setup: TradeSetup, symbol: String) -> Bool {
+        func same(_ a: Double, _ b: Double) -> Bool { abs(a - b) <= max(abs(a), abs(b)) * 1e-9 }
+        let match = setups
+            .filter {
+                $0.symbol == symbol && $0.setup.direction == setup.direction &&
+                same($0.setup.entry, setup.entry) && same($0.setup.stopLoss, setup.stopLoss) &&
+                same($0.setup.tp1, setup.tp1)
+            }
+            .max { $0.timestamp < $1.timestamp }
+        return match?.outcome.isClosed ?? false
+    }
 }

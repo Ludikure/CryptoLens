@@ -138,6 +138,8 @@ struct ChartTabContent: View {
     @State private var biasChanges: [String] = []
     @State private var activeSetups: [TrackedSetup] = []
     @State private var tradesExpanded = false
+    // Redraws the levels chart when the server closes the analysis setup (WatchLevels.build).
+    @ObservedObject private var tracked = TrackedSetupsSnapshot.shared
 
     private var selectedSymbol: String {
         service.currentSymbol ?? Constants.allCoins[0].id
@@ -510,6 +512,8 @@ struct ChartScreenView: View {
     // pre-rendered chart matches what this tab builds.
     @AppStorage("chart_tf_index") private var chartTFIndex = 1  // 0=Daily, 1=4H(crypto)/1H(stock), 2=1H
     @State private var chartPayload: ChartPayload?   // memoized; rebuilt only when inputs change
+    // The server's verdict on the analysis setup decides whether its lines are drawn.
+    @ObservedObject private var tracked = TrackedSetupsSnapshot.shared
     // Toggleable sub-panels (persisted; shared keys with the classic panel switches).
     @AppStorage("chart_rsi") private var chRsi = true
     @AppStorage("chart_macd") private var chMacd = true
@@ -530,7 +534,9 @@ struct ChartScreenView: View {
     private var chartSignature: String {
         let r = service.currentResult
         let ts = r.map { Int($0.timestamp.timeIntervalSince1970) } ?? 0
-        return "\(r?.symbol ?? "")|\(ts)|\(chartTFIndex)|\(panelsList.joined(separator: ","))|\(chVol)|\(chLog)|\(colorScheme == .dark)"
+        // Flips when the server closes the setup, so its lines come off without a new analysis.
+        let setupClosed = r.flatMap { res in res.tradeSetups.first.map { tracked.isClosed($0, symbol: res.symbol) } } ?? false
+        return "\(r?.symbol ?? "")|\(ts)|\(chartTFIndex)|\(panelsList.joined(separator: ","))|\(chVol)|\(chLog)|\(colorScheme == .dark)|\(setupClosed)"
     }
 
     private func rebuildChart() {
@@ -701,6 +707,8 @@ struct AITabContent: View {
     @EnvironmentObject var service: AnalysisService
     @Binding var showHistory: Bool
     @State private var historyCount: Int = 0
+    // Redraws the levels chart when the server closes the analysis setup (WatchLevels.build).
+    @ObservedObject private var tracked = TrackedSetupsSnapshot.shared
 
     private var selectedSymbol: String {
         service.currentSymbol ?? Constants.allCoins[0].id
