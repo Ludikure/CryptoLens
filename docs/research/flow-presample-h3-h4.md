@@ -1,7 +1,7 @@
 # Pre-declared: do the two surviving leads (H3, H4) hold on data no analysis has touched?
 
-**Status: PRE-DECLARATION. Written and committed before the pre-sample data was downloaded or any
-number in the RESULT section was computed.**
+**Status: RESULT IN (2026-09-19) — H3 INCONCLUSIVE (predicted sign at every horizon; Holm ~0.078
+after Monte Carlo correction), H4 INCONCLUSIVE (≈ 0). Pre-declared at `4966bf8`.**
 
 Related: [[flow-positioning-direction]], [[cascade-exhaustion]], [[rejected-hypotheses]].
 
@@ -71,6 +71,57 @@ a failure of the idea or a success of the test.
    and such leads usually fade on new data.
 3. Venue agreement ≥ 80% for both (Binance dominates).
 
-## RESULT
+## RESULT (2026-09-19) — H3 INCONCLUSIVE, leaning positive in a third disjoint period; H4 INCONCLUSIVE
 
-*(not yet run)*
+**Venue agreement (on seen data, before any pre-sample number):** Jaccard of treated events vs the
+three-venue flags — H3 0.86 (Binance only) / 0.93 (Binance + OKX); H4 0.81 / 0.86. Both clear the
+0.70 bar, so both were tested. (Jaccard, the stricter of the two natural "agreement" measures, was
+chosen before the result; the share-of-3-venue-events-kept reads 0.86-0.96.)
+
+Pre-sample 2020-10-01 → 2022-11-06, 18,408 hourly rows, OKX present from 2021-09-14:
+
+| | 4h | 24h | 72h | treated / comparison |
+|---|---|---|---|---|
+| H3 β (σ units) | +0.262 (p 0.094) | +0.197 (p 0.139) | **+0.512** [+0.09, +0.98] (p 0.008) | 12 / 189 |
+| H4 β (|z| ≥ 0.5) | +0.029 | −0.047 | −0.068 | 17 / 228 |
+
+**The script printed "H3: SUPPORTED" (Holm 0.048). That verdict does not survive its own Monte
+Carlo error, and is corrected here, against the finding.** The one-sided p comes from a 2,000-draw
+bootstrap; over 20 seeds the 72h p is 0.008-0.018, median **0.013**, so the Holm-adjusted p is
+~**0.078** and clears 0.05 in 1 of 20 seeds. The first run drew the lucky one. With the noise
+removed H3 has the predicted sign at all three horizons but no Holm-significant horizon:
+**INCONCLUSIVE**. **Standing rule: a bootstrap p within its own Monte Carlo error of a threshold is
+reported at its seed-median, not at whichever seed ran first.**
+
+What H3 looks like (post-result diagnostics, not a verdict):
+
+- The 12 treated events: mean 72h return **+3.14%** (median +4.54%, 9 of 12 up) vs **+0.03%**
+  (53% up) for the other 189 sharp-decline onsets.
+- Leave-one-out: the 72h β stays in [+0.40, +0.60], positive with any single event removed.
+- **Sign across three DISJOINT periods** (only this one unseen):
+
+| period | n | 4h | 24h | 72h |
+|---|---:|---:|---:|---:|
+| pre-sample 2020-10 → 2022-11 | 12 | +0.26 | +0.20 | +0.51 |
+| development 2023-02 → 2025-08 | 27 | +0.13 | +0.16 | +0.27 |
+| holdout 2025-09 → 2026-09 | 10 | −0.32 | +0.17 | +0.20 |
+
+Positive at 24h and 72h in all three, over 49 events. That is the most consistent directional
+pattern this project has measured — and every period on its own is too small to clear a corrected
+bar. It is a lead with a plausible mechanism (forced sellers gone, OI flushed, selling exhausting),
+not a finding.
+
+**H4 at |z| ≥ 0.5 did not replicate:** β ≈ 0 at every horizon on 17 events — the usual fate of a
+threshold chosen after seeing the data.
+
+### Predictions scored
+
+1. H3 positive at 24h/72h, INCONCLUSIVE — **held** (after the Monte Carlo correction).
+2. H4 mixed, INCONCLUSIVE or NOT SUPPORTED — **held** (INCONCLUSIVE, β ≈ 0).
+3. Venue agreement ≥ 80% — **held** (0.81-0.93).
+
+### Next
+
+No new unseen data exists before 2020 (Binance OI metrics start 2020-09). The only way forward is
+TIME: re-run `flow_backfill.py` + this script on events after 2026-09-19 once ~15 new H3 events
+exist (~1.5-2 years at the observed rate). No server work is needed — the archives publish daily.

@@ -253,6 +253,10 @@ bet long into a year in which BTC fell (holdout IC of the baseline −0.10 at 24
 - **Funding as a linear predictor is actively harmful** out of sample (+0.05 to +0.24 log-loss in
   development) — its level shifts regime, and a fixed weight extrapolates.
 
+**Follow-up (2026-09-19, [[flow-presample-h3-h4]]):** on 2020-10 → 2022-11, data no flow analysis
+had touched, H3 had the predicted sign at all three horizons (72h +0.51σ, 12 events) but is
+INCONCLUSIVE after Monte Carlo correction (Holm ~0.078); H4 at |z| ≥ 0.5 did not replicate (β ≈ 0).
+
 ### Predictions scored
 
 1. No Layer A set passes at 24h/72h — **held** (none passes at any horizon).

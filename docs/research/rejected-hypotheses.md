@@ -20,6 +20,9 @@ H5 regime rule (H3 72h side/lo)  adopted on 5 events, FAILED holdout
 Trading rule (24h, after costs)  -45%/yr net (baseline -59%); both lose BEFORE costs
 ```
 Price-up and aggressive-buying are nearly the same event, so "rally without buying" barely exists.
+Follow-up on unseen 2020-10..2022-11 ([[flow-presample-h3-h4]]): H3 positive at every horizon (72h
++0.51σ, 12 events), INCONCLUSIVE after Monte Carlo correction; positive at 24h/72h in all three
+disjoint periods (49 events) — the lead to re-test with time. H4 at z≥0.5 did not replicate.
 
 ## ⚠️ "S/R levels are real locations (+4.3pp vs random)" — RETRACTED 2026-09-19
 [[level-chart-lines]]. The [[strategy-levels]] control discarded every random line within ~0.6%
