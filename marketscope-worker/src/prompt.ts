@@ -457,6 +457,28 @@ export interface DerivativesData { fundingRatePercent: number; avgFundingRate: n
 export interface PositioningSnapshot { fundingSentiment: string; oiTrend: string; crowding: string; crowdingCode: string; smartMoneyBias: string; takerPressure: string; squeezeRisk: { level: string; direction: string }; signals: Array<{ strength: string; message: string }>; }
 export interface StockSentimentData { vix?: number | null; vixLevel: string; vixChange?: number | null; shortPercentOfFloat?: number | null; shortRatio?: number | null; fiftyTwoWeekPosition: number; putCallRatio?: number | null; }
 interface EconomicEvent { title: string; country: string; isHighImpact: boolean; isUpcoming: boolean; isRecentlyReleased: boolean; date: number; actual?: string | null; forecast?: string | null; surprise?: string | null; previous?: string | null; }
+
+/** Hours after an FOMC announcement during which the macro guard stays IMMINENT (2026-09-19).
+ *  The guard used to look only at UPCOMING events, so it lifted the moment the statement landed —
+ *  exactly when the move starts. docs/research/fomc-surprise-btc.md, 53 scheduled meetings
+ *  2020-2026: BTC's range in the 2h after the statement is 2.77× a normal afternoon (4h: 2.55×),
+ *  and its direction follows a surprise nobody knows beforehand (hawkish → down, r −0.41). Measured
+ *  for FOMC only; CPI / payrolls are not, so this window applies to FOMC only. */
+export const FOMC_POST_EVENT_HOURS = 4;
+
+/** An FOMC rate decision, statement, projections or press conference — the events the test
+ *  measured. Minutes (a different, untested event) and member speeches are excluded. */
+export function isFomcAnnouncement(e: Pick<EconomicEvent, 'title' | 'isHighImpact'>): boolean {
+  return e.isHighImpact && /FOMC|Federal Funds Rate/i.test(e.title) && !/Minutes|Member|Speaks/i.test(e.title);
+}
+
+/** The latest FOMC announcement released within the post-event window, or null. By timestamp, not
+ *  `isRecentlyReleased` (which means "since ET midnight" and says nothing about the 4h window). */
+export function recentFomcAnnouncement(events: EconomicEvent[], nowMs: number): EconomicEvent | null {
+  const hits = events.filter(e => isFomcAnnouncement(e) && e.date <= nowMs
+    && nowMs - e.date < FOMC_POST_EVENT_HOURS * 3600 * 1000);
+  return hits.length ? hits.reduce((a, b) => (b.date > a.date ? b : a)) : null;
+}
 export interface MacroSnapshot { macroRegime?: string | null; vix?: number | null; treasury10Y?: number | null; treasury2Y?: number | null; yieldSpread?: number | null; fedFundsRate?: number | null; usdIndex?: number | null; }
 export interface SpotPressure { takerBuyRatio: number; takerBuyLabel: string; cvd24h: number; cvdTrend: string; bookRatio?: number | null; bookLabel?: string | null; }
 interface OutcomeHistoryItem { direction: string; entry: number; outcome: string; mlProb?: number | null; conviction?: string | null; }
@@ -899,7 +921,8 @@ export function buildUserPrompt(input: BuildPromptInput): {
         if (trendAvg > 0 && counterAvg > trendAvg * 1.2 && counterAvg > avgVol * 0.3) killVolume = true;
       }
       if (derivatives) { const fr = derivatives.fundingRatePercent; if (dailyBearish && fr < -0.01) killFunding = true; if (dailyBullish && fr > 0.01) killFunding = true; }
-      killMacro = economicEvents.some(e => e.isHighImpact && e.isUpcoming && (e.date - nowMs) > 0 && (e.date - nowMs) < 4 * 3600 * 1000);
+      killMacro = economicEvents.some(e => e.isHighImpact && e.isUpcoming && (e.date - nowMs) > 0 && (e.date - nowMs) < 4 * 3600 * 1000)
+        || recentFomcAnnouncement(economicEvents, nowMs) !== null;   // and the 4h AFTER an FOMC announcement
 
       // `killDivergence` no longer contributes to ANY_KILLED (2026-08-25). It is still COMPUTED and
       // still REPORTED below, because it is informative context for the model — it just no longer
@@ -954,7 +977,14 @@ export function buildUserPrompt(input: BuildPromptInput): {
 
     // Phase 5 — Macro event window
     const highImpactUpcoming = economicEvents.filter(e => e.isHighImpact && e.isUpcoming);
-    if (highImpactUpcoming.length) {
+    const postFomc = recentFomcAnnouncement(economicEvents, nowMs);
+    if (postFomc) {
+      // After the statement, not before it: the window the upcoming-only check used to miss.
+      const hoursSince = (nowMs - postFomc.date) / 3600000;
+      L(`Macro Risk: IMMINENT — ${postFomc.title} released ${f(hoursSince, 1)}h ago (post-FOMC window, ${FOMC_POST_EVENT_HOURS}h: BTC's range runs ~2.8x normal after the statement and its direction follows the policy surprise)`);
+      L('Conviction Cap: LOW (no trade)');
+      envMacroRisk = 'IMMINENT';
+    } else if (highImpactUpcoming.length) {
       const nearest = highImpactUpcoming[0];
       const hoursUntil = (nearest.date - nowMs) / 3600000;
       const macroRisk = hoursUntil <= 2 ? 'IMMINENT' : hoursUntil <= 4 ? 'NEARBY' : hoursUntil <= 12 ? 'UPCOMING' : 'ON_HORIZON';

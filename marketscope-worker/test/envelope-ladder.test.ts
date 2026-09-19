@@ -15,6 +15,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { envelopeFor, BIAS, MIN_STOCK_INFO } from './helpers/envelope';
+import { FOMC_POST_EVENT_HOURS, recentFomcAnnouncement } from '../src/prompt';
 
 const NOW_MS = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'btc-rally-2026-08.json'), 'utf-8'))
   .fourH.slice(-1)[0].time + 14400e3;
@@ -129,5 +130,52 @@ describe('macro proximity gates by distance', () => {
     expect([...e.autoFlat, ...e.highBlocks, ...e.moderateBlocks].filter(r => r.startsWith('macro_')))
       .toEqual([]);
     expect(e.maxAllowed).toBe('HIGH');
+  });
+});
+
+// Post-FOMC window (2026-09-19). The guard used to consider only UPCOMING events, so it lifted the
+// instant the statement landed — when the move starts. docs/research/fomc-surprise-btc.md: BTC's
+// 2h range after the statement is 2.77× normal and its direction follows the policy surprise.
+describe('post-FOMC window keeps the macro guard on', () => {
+  const NOW = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'btc-rally-2026-08.json'), 'utf-8'))
+    .fourH.slice(-1)[0].time + 14400e3;
+  const released = (title: string, hoursAgo: number, isHighImpact = true) => [{
+    title, country: 'USD', isHighImpact, isUpcoming: false, isRecentlyReleased: true,
+    date: NOW - hoursAgo * 3600e3,
+  }];
+
+  it('auto-FLATs 1h after the statement, and says why', () => {
+    const e = envelopeFor({ ml: 0.80, ...BIAS.alignedBullish, economicEvents: released('FOMC Statement', 1) } as never);
+    expect(e.autoFlat).toContain('macro_IMMINENT');
+    expect(e.maxAllowed).toBe('FLAT');
+  });
+
+  it('holds through the press conference, to the end of the window', () => {
+    const e = envelopeFor({ ml: 0.80, ...BIAS.alignedBullish, economicEvents: released('Federal Funds Rate', 3.9) } as never);
+    expect(e.autoFlat).toContain('macro_IMMINENT');
+  });
+
+  it('lifts once the window has passed', () => {
+    const e = envelopeFor({ ml: 0.80, ...BIAS.alignedBullish,
+      economicEvents: released('FOMC Statement', FOMC_POST_EVENT_HOURS + 0.1) } as never);
+    expect([...e.autoFlat, ...e.highBlocks, ...e.moderateBlocks].filter(r => r.startsWith('macro_'))).toEqual([]);
+  });
+
+  it('does not fire on untested Fed events: minutes, member speeches, low impact', () => {
+    for (const ev of [released('FOMC Meeting Minutes', 1), released('FOMC Member Waller Speaks', 1),
+                      released('FOMC Statement', 1, false)]) {
+      const e = envelopeFor({ ml: 0.80, ...BIAS.alignedBullish, economicEvents: ev } as never);
+      expect(e.autoFlat).not.toContain('macro_IMMINENT');
+    }
+  });
+
+  it('does not extend to other released events (CPI was not measured)', () => {
+    const e = envelopeFor({ ml: 0.80, ...BIAS.alignedBullish, economicEvents: released('CPI m/m', 1) } as never);
+    expect(e.autoFlat).not.toContain('macro_IMMINENT');
+  });
+
+  it('picks the latest announcement, so the press conference extends the window', () => {
+    const evs = [...released('FOMC Statement', 4.2), ...released('FOMC Press Conference', 3.7)];
+    expect(recentFomcAnnouncement(evs as never, NOW)?.title).toBe('FOMC Press Conference');
   });
 });
