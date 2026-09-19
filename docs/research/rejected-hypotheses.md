@@ -5,6 +5,24 @@ re-proposing anything** — "did we try X?" lives here. Methodology for all of t
 [[edge-methodology]]. When something here gets revived and works, move it to its own note
 and link back.
 
+## CryptoCred's TA rules — entries, management, level quality — REJECTED 2026-09-19
+[[cryptocred-battery]], pre-declared `25a6137`, 24 symbols, 4H, 2020 → 2026-06, Holm per battery.
+```
+B1 entry signals vs momentum-matched bars (3R, net)   0/24 SUPPORTED; S4 OTE short, S7 RSI short NOT SUPPORTED
+   SFP / CDC reclaim / flip-retest limit               all within ±0.03R of an equally strong bar
+   leads: TK cross LONG +0.108R (p 0.055)   RSI-50 held LONG +0.057R, 13/13 half-years (p 0.070)
+B2 management vs HOLD (app geometry, paired)           0/12 material
+   M4 trail under swings, no target, LONG  +0.030R 12/13, seed-median Holm 0.060
+   M5 stop on the 4H close, LONG           +0.019R (under the 0.02 bar), −0.012R SHORT
+   M6 the live 6h tighten rule             −0.004 / +0.001R — immaterial
+B3 level hold rate vs same-distance random            0/7 REAL
+   first retest / rounded / age / MSB-origin / fib ext  all under +0.9pp
+   L4 "violent" pre-break touches  +1.6pp [+0.7, +2.4], 12/14, Holm 0.001 — under the +2pp bar
+   prior-day H/L + weekly open     −0.5pp [−1.0, −0.1], 1/14 — WORSE than random
+```
+Facts: an LTF close beyond a level is undone by the HTF close 31% (4H) / 37% (daily) of the time;
+93% of breaks retest; a break that lingers near the level fails 79% vs 53%; no equilibrium swing.
+
 ## Tight stops / far targets on 1H-2H-4H scale (e.g. risk 0.25 ATR for 0.75) — REJECTED 2026-09-19
 [[intraday-geometry-grid]], pre-declared `b60a332`. 300 cells: ATR scale {1H,2H,4H} × stop
 {0.25…3 ATR} × R:R {1…5} × {both, momentum, fade, long, short}; BTC/ETH/SOL/XRP/DOGE 5-minute

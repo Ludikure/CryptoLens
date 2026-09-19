@@ -1,6 +1,9 @@
 # Pre-declared: every untested CryptoCred rule, in three batteries
 
-**Status: PRE-DECLARATION. Written and committed before any battery number was computed.**
+**Status: DONE (2026-09-19). Pre-declared and committed at `25a6137`, before any battery number was
+computed. Result: 0 of 24 entry signals SUPPORTED, 0 of 12 management rules HELPS/HURTS, 0 of 7
+level classes REAL.** Leads, each below its bar: TK cross LONG, RSI-50 held LONG, trailing-no-target
+LONG (M4), and "violent" levels (L4).
 
 Related: [[cryptocred-rules-map]] (sections B and C), [[break-even-stop]], [[channel-breakout]],
 [[channel-rail-fade]], [[level-chart-lines]], [[intraday-geometry-grid]], [[edge-methodology]].
@@ -167,6 +170,68 @@ Verdicts: **no policy is HELPS or HURTS**. The two near-misses, both LONG only:
   measured today, and the second to do nothing to expectancy.
 
 
-## RESULT — Battery 3 (levels and facts)
+## RESULT — Battery 3 (levels and facts): no level class REAL; one lead (L4)
 
-*(not yet run)*
+`cred_levels.py`. Hold = a 0.5 ATR rejection before a 0.5 ATR close-through within 12 bars, on the
+first real retest (price must leave the zone first); every level is scored as its excess over a
+same-distance random price, 3 draws per event, same symbol and half-year. CIs are the wider of the
+symbol and calendar-week bootstraps. Holm is across the 7.
+
+| claim | n | hold vs comparison | gap [95% CI] | half-yrs | Holm | verdict |
+|---|---|---|---|---|---|---|
+| L1 flipped level, first retest vs random | 41,342 | 91.9 / 91.7% | +0.15 [−0.37, +0.66] | 6/14 | 1.000 | NOT SUPPORTED |
+| L2 rounded (≥ 6 bars) vs micro (≤ 3) retest | 16,485 / 16,765 | 91.8 / 91.7% | +0.18 [−0.89, +1.19] | 8/14 | 1.000 | NOT SUPPORTED |
+| L3 old vs young level (age terciles) | 13,815 / 14,266 | 91.8 / 92.0% | +0.24 [−0.62, +1.16] | 8/14 | 1.000 | NOT SUPPORTED |
+| **L4 "violent" vs mild pre-break touches** | 13,781 / 13,781 | 92.5 / 91.3% | **+1.60 [+0.71, +2.44]** | **12/14** | **0.001** | **INCONCLUSIVE** |
+| L5 MSB-origin swing vs other swings | 13,778 / 34,508 | 88.8 / 89.5% | +0.82 [−0.01, +1.62] | 11/14 | 0.189 | NOT SUPPORTED |
+| L6 prior-day H/L + weekly open vs random | 93,768 | 90.3 / 90.8% | **−0.53 [−0.96, −0.11]** | **1/14** | 1.000 | NOT SUPPORTED (worse) |
+| L7 fib 1.272 / 1.618 extension vs random ratio | 63,010 / 158,802 | 89.9 / 89.5% | +0.12 [−0.18, +0.42] | 9/14 | 1.000 | NOT SUPPORTED |
+
+Secondary: the second retest of a level that held its first scores +0.70pp over random, against
++0.15pp for the first. So "first test, best test" does not hold; if anything the order runs the
+other way, and both are noise. In L6, weekly opens do worst (−1.76pp), then prior-day highs
+(−0.69pp) and prior-day lows (−0.18pp).
+
+- **L4 is the first level-quality ranking in ten tests whose CI excludes zero.** Levels whose
+  pre-break touches were rejected hard hold +1.6pp more often than levels that were barely
+  rejected. The rank survives Holm (0.001) and holds in 12 of 14 half-years. It misses the
+  pre-declared +2pp bar, so it is INCONCLUSIVE and not a finding. Even at face value it moves the
+  failure rate from 8.7% to 7.5%. Hold rate is not a trade either: resting limits at levels lose
+  ([[channel-rail-fade]]). It is a lead for a fresh-sample test, not a feature.
+- **Disclosure: L4 was run twice.** The first run miscoded the declared definition as the pivot's
+  own 12-bar departure. That proxy gives +0.45pp [−0.35, +1.28]. The declared definition gives the
+  number in the table: the mean over pre-break touches (the pivot and each later re-entry of the
+  0.25 ATR zone) of the largest move away within 6 bars, capped at the break bar. The table
+  reports the declared version. Because the definition changed after one result was seen, the lead
+  counts for less.
+- **L5 was corrected in the same re-run.** Its "other swings" arm had included the origin swings
+  themselves. Excluding them moved the gap from +0.69 to +0.82pp. The verdict is unchanged.
+- **Prior-day highs and weekly opens hold WORSE than a random price, in 13 of 14 half-years.** This
+  is the second time an obvious calendar extreme has measured worse than random on crypto (crypto
+  monthly lows: [[level-monthly-extremes]]). It fits [[liquidation-map]]: stops cluster beyond the
+  levels everyone watches.
+
+**Facts** (95% CIs from a symbol-cluster bootstrap):
+
+| fact | result |
+|---|---|
+| F1 first 1H close beyond a 4H swing level → the 4H bar closes beyond it too | **69.4%** [68.6, 70.2] once the final hour is excluded (that hour's close IS the 4H close); 76.8% with it |
+| F1 the same for a daily level → the daily close | **62.6%** [61.3, 63.9] excluding the final hour; 64.1% with it |
+| F2 breakout retested (within 0.25 ATR, 30 bars) | 92.7% overall; 95.3% after 3 of 3 prior retests; 65.9% [60.1, 72.4] after 0 of 3 (n 320) |
+| F3 break fails (a close 0.5 ATR back through, 30 bars), by bars within 0.25 ATR in the 6 after | **0 bars 53.5%** · 1-2 bars 79.5% · 3-6 bars 78.8% |
+| F4 next swing / prior leg in [0.9, 1.1] minus the neighbouring bins | real +0.1pp [−0.8, +1.0]; shuffled −0.2pp; median ratio 0.44 vs 0.38 |
+
+- **F1:** he is right. On the 4H, 3 of 10 first lower-timeframe closes beyond a level are undone by
+  the bar's own close. On the daily, nearly 4 of 10 are.
+- **F2:** retests are the default: 93% of breaks come back to the level. Precedent correlates, but
+  the "no retest" case is rare (320 of 45k windows) and looks like a trending-regime marker, not a
+  tradable rule.
+- **F3:** "real breaks move away fast" is descriptively true and large: 53% failure against 79%.
+  Part of it is mechanical, because a close within 0.25 ATR is already halfway to the 0.5 ATR
+  failure line. Even breaks that leave cleanly fail more often than not. The tradable form (M1,
+  time stop) did nothing in Battery 2.
+- **F4:** there is no equilibrium-swing mode; 1.0 is as common as its neighbours, as it is under
+  shuffled returns.
+
+Prediction 3 held: no level class is REAL, F1 landed in 50-70%, and F4 has no mode. The one
+surprise is L4, which came closer than any level-quality ranking has before.

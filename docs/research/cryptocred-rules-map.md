@@ -1,6 +1,7 @@
 # CryptoCred's Technical Analysis Series — every testable rule, mapped to the vault
 
-**Status: MAP, not a test (2026-09-19).** Source: the user's PDF of CryptoCred lesson links. 12 of 14
+**Status: MAP (2026-09-19). Every B and C item has since been tested; see [[break-even-stop]] and
+[[cryptocred-battery]].** Source: the user's PDF of CryptoCred lesson links. 12 of 14
 YouTube lessons were read in full from auto-captions (lessons 3 and 11 are no longer available; the 8
 Medium articles block automated access). ~110 concrete rules extracted by six parallel readers;
 grouped here by what this vault already knows. Nothing below was measured today.
@@ -51,6 +52,13 @@ none. That is an honest teacher, and it means every rule here is a hypothesis, n
    **→ TESTED 2026-09-19 ([[break-even-stop]]): no material difference in expectancy (every cell
    inside ±0.02R); his "graveyard" is 3-13% of break-even exits, the saves 2-10× as common. The
    live rule stays — it lifts win rate and cuts variance at no cost.**
+**→ Items 2-5 and all of section C TESTED 2026-09-19 in three pre-declared batteries
+([[cryptocred-battery]]): 0/24 entry signals SUPPORTED (SFP and CDC indistinguishable from an
+equally strong bar), 0/12 management rules material (the tracker's 6h tighten rule included), 0/7
+level classes REAL. Leads below their bars: TK cross LONG, RSI-50 held LONG, trail-under-swings
+LONG, "violent" levels (+1.6pp). Facts: an LTF close beyond a level is undone by the HTF close 31%
+(4H) / 37% (daily) of the time; breaks that stall near the level fail 79% vs 53%.**
+
 2. **Time stops (L7, L13).** "Real breaks move away fast"; a trade that stalls at the level for N
    bars is failing. A management rule, not a direction call — measurable as expectancy by bars
    spent near entry.
