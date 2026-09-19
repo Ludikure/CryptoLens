@@ -1,7 +1,7 @@
 # Pre-declared: does trading the BREAKOUT of a trendline / channel make money?
 
-**Status: PRE-DECLARATION. Written and committed before any number in the RESULT section was
-computed.**
+**Status: RESULT IN — NOT SUPPORTED (2026-09-18). Pre-declaration committed at `93c69d8` before any
+number in the RESULT section was computed; two post-hoc amendments are labelled as such.**
 
 Related: [[level-trend-channels]], [[strategy-variance-harvest]], [[stop-target-joint]],
 [[edge-methodology]], [[rejected-hypotheses]].
@@ -127,6 +127,105 @@ median 4.6e-04 — the figure `_payoff.py` documents for the correct anchor.
 My record on these priors is mixed — prediction 1 of [[stop-target-joint]] was half wrong and
 the 2026-08-28c prior was weaker than the result — so they are here to be scored, not trusted.
 
-## RESULT
+## RESULT (2026-09-18) — NOT SUPPORTED. Breakouts do not pay net, and the line subtracts.
 
-*(not yet run)*
+`python3 channel_breakout_test.py` (as pre-declared) and `--amended` (two post-hoc corrections,
+below). 24 symbols, 2020-01 → 2026-06, ~9,400 `channel` breakouts per side, 13 half-year
+periods. All CIs are the WIDER cluster bootstrap, which was the calendar-WEEK one every time —
+breakouts cluster in time, as assumed. Numbers below are the pre-declared run; A1 moves
+nothing past the third decimal.
+
+### Q1 — does mechanical breakout trading make money? FAIL on both sides (G1, net)
+
+| side | n | gross R | net R | 95% CI | periods > 0 |
+|---|---:|---:|---:|---|---:|
+| LONG `channel` | 9,413 | +0.0104 | **−0.0262** | [−0.095, +0.047] | 7/13 |
+| LONG `horizontal` | 6,848 | +0.0500 | +0.0122 | [−0.071, +0.096] | 6/13 |
+| LONG take-all | 290,432 | −0.0061 | −0.0415 | [−0.099, +0.011] | |
+| SHORT `channel` | 9,405 | +0.0899 | **+0.0547** | [−0.026, +0.134] | 6/13 |
+| SHORT `horizontal` | 6,840 | +0.1002 | +0.0665 | [−0.041, +0.170] | 7/13 |
+| SHORT take-all | 290,432 | +0.0482 | +0.0128 | [−0.045, +0.076] | |
+
+LONG breakouts gross one hundredth of an R and the fee takes three times that. SHORT has a
+positive point estimate — consistent with the short head being the project's only shippable
+one, and with a sample whose take-all SHORT is itself positive — but the CI spans zero and it
+is positive in 6 of 13 periods. Neither side is distinguishable from nothing. G2/G3 agree in
+sign and are worse on LONG (−0.080, −0.044), in line with [[stop-target-joint]]'s monotone R:R
+gradient.
+
+### Q2 — does the drawn line add anything? NOT SUPPORTED
+
+| contrast (G1) | LONG | SHORT |
+|---|---|---|
+| `channel − horizontal` | **−0.0385** [−0.088, +0.010], 4/13 → NOT SUPPORTED | −0.0117 [−0.070, +0.046], 8/13 → INCONCLUSIVE |
+| `channel − randslope` | **−0.0278** [−0.060, +0.004], 3/13 → NOT SUPPORTED | −0.0099 [−0.049, +0.029], 5/13 → INCONCLUSIVE |
+
+**`channel` is below `horizontal` AND below `randslope` in all 6 side × geometry cells — 12 of
+12 contrasts negative.** A close above the last swing high beats a close above the line drawn
+through the last two. Same finding as [[level-trend-channels]] from the other direction: the
+pivot does the work, the fitted slope subtracts, and a random slope is at least as good.
+
+### The user's exact pattern is the WORST subset
+
+| subset (G1) | LONG net | SHORT net |
+|---|---|---|
+| line sloping AGAINST the break (falling resistance broken up / rising support broken down) | **−0.0424** (n 7,811, 6/13) | +0.0529 (n 7,974, 7/13) |
+| line sloping WITH the break | +0.0527 (n 1,602) | +0.0651 (n 1,431) |
+| true channel (both lines same slope) | +0.0065 | +0.0398 |
+| against-the-break AND true channel (the 2026-09-18 chart) | −0.0058 | +0.0309 |
+
+83-85% of trendline breaks are of the chart's kind, because a falling line is crossed by price
+merely going SIDEWAYS — time breaks it, not strength. The break is cheap and says little. Only
+25% of `channel` events coincide with a `horizontal` event: a falling line sits BELOW its anchor
+pivot, so it fires earlier than the swing-high break, and the earlier entry is the plausible
+(unmeasured) source of the −0.04R.
+
+### The momentum-matched control — and a defect in my own pre-declaration
+
+As pre-declared the contrast read `channel − matched` = **+0.139R** LONG / **+0.200R** SHORT,
+"magnitude PASS" — which would have been the headline: *breakouts beat equally strong bars*.
+It was an artifact. The tell was the control's own mean, −0.199R against a take-all of −0.042R.
+
+**The pre-declared control excluded bars within 4 bars EITHER side of an event. Excluding the
+bars BEFORE an event is selection on the future**: those bars' forward windows contain the
+breakout itself, so dropping them strips the control of exactly its best outcomes and flatters
+every event arm. With the exclusion made forward-only (`[event, event+3]`, amendment A2):
+
+| `channel − matched` (G1) | as pre-declared | amended |
+|---|---|---|
+| LONG | +0.1389 [+0.067, +0.213] | **−0.0224** [−0.093, +0.051] |
+| SHORT | +0.2005 [+0.121, +0.282] | **+0.0181** [−0.061, +0.097] |
+| control mean LONG / SHORT | −0.199 / −0.148 | −0.037 / +0.031 |
+
+So a breakout bar is indistinguishable from any other bar with the same 1-bar and 6-bar
+momentum. The amended figure is post-hoc and is labelled as such; it does not alter the Q2
+verdict, which already failed on `channel − horizontal`. **Standing note: an exclusion window
+around events must never extend BEFORE them — and a control whose mean sits far from take-all
+is a defect until shown otherwise.**
+
+Amendment A1: `vision_backfill/klines_long/ICPUSDT.csv` is flat-filled at 6.44 from 2022-06-10
+to 2022-08-27 (338 4H bars, feature price up to 21% away). 1,062 bars >1% off across all
+symbols (0.37%) are dropped in `--amended`; no number moves past the third decimal. **This
+defect is in the shared path file and is present in every `_payoff` result that includes ICP.**
+
+### Predictions scored
+
+1. LONG gross-positive / net-zero, SHORT net-negative, Q1 fails both, LONG narrowly — **half
+   held.** LONG exactly as predicted (+0.010 gross, −0.026 net). SHORT's sign was wrong
+   (+0.055) and it, not LONG, is the side closer to passing.
+2. `channel ≈ horizontal ≈ randslope` within ±0.02R — **half held.** True on SHORT; on LONG the
+   slope is worse than that (−0.039, −0.028). Second test in a row where "the slope carries
+   nothing" understated it.
+3. Momentum explains the continuation — **held, but only after fixing my own control**; as
+   pre-declared it failed loudly.
+4. The descending-resistance subset is no better — **held**; it is the worst LONG subset.
+
+### What this does and does not say
+
+It says a mechanical "enter on the 4H close beyond the line, 2 ATR stop, ride to 3R or 72h"
+does not clear fees on 24 large caps over six years, that the line is worse than the swing
+high it is drawn from, and that the chart pattern which prompted the test is the weakest
+variant. It does NOT test a discretionary trader's selection among breakouts, a trailing exit,
+or pyramiding (the structures [[strategy-variance-harvest]] found positive), and its market
+fill carries no slippage. **No code change**; a channel overlay or a breakout trigger would
+make the product worse. Research-layer only, no redeploy.

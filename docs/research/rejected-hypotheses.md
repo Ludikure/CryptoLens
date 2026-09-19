@@ -5,6 +5,23 @@ re-proposing anything** — "did we try X?" lives here. Methodology for all of t
 [[edge-methodology]]. When something here gets revived and works, move it to its own note
 and link back.
 
+## Trendline / channel BREAKOUT as an entry — REJECTED 2026-09-18
+[[channel-breakout]], pre-declared at `93c69d8`. Prompted by a hindsight-drawn BTC 4H falling
+channel ("riding these could have made thousands"). 24 symbols, 2020-01 → 2026-06, ~9,400
+breaks per side, market entry at the 4H close, 2 ATR stop / 3R / 72h, net of 0.171%:
+```
+LONG  channel   gross +0.010  net -0.026  [-0.095,+0.047]  7/13 periods
+SHORT channel   gross +0.090  net +0.055  [-0.026,+0.134]  6/13 periods
+channel - horizontal (same pivot)   LONG -0.039 (4/13)   SHORT -0.012     12/12 cells negative
+channel - momentum-matched bars     LONG -0.022          SHORT +0.018     (amended control)
+falling line broken UP (the chart)  LONG -0.042, the WORST subset, and 83% of all breaks
+```
+The line loses to "close above the last swing high" and to a RANDOM slope through the same
+pivot; a breakout bar is no better than any equally strong bar. **Method trap:** the
+pre-declared matched control excluded bars BEFORE events (selection on the future) and read
++0.14/+0.20R "PASS" until the control's own mean (−0.20R vs take-all −0.04R) gave it away.
+Untested and still open: trailing exits / pyramiding on breaks ([[strategy-variance-harvest]]).
+
 ## Stop × target, jointly — REJECTED 2026-08-27
 
 **Both sides fail period consistency at 5 of 10 half-year windows.** Design and bar pre-declared at

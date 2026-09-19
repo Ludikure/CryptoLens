@@ -31,6 +31,16 @@ BAR_LIFT = 0.02
 MIN_PERIOD_N = 40
 B = 2000
 
+# POST-HOC AMENDMENTS, made AFTER the pre-declared run was read, and run only with --amended so the
+# pre-declared output stays reproducible. Both are recorded in channel-breakout.md.
+#   A1  drop rows whose feature price is >1% off the path's 4H close. ICPUSDT's hourly path is
+#       flat-filled at 6.44 from 2022-06-10 to 2022-08-27 (338 rows); entries there are fiction.
+#   A2  the pre-declared control excluded bars within 4 bars EITHER side of an event. Excluding the
+#       bars BEFORE an event selects on the future: those bars' forward window contains the
+#       breakout itself, so removing them biases the control DOWN (for the event's own side) and
+#       flatters every event arm. Amended: exclude only [event, event+3].
+AMENDED = '--amended' in sys.argv
+
 
 # ─────────────────────────────────────────────────────────────────────────────
 # data
@@ -210,7 +220,7 @@ def main():
     print(f"symbols: {len(syms)}", flush=True)
 
     rng = np.random.RandomState(31)
-    slopes_seen, events, moms, sims = [], [], [], []
+    slopes_seen, events, moms, sims, bad_rows = [], [], [], [], []
     parity = []
     for si, s in enumerate(syms):
         f = pd.read_csv(f'{FEAT}/{s}.csv', low_memory=False, usecols=['timestamp', 'price', 'atrPercent'])
@@ -225,6 +235,7 @@ def main():
         m = f.merge(b[['ts', 'close']], left_on='timestamp', right_on='ts')
         rel = (m['close'] - m['price']).abs() / m['price']
         parity.append((s, len(m), float(rel.median()), float(rel.quantile(.99)), dup))
+        bad_rows += [(s, int(t)) for t in m.loc[rel > 0.01, 'timestamp']]
 
         events += detect(s, b, rng, slopes_seen)
         moms.append(momentum_frame(s, b))
@@ -250,6 +261,12 @@ def main():
     ev = pd.DataFrame(events, columns=['symbol', 'timestamp', 'side', 'arm', 'slope', 'opp_slope'])
     sim = pd.concat(sims, ignore_index=True)
     mom = pd.concat(moms, ignore_index=True)
+    if AMENDED:
+        badset = set(bad_rows)
+        keep = np.array([(a, b_) not in badset for a, b_ in zip(sim['symbol'], sim['timestamp'])])
+        print(f"AMENDED RUN: A1 dropped {int((~keep).sum()):,} simulated rows on {len(badset):,} bad-parity bars; "
+              f"A2 control excludes [event, event+{CTRL_MIN_GAP - 1}] only")
+        sim = sim[keep].reset_index(drop=True)
     sim['period'] = half_year(sim['timestamp'].to_numpy()); sim['week'] = sim['timestamp'] // WEEK_S
 
     for side, sgn in [('LONG', +1), ('SHORT', -1)]:
@@ -257,7 +274,7 @@ def main():
         # control pool: bars >= CTRL_MIN_GAP from ANY event of ANY arm on this side
         blocked = set()
         for sym_, t in zip(e_side['symbol'], e_side['timestamp']):
-            for k in range(-CTRL_MIN_GAP + 1, CTRL_MIN_GAP):
+            for k in range(0 if AMENDED else -CTRL_MIN_GAP + 1, CTRL_MIN_GAP):
                 blocked.add((sym_, t + k * BAR_S))
         mm = mom.copy()
         mm['b1'] = np.digitize(sgn * mm['r1'], R1_EDGES[1:-1]); mm['b6'] = np.digitize(sgn * mm['r6'], R6_EDGES[1:-1])
