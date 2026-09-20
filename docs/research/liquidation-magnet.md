@@ -1,10 +1,12 @@
 # Pre-declared: are liquidation clusters magnets? Does price reach them more often than matched prices?
 
 **Status: DONE (2026-09-20), pre-declared at `e75ecf8` before any number was computed.
-Result: the naive gap is +12.1pp and the MATCHED gap is −0.16pp [−3.69, +2.79], 22/40 symbol-weeks.
+Result (observed clusters): the naive gap is +12.1pp and the MATCHED gap is −0.16pp [−3.69, +2.79], 22/40 symbol-weeks.
 Clusters are reached more often only because they sit closer to price (2.25% vs 3.75%) and where
 price already spent three times as long (4.4h vs 1.4h). INCONCLUSIVE by the declared bars — the
-27-day feed cannot resolve ±3pp — but the point estimate is zero and every control agrees.**
+27-day feed cannot resolve ±3pp — but the point estimate is zero and every control agrees.
+Result (PROJECTED clusters, the addendum): matched +3.69pp [−5.37, +11.05], 26/40 — a lead at best,
+failing two of three criteria, with the shuffled control at +0.83pp. Nothing ships.**
 
 Related: [[liquidation-map]] (where forced flow concentrates), [[liquidation-heatmap-forward]] (the
 projected map carries no symbol-specific information), [[level-chart-lines]], [[rejected-hypotheses]],
@@ -157,3 +159,41 @@ levels sit at fixed fractions (1/leverage) from recent price, so once distance i
 nothing left that is specific to this coin's positions. I expect a positive UNMATCHED gap again
 (projections cluster near price) collapsing to under +1pp matched, and the shuffled control to
 reproduce most of whatever remains.
+
+### RESULT (projected map) — no verdict; the one positive point estimate in this arc, inside noise
+
+`ml-training/liq_magnet_forward_test.py`, same scoring code as above (`liq_magnet_test.report_all`).
+1,070 events, 48,160 candidate buckets (8,560 HOT / 39,600 COLD).
+
+| arm | gap in P(reached within 24h) | 95% CI | symbol-weeks | verdict |
+|---|---:|---|---:|---|
+| **matched (distance × occupancy)** | **+3.69pp** | [−5.37, +11.05] | 26/40 | INCONCLUSIVE |
+| unmatched, for comparison | **−14.03pp** | [−21.55, −5.52] | 13/40 | NOT SUPPORTED |
+| control 2: shuffled labels, matched | +0.83pp | [−7.85, +11.02] | 21/40 | INCONCLUSIVE |
+| control 3: projected long clusters (below) | +3.26pp | [−1.64, +7.04] | 17/40 | INCONCLUSIVE |
+| control 3: projected short clusters (above) | −0.18pp | [−8.86, +5.35] | 4/25 | INCONCLUSIVE |
+| control 4: floor raised to 1.5% | +4.50pp | [−4.08, +11.79] | 28/39 | INCONCLUSIVE |
+| secondary: 72h window, matched | +3.49pp | [−10.98, +14.21] | 24/40 | INCONCLUSIVE |
+
+**The naive direction INVERTS versus the observed map**: projected clusters are reached *less* often
+(15.8% vs 29.8%), because they sit further away (median 5.75% vs 4.00%) and at prices the market has
+not traded — **71% of HOT buckets have zero trailing occupancy against 26% of COLD ones**. That is
+the projection working as designed: it points ahead of price, not behind it.
+
+**Why the matched estimate is weak evidence despite clearing +3pp.** It fails two of the three
+criteria (CI lower −5.37, well under +1pp; 26/40 symbol-weeks, under 70%), the shuffled control sits
+at +0.83pp with an overlapping interval, and the matching is doing heavy lifting: only 61 of 89
+strata carry both arms at ≥20 rows, covering 70% of rows, and the arms differ sharply on the very
+axis being matched. A +3.69pp point estimate with a ±8pp interval on a 27-day window is a **lead at
+best**, and the honest reading is that this design cannot answer the question yet.
+
+**Predictions, scored:** I predicted a positive unmatched gap collapsing under matching — **wrong on
+both halves**. The unmatched gap is strongly *negative*, and matching moves the estimate *up*, not
+down. The shuffled control did not reproduce it either. My reasoning (projections sit at fixed
+fractions from price) was right about the mechanism and wrong about its sign in the data.
+
+**Nothing ships, and the overlay does not gain a forward layer.** Two independent reasons: the
+projection carries no symbol-specific information about where liquidations print
+([[liquidation-heatmap-forward]]), and this test cannot distinguish +3.69pp from zero. What would
+settle it is the same thing as everywhere else here — more of the box's own feed. Re-run this file
+in ~6 months; the interval roughly halves.

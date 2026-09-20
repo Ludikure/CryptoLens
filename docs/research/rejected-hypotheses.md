@@ -15,6 +15,9 @@ shuffled labels, matched           -3.51pp    long clusters +1.65pp   short +0.0
 floor raised to 1.5%               +0.78pp    72h window    +3.03pp [-0.35, +7.41]
 HOT median distance 2.25% vs COLD 3.75%; HOT trailing hours 4.4 vs 1.4  <- the whole effect
 ```
+PROJECTED clusters (the version with a mechanism) were tested too: naive -14.03pp (they sit ahead
+of price: 71% of HOT buckets never traded), matched +3.69pp [-5.37, +11.05], 26/40 weeks, shuffle
++0.83pp - fails two of three criteria, a lead at best, nothing ships.
 Clusters form where price lingers and price returns to where it lingers. Formally INCONCLUSIVE (27
 days of feed gives +-3-4pp, the NOT SUPPORTED bar needs the CI under +1pp), but the point estimate
 is zero and every control agrees. The overlay stays a stop-placement tool, not a target list.
