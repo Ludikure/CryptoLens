@@ -157,3 +157,32 @@ whole range, so 0.8R should be too). **F is materially worse at the 3R geometry*
 neutral at the app's 1.5R — capping every winner at 0.8R contradicts the measured R:R gradient
 (0.75R → 5.0R is worth +0.056R at a fixed stop, [[stop-target-joint]]), and the app's own target is
 only 1.5R away so there is less to give up there.
+
+### RESULT — 0.8R adds no money; it buys win rate and calm, and costs at wide targets
+
+`ml-training/partial_08r_test.py`. Same startup checks passed (default path == module 1.1.0;
+vectorised == bar-by-bar reference on 9,000 rows). Δ vs HOLD, net of 0.171%, TRADABLE population:
+
+| arm | LONG app 1.5R (n 34,322) | SHORT app 1.5R (n 46,588) | LONG 3R | SHORT 3R |
+|---|---|---|---|---|
+| D live: 1R half off | −0.0048 | +0.0038 | −0.0171 | −0.0023 |
+| **E 0.8R half off** | **−0.0073** [−0.0153, −0.0000] | +0.0073 | −0.0170 | +0.0010 |
+| **F 0.8R full exit** | **−0.0131** [−0.0263, −0.0015] | +0.0055 | **−0.0339** [−0.0844, +0.0121] | −0.0063 |
+
+**Every cell is "no material difference" by the pre-declared rule**, and every LONG cell is
+negative before the partial's uncharged fee (~0.02R at the 4 ATR stop) is added to E and D. Only
+F carries its own cost honestly, and F is the worst arm in three of four cells.
+
+What the rule actually does is the same trade the +1R rule makes, slightly harder: **LONG app win
+rate 47.8% → 49.5%, sd 0.71 → 0.63; SHORT 46.4% → 56.4%, sd 1.03 → 0.83** — at unchanged or
+slightly worse expectancy. A 56% win rate that earns nothing extra is the clearest illustration in
+this vault of why win rate is not the metric.
+
+**Predictions, scored:** E within ±0.02R of A and D — **held** (worst cell −0.0073). F materially
+worse at 3R — **half held**: the point estimate is −0.034R, past the materiality bar and the worst
+number in the table, but its CI spans zero and only 7/13 periods are negative, so by the
+pre-declared rule it is NOT a HURTS verdict. The direction agrees with [[stop-target-joint]]'s R:R
+gradient; the evidence is not strong enough to call it.
+
+**Nothing changes.** The live rule (half off at +1R) stays, because moving the partial to 0.8R is
+inside the noise on both sides and costs a little on LONG.
