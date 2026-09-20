@@ -126,3 +126,34 @@ Hourly paths; the break-even stop fills exactly at entry (no slippage) and is li
 after the trigger; entries are market fills at the 4H close on envelope-allowed bars, not the LLM's
 chosen levels; the tracker's separate 6-hour stop-tighten rule is NOT tested here. **No code
 change.** If targets ever move out to ≥ 3R, revisit the half-off: that is where it starts to cost.
+
+---
+
+## Addendum, pre-declared 2026-09-20: taking profit at 0.8R instead of 1R
+
+User: *"How about a strategy of taking profit at .8R and moving tp/sl when it is reached"*. The
+2026-09-19 test above measured the TRIGGER at 0.5 / 0.75 / 1.0 / 1.25R with the stop moving to
+break-even; it never measured taking the profit EARLIER than 1R, and never a full exit.
+
+Same harness (`break_even_test.py`, `_payoff` 1.2.0), same populations, same ±0.02R bar. Arms:
+
+| arm | rule |
+|---|---|
+| A hold | stop never moves, target as shipped — the baseline |
+| D live 1R half off | the box's rule today: 50% off at +1R, stop to entry |
+| **E 0.8R half off** | 50% off at +0.8R, stop to entry — the user's rule, literally |
+| **F 0.8R full exit** | 100% off at +0.8R — "take the 0.8R and go" |
+
+**Stated limitation, before the numbers:** `_payoff` charges one round trip, so a PARTIAL exit's
+extra ~half round trip (~0.04R at a 2 ATR stop, ~0.02R at 4 ATR) is NOT charged. Arms D and E are
+therefore flattered by that much against A; arm F is not (it is one exit). Any "no material
+difference" on D/E should be read as "no difference, and slightly worse once its fee is counted".
+The "move the TP too" half is not supported by the module; the trail-instead-of-target version was
+measured separately as Battery 2's M4 ([[cryptocred-battery]]: LONG +0.030R, seed-median Holm 0.060,
+below the bar).
+
+**Prediction:** E lands within ±0.02R of both A and D (the 0.5-1.25R sweep was flat across that
+whole range, so 0.8R should be too). **F is materially worse at the 3R geometry** and roughly
+neutral at the app's 1.5R — capping every winner at 0.8R contradicts the measured R:R gradient
+(0.75R → 5.0R is worth +0.056R at a fixed stop, [[stop-target-joint]]), and the app's own target is
+only 1.5R away so there is less to give up there.
