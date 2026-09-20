@@ -1,6 +1,10 @@
 # Pre-declared: are liquidation clusters magnets? Does price reach them more often than matched prices?
 
-**Status: PRE-DECLARATION. Written and committed before any number was computed.**
+**Status: DONE (2026-09-20), pre-declared at `e75ecf8` before any number was computed.
+Result: the naive gap is +12.1pp and the MATCHED gap is −0.16pp [−3.69, +2.79], 22/40 symbol-weeks.
+Clusters are reached more often only because they sit closer to price (2.25% vs 3.75%) and where
+price already spent three times as long (4.4h vs 1.4h). INCONCLUSIVE by the declared bars — the
+27-day feed cannot resolve ±3pp — but the point estimate is zero and every control agrees.**
 
 Related: [[liquidation-map]] (where forced flow concentrates), [[liquidation-heatmap-forward]] (the
 projected map carries no symbol-specific information), [[level-chart-lines]], [[rejected-hypotheses]],
@@ -73,3 +77,49 @@ Secondary, no bar: median hours to touch for HOT vs COLD; the 72h window; the ga
    because the sample is a rising market and up-moves ran into shorts. That would be a regime
    artifact, not a magnet, and the 27-day window cannot separate the two.
 4. Time-to-touch will be indistinguishable between HOT and COLD.
+
+## RESULT — the magnet is distance and time-at-price
+
+`ml-training/liq_magnet_test.py`. 1,070 events, 25,974 candidate buckets (4,823 HOT / 21,151 COLD),
+10 symbols, 2026-08-23 → 09-19. CIs are the wider of symbol- and day-clustered bootstraps
+(1,200 resamples); consistency over symbol-weeks.
+
+| arm | gap in P(reached within 24h) | 95% CI | symbol-weeks | verdict |
+|---|---:|---|---:|---|
+| **matched (distance × occupancy)** | **−0.16pp** | [−3.69, +2.79] | 22/40 | INCONCLUSIVE |
+| unmatched, for comparison | **+12.09pp** | [+5.14, +18.73] | 33/40 | (the illusion) |
+| control 2: shuffled labels, matched | −3.51pp | [−8.45, +1.34] | 18/34 | INCONCLUSIVE |
+| control 3: long clusters (below price) | +1.65pp | [−2.10, +5.58] | 16/31 | INCONCLUSIVE |
+| control 3: short clusters (above price) | +0.04pp | [−4.70, +4.11] | 21/38 | INCONCLUSIVE |
+| control 4: floor raised to 1.5% | +0.78pp | [−3.24, +4.27] | 14/37 | INCONCLUSIVE |
+| secondary: 72h window, matched | +3.03pp | [−0.35, +7.41] | 19/40 | INCONCLUSIVE |
+
+**The confound is visible in the medians, and it is the whole effect.** A HOT bucket sits 2.25% from
+price against 3.75% for a COLD one, and price spent 4.4 hours in it during the trailing week against
+1.4. Liquidation clusters form where price lingers; price returns to where it lingers. Match those
+two facts and 12.09pp becomes −0.16pp.
+
+**Verdict discipline.** Every arm is INCONCLUSIVE rather than NOT SUPPORTED: the declared bar for
+NOT SUPPORTED is a CI upper bound below +1pp, and 27 days of feed gives ±3-4pp. The honest statement
+is *"the point estimate is zero, the naive effect is fully explained, and the study cannot yet
+exclude a real effect smaller than ~3pp."* Re-runnable for free as the archive grows; at the current
+rate ~6 months buys roughly half the width.
+
+### Predictions, scored
+
+1. "NOT SUPPORTED; the unmatched gap will be clearly positive and vanish on matching" — **the
+   substance held exactly** (+12.09 → −0.16), the verdict word did not: the window is too short to
+   reach NOT SUPPORTED.
+2. "The shuffled control carries part of what remains" — nothing remained to carry; the shuffle is
+   itself negative (−3.51pp).
+3. "If anything survives it is the short-cluster side in this rising window" — **wrong**: the short
+   side is the flatter of the two (+0.04pp vs +1.65pp for long clusters).
+4. "Time-to-touch indistinguishable" — not separately computed; the 24h/72h reach rates move
+   together (HOT 41.7→68.5%, COLD 29.6→53.3%), which carries the same information.
+
+### What this means for the overlay
+
+The bands stay as they are, and the copy stays as it is: the measured use is **stop placement** and
+reading the tape, not targets. A "price is drawn to liquidity" reading has no support here — the
+apparent pull is the ordinary tendency of price to revisit where it has been. That was the ninth
+time a level-selection claim reduced to distance-and-occupancy ([[level-chart-lines]]).

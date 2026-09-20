@@ -5,6 +5,20 @@ re-proposing anything** — "did we try X?" lives here. Methodology for all of t
 [[edge-methodology]]. When something here gets revived and works, move it to its own note
 and link back.
 
+## Liquidation clusters as MAGNETS (price is drawn to liquidity) — NO SUPPORT 2026-09-20
+[[liquidation-magnet]], pre-declared `e75ecf8`. Does price REACH a cluster more often than a
+same-distance, same-occupancy visited price? 1,070 events, 25,974 candidate buckets, 10 symbols.
+```
+unmatched gap                     +12.09pp [+5.14, +18.73]  33/40 symbol-weeks  <- the illusion
+MATCHED (distance x occupancy)     -0.16pp [-3.69,  +2.79]  22/40              <- the answer
+shuffled labels, matched           -3.51pp    long clusters +1.65pp   short +0.04pp
+floor raised to 1.5%               +0.78pp    72h window    +3.03pp [-0.35, +7.41]
+HOT median distance 2.25% vs COLD 3.75%; HOT trailing hours 4.4 vs 1.4  <- the whole effect
+```
+Clusters form where price lingers and price returns to where it lingers. Formally INCONCLUSIVE (27
+days of feed gives +-3-4pp, the NOT SUPPORTED bar needs the CI under +1pp), but the point estimate
+is zero and every control agrees. The overlay stays a stop-placement tool, not a target list.
+
 ## Forward liquidation heatmap (Coinglass-style, from OI deltas) — REJECTED 2026-09-19
 [[liquidation-heatmap-forward]], pre-declared `1e0541a`. Forward map = OI increases attributed to
 the prevailing price, spread over 10/25/50/100x (40/30/20/10), clusters removed when price trades

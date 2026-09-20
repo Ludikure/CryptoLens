@@ -46,6 +46,7 @@ for the graph/backlink view). Links use `[[note-name]]` wikilink syntax.
 - [[external-paper1-audit]] — Bysik & Ślepaczuk 2026 (hourly ML + cost-aware retention): retention is a cost filter, not an edge; headline = best of ~216 configs, gap to B&H = omitted funding. Covered.
 - [[intraday-geometry-grid]] — tight stops / far targets at 1H-2H-4H scale, 300 cells, 5 coins: net ≈ −fee everywhere; REJECTED.
 - [[fomc-surprise-btc]] — Fed rate SURPRISES move BTC: 2.8× the 2h range, hawkish → down (r −0.41); contemporaneous, not a forecast.
+- [[liquidation-magnet]] — are liquidation clusters magnets? +12pp naive, −0.16pp once distance and time-at-price are matched.
 - [[liquidation-heatmap-forward]] — a Coinglass-style forward liquidation map graded against the observed one: 2.23x, but another coin's map scores 2.05x; NOT SUPPORTED.
 - [[level-chart-lines]] — the chart's own lines (S/R clusters, VWAP, POC/VA) vs a same-distance random price: none is a level.
 - [[strategy-mixed-gate]] — 🟡 OPEN: the `biases_MIXED` ML gate sits above the base rate of the
