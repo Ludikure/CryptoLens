@@ -123,3 +123,37 @@ The bands stay as they are, and the copy stays as it is: the measured use is **s
 reading the tape, not targets. A "price is drawn to liquidity" reading has no support here — the
 apparent pull is the ordinary tendency of price to revisit where it has been. That was the ninth
 time a level-selection claim reduced to distance-and-occupancy ([[level-chart-lines]]).
+
+---
+
+## Addendum, pre-declared 2026-09-20: the PROJECTED map — the version with a mechanism
+
+User: *"It doesn't make sense for liquidation price to be some magnet. Why would it be, it's a
+historical price."* Correct, and it identifies what the test above did NOT cover. A past print is a
+price where something happened; nothing rests there. The folklore's actual claim is about
+**projected** clusters — where CURRENT leveraged positions would be liquidated. Those are real
+future involuntary market orders at known prices, which is a mechanism ("stop hunting"), unlike a
+historical print.
+
+[[liquidation-heatmap-forward]] measured whether that projection knows where liquidations PRINT
+(it does not, beyond a generic distance profile). It did not measure whether price MOVES toward the
+projected levels. That is this test.
+
+**Construction**, same harness as above (`liq_magnet_test.report_all`), one substitution:
+
+- Labels come from the OI-derived forward map (`liq_heatmap.cluster_states`: OI increases attributed
+  to the prevailing price, spread over 10/25/50/100× at 40/30/20/10, removed when price trades
+  through them) instead of from the observed archive.
+- **Candidates are now every 0.25% bucket between 0.5% and 10% from price, visited or not** — a
+  projected level ahead of price is exactly the interesting case, so requiring prior occupancy would
+  define the hypothesis away. Occupancy stays in the matching, with unvisited buckets as their own
+  stratum.
+- HOT = top decile of projected notional among that event's candidates; COLD = bottom half.
+- Outcome, strata, CIs, consistency and verdict bars are unchanged (REAL ≥ +3pp, CI lower > +1pp,
+  ≥ 70% symbol-weeks, must survive shuffled labels).
+
+**Prediction:** fails, for the reason [[liquidation-heatmap-forward]] already established — projected
+levels sit at fixed fractions (1/leverage) from recent price, so once distance is matched there is
+nothing left that is specific to this coin's positions. I expect a positive UNMATCHED gap again
+(projections cluster near price) collapsing to under +1pp matched, and the shuffled control to
+reproduce most of whatever remains.
