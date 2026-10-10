@@ -541,5 +541,9 @@ at `b8edc84` after a disclosed exploratory look. [[exchange-flow-direction]].
 
 The proposed side does what any LONG in the same state does. The other side is a lead the rule
 cannot call: large-inflow days follow 24h declines, and those declines fail to bounce (matched
-rows +1.47% over 7d, inflow days −0.05%). A filter on buying a dip, not a short. Nothing ships;
-candidate for the forward paper log. `ml-training/exchange_flow_test.py`.
+rows +1.47% over 7d, inflow days −0.05%). A filter on buying a dip, not a short — **until the same-day follow-up** ([[exchange-flow-mechanism]],
+`ml-training/exchange_flow_mechanism.py`): the slope of bounce on inflow across ALL decline days is
+flat on BTC (ρ −0.054 [−0.15, +0.04]) and ETH (−0.023), and ETH's replication of the tail trade is
++0.07R, 6/13 half-years, inside the shuffle band. **Closed as a lead**; the forward log is not
+recommended. Daily vendor-aggregate exchange flows, both directions: nothing usable.
+`ml-training/exchange_flow_test.py`.

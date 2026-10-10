@@ -575,7 +575,7 @@ exhausted.
 
 - **Order-flow microstructure** at sub-minute resolution. `depth_snapshots` exists but at ~20-minute
   cadence — far too coarse. Requires a tick feed and infrastructure not currently present.
-- ~~**On-chain flows**~~ — tested 2026-10-10 → [[exchange-flow-direction]]: outflows → LONG at zero in R; inflow-marked declines don't bounce (+0.31R lead, INCONCLUSIVE). Per-exchange and sub-daily flows remain untested.
+- ~~**On-chain flows**~~ — tested 2026-10-10 → [[exchange-flow-direction]]: outflows → LONG at zero in R; inflow-marked declines don't bounce (+0.31R on BTC) — but the mechanism is flat across all decline days and ETH does not replicate (+0.07R, [[exchange-flow-mechanism]]). Closed. Per-exchange and sub-daily flows (paid tiers) remain untested.
 - **Sequence models** on raw price paths rather than tree models on tabular features. Weak prior; the
   finance literature is not encouraging.
 - **Defensive-flat with a justified return tolerance** → [[regime-flat-defensive]]. The one near-miss

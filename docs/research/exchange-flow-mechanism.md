@@ -1,7 +1,8 @@
 # Pre-declared: inflow-marked declines don't bounce — the mechanism test, and ETH
 
-**Status: PRE-DECLARED 2026-10-10 — no number below the line was computed before the commit that
-added this note.**
+**Status: RESULT IN — INCONCLUSIVE by the rule, closed as a lead (2026-10-10). Pre-declared at `947d84f`.
+The slope is flat on both coins (BTC −0.054, ETH −0.023) and ETH does not replicate the BTC tail
+(+0.07R, 6/13, inside the shuffle band).**
 
 Related: [[exchange-flow-direction]] (the parent test, INCONCLUSIVE both sides),
 [[flow-positioning-direction]], [[rejected-hypotheses]].
@@ -81,3 +82,67 @@ netted +0.08R on BTC).
 Script: `ml-training/exchange_flow_mechanism.py`.
 
 ---
+
+## RESULT — 2026-10-10: INCONCLUSIVE by the rule; in substance, the mechanism is flat and ETH does not replicate
+
+Run: `ml-training/exchange_flow_mechanism.py` at `947d84f` + script. No amendments. Decision rows
+2,371 per coin (2020-01-01 → 2026-06-29), nothing dropped.
+
+### Test 1 — the slope, within 24h-decline days (r6 ≤ −1 ATR, ~22% of days)
+
+| | n | partial ρ(z, f7 \| r6, r1) | week-cluster CI | raw ρ | half-years negative | non-decline control | verdict |
+|---|---:|---:|---|---:|---:|---:|---|
+| **BTC** | 515 | **−0.054** | [−0.148, +0.038] | −0.063 | 6/13 | −0.006 [−0.056, +0.041] | inconclusive |
+| **ETH** | 532 | **−0.023** | [−0.120, +0.068] | −0.019 | 7/13 | −0.017 [−0.069, +0.039] | inconclusive |
+
+Neither reaches the −0.10 bar; neither CI excludes zero; half-years split evenly. The slope is
+not monotone in decline depth either (BTC at ≤ −0.5 / −1 / −1.5 / −2 ATR: −0.01 / −0.05 / −0.02 /
++0.00; ETH +0.00 / −0.02 / −0.06 / +0.03). **As a continuous relation — "more inflow, less
+bounce" — there is nothing.** What the parent note saw lives only in the extreme tail: within
+declines, z ≥ 1.28 is followed by f7 −0.57% vs +0.52% on BTC (n 50; SHORT excess +0.36R
+[−0.08, +0.75]) and −2.41% vs +0.35% on ETH (n 46; +0.21R [−0.25, +0.70]). Same sign on both
+coins, noise-sized on both.
+
+### Test 2 — ETH replication of the parent's tail test
+
+| ETH trade | n | net R | matched ctrl | take-all | excess | CI | half-years+ | shuffle |
+|---|---:|---:|---:|---:|---:|---|---:|---|
+| H1 outflow → LONG, 168h | 140 | −0.009 | +0.105 | +0.072 | **−0.114** | [−0.373, +0.139] | 4/13 | inside |
+| **H2 inflow → SHORT, 168h** | 157 | −0.011 | −0.084 | −0.056 | **+0.073** | [−0.168, +0.328] | 6/13 | inside |
+| mirror inflow → LONG | 158 | −0.063 | +0.094 | +0.072 | −0.157 | [−0.381, +0.102] | 4/13 | inside |
+| mirror outflow → SHORT | 134 | −0.239 | −0.076 | −0.056 | −0.163 | [−0.415, +0.088] | 5/13 | inside |
+
+BTC's +0.31R (8/11, outside the band) becomes **+0.07R on ETH (6/13, inside the band)**. The
+return arm on ETH (2,573 days) has BOTH tails negative at 7d — outflow −1.22pp, inflow −0.94pp,
+each with a CI across zero — which reads as "an extreme flow day is a stressed day", not as a
+direction. The C2 lags on ETH do not decay (t−2 −1.06, t−1 −1.03, t −1.22, t+1 −1.14): the ETH
+flow series is a slow state, not day-scale information.
+
+### Verdict
+
+**INCONCLUSIVE** by the pre-declared rule: NOT SUPPORTED needed ETH's slope CI to sit above −0.10
+(its lower bound is −0.120) or ETH's H2 CI upper bound under +0.02R (it is +0.33). That is a
+statement about power, not about the effect. **Reading the point estimates honestly: the
+mechanism is flat on both coins, the one coin that showed a tail effect does not have its
+replication, and the parent's +0.31R now looks like the upper tail of a noisy 121-event
+estimate.** On [[flow-presample-h3-h4]]'s standard — H3 was kept alive because it had the
+predicted sign in 3 of 3 disjoint periods — this does not qualify: ETH is the disjoint sample,
+and it shows +0.07R at 6/13.
+
+### Predictions, scored
+
+1. BTC ρ −0.08 to −0.15, CI excluding 0 — **FAILED** (−0.054, CI across zero).
+2. ETH ρ same sign, −0.04 to −0.10, CI across zero — sign and CI **HELD**, magnitude smaller.
+3. ETH H2 excess +0.10 to +0.30R, CI across zero — CI held, magnitude **under** (+0.07).
+4. Non-decline ρ ≈ 0 both coins — **HELD** (−0.006, −0.017).
+5. ETH H1 at zero — **HELD** (−0.11, i.e. at or below zero).
+6. Modal INCONCLUSIVE with the ETH sign replicating — **HELD**, but at a size that does not matter.
+
+### What follows
+
+**Closed as a lead.** The remaining levers — a second vendor's attribution, and a forward log of
+the flash value — would be spent confirming an effect whose replication came back at zero. Not
+recommended. Per-exchange and sub-daily flows (paid tiers) remain untested and are the only
+version of this idea left with a mechanism that could be sharper than "stressed day": a
+Binance-only inflow spike hours before a move is a different claim from a vendor-wide daily
+aggregate. Nothing ships; no code change.

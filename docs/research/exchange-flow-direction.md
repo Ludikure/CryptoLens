@@ -204,3 +204,7 @@ entry: the SHORT itself nets +0.08R. It is the kind of thing that fits the forwa
 BTC-only flag, logged at 02:00 UTC from the vendor's flash value, graded at 7 days, with the
 attribution-revision caveat tested for the first time by being live. ~70 events a year at
 z ≥ 0.8; ~20 at z ≥ 1.28. It stays a lead until a pre-declared, forward test says otherwise.
+
+**Follow-up, same day → [[exchange-flow-mechanism]]:** the slope across all decline days is flat
+on both coins and ETH's replication of the tail test comes back at +0.07R (6/13, inside the shuffle
+band). Closed as a lead; the forward log is not recommended.
