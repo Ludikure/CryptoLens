@@ -521,3 +521,25 @@ Cost ~$14. Nothing ships; the take/skip decision stays with the user and the jou
 it. Full write-up with amendments and scored predictions: [[llm-selection-test]]. Scripts:
 `ml-training/llm_selection_{build,run,analyze}.py`.
 
+
+## Exchange outflows forecast a BTC rise — INCONCLUSIVE at zero, 2026-10-10
+
+**Claim (user):** *"if we knew inflows and outflows of exchanges we could maybe predict what btc
+will do."* Coins leaving exchanges = accumulation = up; arriving = distribution = down.
+
+**Test:** Coin Metrics community daily exchange in/out/supply, z-scored over 90 days; event = the
+normal 10th-percentile tail; entry at market in the 04:00 UTC bar AFTER the value publishes,
+through `_payoff` 1.2.0 (2 ATR / 3R / 168h, net of fees) against the momentum-matched control;
+return arm on 3,221 daily closes; shuffle, lag, day-of-week and regime diagnostics. Pre-declared
+at `b8edc84` after a disclosed exploratory look. [[exchange-flow-direction]].
+
+| | excess vs matched | CI | half-years+ |
+|---|---:|---|---:|
+| outflow → LONG (the claim) | **−0.009R** | [−0.26, +0.25] | 6/13 |
+| inflow → SHORT | +0.310R | [−0.001, +0.63] | 8/11 |
+| inflow → LONG (mirror) | −0.397R | [−0.62, −0.17] | 1/12 |
+
+The proposed side does what any LONG in the same state does. The other side is a lead the rule
+cannot call: large-inflow days follow 24h declines, and those declines fail to bounce (matched
+rows +1.47% over 7d, inflow days −0.05%). A filter on buying a dip, not a short. Nothing ships;
+candidate for the forward paper log. `ml-training/exchange_flow_test.py`.

@@ -575,7 +575,7 @@ exhausted.
 
 - **Order-flow microstructure** at sub-minute resolution. `depth_snapshots` exists but at ~20-minute
   cadence — far too coarse. Requires a tick feed and infrastructure not currently present.
-- **On-chain flows** — wallet movements to exchanges ahead of sales.
+- ~~**On-chain flows**~~ — tested 2026-10-10 → [[exchange-flow-direction]]: outflows → LONG at zero in R; inflow-marked declines don't bounce (+0.31R lead, INCONCLUSIVE). Per-exchange and sub-daily flows remain untested.
 - **Sequence models** on raw price paths rather than tree models on tabular features. Weak prior; the
   finance literature is not encouraging.
 - **Defensive-flat with a justified return tolerance** → [[regime-flat-defensive]]. The one near-miss

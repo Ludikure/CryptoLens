@@ -42,6 +42,7 @@ for the graph/backlink view). Links use `[[note-name]]` wikilink syntax.
 - [[strategy-counter-trend]] — counter-trend reversal setups.
 - [[strategy-levels]] — S/R validation: tags are noise; the "+4.3pp vs random" was a control artifact (retracted 2026-09-19, [[level-chart-lines]]).
 - [[flow-positioning-direction]] — multi-exchange spot flow, perp flow, OI, funding → BTC direction at 4/24/72h: REJECTED (H3 the only lead).
+- [[exchange-flow-direction]] — on-chain exchange in/outflows (Coin Metrics, daily) → BTC 7-14d: outflows → LONG at zero in R (INCONCLUSIVE); inflow-marked 24h declines don't bounce (+0.31R lead, fails the bar by its CI lower bound).
 - [[flow-presample-h3-h4]] — H3 (post-flush recovery) on unseen 2020-22 data: right sign everywhere, INCONCLUSIVE; re-test with time.
 - [[external-paper1-audit]] — Bysik & Ślepaczuk 2026 (hourly ML + cost-aware retention): retention is a cost filter, not an edge; headline = best of ~216 configs, gap to B&H = omitted funding. Covered.
 - [[intraday-geometry-grid]] — tight stops / far targets at 1H-2H-4H scale, 300 cells, 5 coins: net ≈ −fee everywhere; REJECTED.
