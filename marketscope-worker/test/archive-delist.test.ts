@@ -31,6 +31,16 @@ describe('activeArchiveCrypto', () => {
   });
 });
 
+describe('activeArchiveCrypto — dead pairs (2026-10-11)', () => {
+  it('never serves MATIC or XMR after their archives froze (2024-09-10 / 2026-06-12)', () => {
+    const now = activeArchiveCrypto(Date.UTC(2026, 9, 11));
+    expect(now).not.toContain('MATICUSDT');
+    expect(now).not.toContain('XMRUSDT');
+    expect(activeArchiveCrypto(Date.UTC(2024, 0, 1))).toContain('MATICUSDT');
+    expect(activeArchiveCrypto(Date.UTC(2026, 0, 1))).toContain('XMRUSDT');
+  });
+});
+
 describe('snapshotVerdict', () => {
   const now = 1_800_000_000;
   it('is healthy inside the stale window and unhealthy past it', () => {

@@ -115,3 +115,40 @@ export function coverageCut(buckets: CalBucket[], coverage: number, minN = 500):
   }
   return pts[pts.length - 1].predMean;
 }
+
+
+// ── Forward grading + staleness (2026-10-11) ─────────────────────────────────────────────
+// Added when the grader was found starved (see index.ts, the ml_calibration due-load block).
+
+/** Bars graded after each log: the training label's forward window (6 × 4H = 24h on crypto,
+ *  ~5 sessions on stocks — the two markets' bars differ 5× in hours, 2026-08-26). */
+export const CAL_GRADE_BARS = 6;
+
+/**
+ * Grade one logged prediction: the direction-agnostic max excursion (in ATR) over the first
+ * `bars` COMPLETED 4H bars after `loggedAt`. null until all `bars` exist — the row is retried on a
+ * later cron. Shared by the cron grader and `scripts/backfill-calibration.mjs`, so the backfilled
+ * history and the live rows carry the same definition. The previous rule was a 24h CLOCK window,
+ * which never contained a stock bar for a Friday-to-Sunday log, so those rows never graded.
+ */
+export function gradeExcursion(
+  candles: ReadonlyArray<{ time: number; high: number; low: number }>,
+  loggedAt: number, entry: number, atr: number,
+  bars = CAL_GRADE_BARS, goodRAtr = 1.5,
+): { favR: number; goodR: 0 | 1 } | null {
+  if (!(atr > 0) || !(entry > 0)) return null;
+  const after = candles.filter(c => c.time > loggedAt).sort((a, b) => a.time - b.time).slice(0, bars);
+  if (after.length < bars) return null;
+  let hi = -Infinity, lo = Infinity;
+  for (const c of after) { if (c.high > hi) hi = c.high; if (c.low < lo) lo = c.low; }
+  const favR = Math.max(hi - entry, entry - lo) / atr;
+  return { favR, goodR: favR >= goodRAtr ? 1 : 0 };
+}
+
+/** Graded data older than this is not a LIVE curve. The grader starved on 2026-08-10 and for two
+ *  months every gate applied a fit to Jul-Aug rows; on 2026-10-10 that fit's ceiling fell under
+ *  the notify threshold and no crypto symbol could page. Stale data → serve raw, loudly. */
+export const CAL_STALE_DAYS = 7;
+export function calDataIsStale(newestGradedLoggedAt: number | null, now: number, staleDays = CAL_STALE_DAYS): boolean {
+  return newestGradedLoggedAt == null || now - newestGradedLoggedAt > staleDays * 86400_000;
+}

@@ -2,7 +2,7 @@
 // All API keys stay server-side. Device auth via signed tokens.
 
 import { type Candle as ScoreCandle } from './scoring';
-import { fitCalibrationCurve, applyCalibration, coverageCut, type CalBucket, type CalPoint } from './calibration';
+import { fitCalibrationCurve, applyCalibration, coverageCut, type CalBucket, type CalPoint, gradeExcursion, calDataIsStale, CAL_GRADE_BARS } from './calibration';
 import { mlPredict, mlPredictH72, mlPredictMeta, mlPredictQuantile, mlConfident, mlPredictDirection, mlPredictTail, tailRiskBucket, tailRiskInfo, buildMLInput } from './ml-predict';
 import { computeAllFeatures, sectorETFForSymbol, type Candle as FullCandle, type FullFeatures } from './scoring-full';
 import { aggregate1HTo4H_ET } from './aggregation';
@@ -332,6 +332,18 @@ async function mlCoverageCutFor(env: Env, isCrypto: boolean): Promise<number | n
 
 async function fetchLiveCalBuckets(env: Env, isCrypto: boolean): Promise<CalBucket[]> {
   try {
+    // Staleness guard (2026-10-11): graded data older than CAL_STALE_DAYS is not a live curve.
+    // Returning [] makes fitCalibrationCurve return null, so every consumer serves RAW — the
+    // honest fallback — instead of a fit to months-old rows (the Jul-Aug fit's ceiling of 61.4%
+    // had silently closed the crypto notify gate on 2026-10-10).
+    const newest = await env.DB.prepare(
+      'SELECT MAX(logged_at) AS m FROM ml_calibration WHERE resolved = 1 AND is_crypto = ?'
+    ).bind(isCrypto ? 1 : 0).first();
+    const newestMs = (newest as { m?: number | null } | null)?.m ?? null;
+    if (calDataIsStale(newestMs, Date.now())) {
+      console.log(`[calibration] WARNING ${isCrypto ? 'crypto' : 'stock'} graded data is stale (newest ${newestMs ? new Date(newestMs).toISOString().slice(0, 10) : 'none'}) — serving RAW until the grader catches up`);
+      return [];
+    }
     const res = await env.DB.prepare(
       `SELECT CAST(predicted_prob * 20 AS INTEGER) AS b, COUNT(*) AS n,
               AVG(predicted_prob) AS pm, AVG(good_r) AS realized
@@ -3096,8 +3108,11 @@ export default {
             AVG(good_r) * 100 as realized
           FROM ml_calibration WHERE resolved = 1 ${marketFilter}
           GROUP BY bucket ORDER BY bucket`).all();
+        // resolved = 1 graded, 0 pending, 2 retired (ungradable — dead pair / pre-delist, 2026-10-11).
+        // COUNT(*) used to be reported as `resolved`; it counted pending rows too.
         const overall = await env.DB.prepare(
-          `SELECT COUNT(*) as resolved, SUM(CASE WHEN resolved=0 THEN 1 ELSE 0 END) as pending FROM ml_calibration`
+          `SELECT SUM(CASE WHEN resolved=1 THEN 1 ELSE 0 END) as resolved, SUM(CASE WHEN resolved=2 THEN 1 ELSE 0 END) as retired,
+                  MAX(CASE WHEN resolved=1 THEN logged_at END) as newest_graded FROM ml_calibration WHERE 1=1 ${marketFilter}`
         ).first();
         const pend = await env.DB.prepare(`SELECT COUNT(*) as n FROM ml_calibration WHERE resolved = 0 ${marketFilter}`).first();
         let curve: Array<{ x: number; y: number; n: number }> | null = null;
@@ -3105,7 +3120,9 @@ export default {
           const fit = fitCalibrationCurve(await fetchLiveCalBuckets(env, market === 'crypto'));
           if (fit) curve = fit.map(p => ({ x: Math.round(p.x * 1000) / 10, y: Math.round(p.y * 1000) / 10, n: p.n }));
         }
-        return json({ buckets: buckets.results ?? [], resolved: (overall?.resolved as number) ?? 0, pending: (pend?.n as number) ?? 0, ...(curve ? { curve } : {}) });
+        return json({ buckets: buckets.results ?? [], resolved: (overall?.resolved as number) ?? 0, pending: (pend?.n as number) ?? 0,
+                      retired: (overall?.retired as number) ?? 0, newestGradedAt: (overall?.newest_graded as number | null) ?? null,
+                      ...(curve ? { curve } : {}) });
       } catch (e) {
         return json({ buckets: [], resolved: 0, pending: 0 });
       }
@@ -3455,6 +3472,11 @@ const ARCHIVE_CRYPTO = [
 const DELISTED_AT: Record<string, number> = {
   ICXUSDT: Date.UTC(2026, 8, 3, 3),
   STORJUSDT: Date.UTC(2026, 8, 3, 3),
+  // Dead pairs found 2026-10-11: their archives end 2024-09-10 (MATIC → POL) and 2026-06-12, yet
+  // the live pass kept scoring both on a frozen series every tick and logging calibration rows
+  // that could never grade — 95 + 71 of the 363 rows that starved the grader.
+  MATICUSDT: Date.UTC(2024, 8, 10, 3),
+  XMRUSDT: Date.UTC(2026, 5, 12, 16),
 };
 export function activeArchiveCrypto(nowMs: number = Date.now()): string[] {
   return ARCHIVE_CRYPTO.filter(s => !(s in DELISTED_AT) || nowMs < DELISTED_AT[s]);
@@ -3821,6 +3843,24 @@ async function logDirectionSignals(env: Env, predictions: Map<string, SymbolPred
 
 const CAL_LOG_INTERVAL_MS = 20 * 3600 * 1000;
 const CAL_HORIZON_MS = 24 * 3600 * 1000;
+/** A due row still ungraded this long after its horizon is retired (resolved = 2): a dead pair or a
+ *  pre-delist row. It must leave the queue, or it starves the grader (2026-10-11). */
+const CAL_RETIRE_MS = 21 * 86400 * 1000;
+
+/** Backlog path (2026-10-11): the cron's in-memory 4H series is 260 bars (~43 days) on crypto, so
+ *  a due row older than that — the Aug→Oct backlog, or any symbol whose series was short on a
+ *  tick — is graded from the D1 candle archive, which holds the same 4H bars for every live symbol.
+ *  One indexed query per such row, at most 300 per cron. Same rule as the in-memory path. */
+async function gradeFromArchive(env: Env, symbol: string,
+  row: { logged_at: number; entry_price: number; atr_price: number }): Promise<{ favR: number; goodR: 0 | 1 } | null> {
+  try {
+    const r = await env.DB.prepare(
+      `SELECT timestamp AS time, high, low FROM candles WHERE symbol = ? AND interval = '4h' AND timestamp > ? ORDER BY timestamp LIMIT ?`
+    ).bind(symbol, row.logged_at, CAL_GRADE_BARS).all();
+    return gradeExcursion((r.results || []) as Array<{ time: number; high: number; low: number }>,
+                          row.logged_at, row.entry_price, row.atr_price, CAL_GRADE_BARS, CAL_GOODR_ATR);
+  } catch { return null; }
+}
 /** The envelope gates a SETUP, and the app's setups run to 72h — so grade it at the horizon it governs. */
 const ENV_SIG_HORIZON_MS = 72 * 3600 * 1000;
 /** One sample per symbol per ~20h, matching the calibration loop's cadence gate. */
@@ -4313,12 +4353,24 @@ async function computeSymbolPredictions(
   const nowCal = Date.now();
   const calLogged: Record<string, number> = JSON.parse((await env.ALERTS.get('cal_logged:all')) || '{}');
   const calDueBySymbol = new Map<string, Array<{ id: number; logged_at: number; entry_price: number; atr_price: number }>>();
+  const calRetire: number[] = [];
   try {
+    // The batch used to take the 300 OLDEST due rows, unordered; by 2026-08-10, 363 permanently
+    // ungradable rows (dead pairs scored on a frozen series, pre-delist rows) filled it and nothing
+    // logged after Aug 9 was graded for two months — the live curve went stale and its ceiling fell
+    // under the notify threshold. Newest-first cannot starve. Rows whose symbol has left the live
+    // pass are retired (resolved = 2, excluded everywhere) once CAL_RETIRE_MS past their log; rows
+    // older than the in-memory 4H series are graded from the D1 candle archive (gradeFromArchive).
     const due = await env.DB.prepare(
-      'SELECT id, symbol, logged_at, entry_price, atr_price FROM ml_calibration WHERE resolved = 0 AND resolve_at <= ? LIMIT 300'
+      'SELECT id, symbol, logged_at, entry_price, atr_price FROM ml_calibration WHERE resolved = 0 AND resolve_at <= ? ORDER BY resolve_at DESC LIMIT 300'
     ).bind(nowCal).all();
+    const liveSymbols = new Set(allSymbols);
     for (const r of due.results || []) {
       const s = r.symbol as string;
+      if (!liveSymbols.has(s)) {
+        if (nowCal > (r.logged_at as number) + CAL_RETIRE_MS) calRetire.push(r.id as number);
+        continue;
+      }
       if (!calDueBySymbol.has(s)) calDueBySymbol.set(s, []);
       calDueBySymbol.get(s)!.push({ id: r.id as number, logged_at: r.logged_at as number,
         entry_price: r.entry_price as number, atr_price: r.atr_price as number });
@@ -4334,7 +4386,7 @@ async function computeSymbolPredictions(
   const envSigDueBySymbol = new Map<string, Array<{ id: number; logged_at: number; entry_price: number; atr_price: number }>>();
   try {
     const due = await env.DB.prepare(
-      'SELECT id, symbol, logged_at, entry_price, atr_price FROM envelope_signals WHERE resolved = 0 AND resolve_at <= ? LIMIT 300'
+      'SELECT id, symbol, logged_at, entry_price, atr_price FROM envelope_signals WHERE resolved = 0 AND resolve_at <= ? ORDER BY resolve_at DESC LIMIT 300'
     ).bind(nowCal).all();
     for (const r of due.results || []) {
       const sym = r.symbol as string;
@@ -4896,19 +4948,21 @@ async function computeSymbolPredictions(
       const due = calDueBySymbol.get(symbol);
       if (due && fourHCandles.length) {
         for (const row of due) {
-          let maxHigh = -Infinity, minLow = Infinity;
-          for (const c of fourHCandles) {
-            const t = (c as { time?: number }).time ?? 0;
-            if (t > row.logged_at && t <= row.logged_at + CAL_HORIZON_MS) {
-              if (c.high > maxHigh) maxHigh = c.high;
-              if (c.low < minLow) minLow = c.low;
-            }
+          // The first CAL_GRADE_BARS completed 4H bars after the log — the training label's window
+          // (24h on crypto, ~5 sessions on stocks). The 24h CLOCK window used before never held a
+          // stock bar for a Friday-to-Sunday log, so those rows never graded (2026-10-11).
+          const g = gradeExcursion(fourHCandles as Array<{ time: number; high: number; low: number }>,
+                                   row.logged_at, row.entry_price, row.atr_price, CAL_GRADE_BARS, CAL_GOODR_ATR)
+            ?? await gradeFromArchive(env, symbol, row);
+          if (!g) {
+            // Not enough bars anywhere yet — a later cron grades it. If the archive still has no
+            // window CAL_RETIRE_MS after the log, it never will (a symbol that stopped trading).
+            if (nowCal > row.logged_at + CAL_RETIRE_MS) calRetire.push(row.id);
+            continue;
           }
-          if (maxHigh === -Infinity || row.atr_price <= 0) continue;  // no bars yet — grade next cron
-          const favR = Math.max(maxHigh - row.entry_price, row.entry_price - minLow) / row.atr_price;
           calUpdates.push(env.DB.prepare(
             'UPDATE ml_calibration SET resolved = 1, fav_r = ?, good_r = ? WHERE id = ?'
-          ).bind(favR, favR >= CAL_GOODR_ATR ? 1 : 0, row.id));
+          ).bind(g.favR, g.goodR, row.id));
         }
       }
     } catch (e) {
@@ -4920,6 +4974,8 @@ async function computeSymbolPredictions(
   try {
     if (calInserts.length) await env.DB.batch(calInserts);
     if (calUpdates.length) await env.DB.batch(calUpdates);
+    if (calRetire.length) await env.DB.batch(calRetire.map(id =>
+      env.DB.prepare('UPDATE ml_calibration SET resolved = 2 WHERE id = ? AND resolved = 0').bind(id)));
     if (calInserts.length) await env.ALERTS.put('cal_logged:all', JSON.stringify(calLogged), { expirationTtl: 86400 * 3 });
     if (envSigInserts.length || envSigUpdates.length) {
       try {
@@ -4929,7 +4985,7 @@ async function computeSymbolPredictions(
         console.log(`[envsig] +${envSigInserts.length} logged, ${envSigUpdates.length} graded`);
       } catch (e) { console.log(`[envsig] write err ${e}`); }
     }
-    if (calInserts.length || calUpdates.length) console.log(`[cal] +${calInserts.length} logged, ${calUpdates.length} graded`);
+    if (calInserts.length || calUpdates.length || calRetire.length) console.log(`[cal] +${calInserts.length} logged, ${calUpdates.length} graded, ${calRetire.length} retired`);
   } catch (e) { console.log(`[cal] flush err ${e}`); }
 
   // Save ML snapshots for next cron's rate-of-change deltas

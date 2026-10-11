@@ -111,3 +111,43 @@ describe('applyCalibration', () => {
     expect(applyCalibration([], 0.42)).toBe(0.42);
   });
 });
+
+// 2026-10-11 grader fix: the forward-grading rule and the staleness rule, pinned as behaviour.
+import { gradeExcursion, calDataIsStale, CAL_GRADE_BARS, CAL_STALE_DAYS } from '../src/calibration';
+
+describe('gradeExcursion', () => {
+  const H = 4 * 3600_000; const t0 = 1_760_000_000_000;
+  const bar = (i: number, high: number, low: number) => ({ time: t0 + i * H, high, low });
+
+  it('needs the first CAL_GRADE_BARS bars after the log instant, then grades the max excursion', () => {
+    const bars = [bar(-1, 999, 1), ...Array.from({ length: CAL_GRADE_BARS }, (_, i) => bar(i + 1, 101 + i, 99))];
+    expect(gradeExcursion(bars.slice(0, CAL_GRADE_BARS), t0, 100, 2)).toBeNull();   // one bar short
+    const g = gradeExcursion(bars, t0, 100, 2)!;
+    expect(g.favR).toBeCloseTo(CAL_GRADE_BARS / 2, 10);   // high of the last bar = 100 + 6 → 3 ATR
+    expect(g.goodR).toBe(1);
+  });
+
+  it('is direction-agnostic, ignores bars beyond the window, and keys goodR on 1.5 ATR', () => {
+    const bars = [...Array.from({ length: CAL_GRADE_BARS }, (_, i) => bar(i + 1, 100.5, 97)), bar(CAL_GRADE_BARS + 1, 150, 50)];
+    const g = gradeExcursion(bars, t0, 100, 2)!;
+    expect(g.favR).toBeCloseTo(1.5, 10);
+    expect(g.goodR).toBe(1);
+    expect(gradeExcursion(bars, t0, 100, 4)!.goodR).toBe(0);
+    expect(gradeExcursion([...bars].reverse(), t0, 100, 2)!.favR).toBeCloseTo(1.5, 10);   // order-independent
+  });
+
+  it('refuses a non-positive ATR or entry', () => {
+    expect(gradeExcursion([bar(1, 1, 1)], t0, 1, 0)).toBeNull();
+    expect(gradeExcursion([bar(1, 1, 1)], t0, 0, 1)).toBeNull();
+  });
+});
+
+describe('calDataIsStale', () => {
+  const now = 1_760_000_000_000;
+  it('is stale with no graded rows, or rows older than CAL_STALE_DAYS', () => {
+    expect(calDataIsStale(null, now)).toBe(true);
+    expect(calDataIsStale(now - CAL_STALE_DAYS * 86400_000 - 1, now)).toBe(true);
+    expect(calDataIsStale(now - CAL_STALE_DAYS * 86400_000, now)).toBe(false);
+    expect(calDataIsStale(now - 3600_000, now)).toBe(false);
+  });
+});
