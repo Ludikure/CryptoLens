@@ -146,3 +146,28 @@ recommended. Per-exchange and sub-daily flows (paid tiers) remain untested and a
 version of this idea left with a mechanism that could be sharper than "stressed day": a
 Binance-only inflow spike hours before a move is a different claim from a vendor-wide daily
 aggregate. Nothing ships; no code change.
+
+## Published numbers (checked 2026-10-10, after the tests above)
+
+So the next session does not redo the search. Every open number agrees with the two tests here.
+
+- **Chi, Chu & Hao, arXiv 2411.06327 (2025)** — hourly flows across 30 exchanges, 2017-12 → 2023-01.
+  BTC net inflow → BTC return: insignificant at 1/2/3/6h; +0.095 (t 2.0) at 4h, the WRONG sign for
+  the selling-pressure story; adjusted R² 0.000–0.002. USDT net inflow → BTC: $100M predicts +0.06%
+  in the next hour (t 4.2), gone by hour 3, R² 0.002 — under a 0.14% round-trip taker fee. The
+  authors say "in-sample and out-of-sample" but print no out-of-sample figure, and write that the
+  USDT volatility results "are not consistent across sample periods".
+- **Sanhueza, 2026 dissertation (Universidad Diego Portales), 141 Bitcoin predictors** — daily,
+  2014-09 → 2025-04, Coin Metrics exchange deposits and withdrawals included by name. In-sample R²
+  rounds to 0.00% at 1/7/14/28 days (p 0.05–0.68). Not among the 29 predictors with any
+  out-of-sample gain nor the 4 that beat a random walk at every horizon (all trend indicators).
+  The best predictors in the whole set reach R² ≈ 0.13% at 1 day and ≈ 0.8% at 28 days.
+- **Hoang & Baur, J. Banking & Finance 144 (2022), "Loaded for bear"** — CryptoQuant reserves at 20
+  exchanges, daily, 2016-01 → 2021-06. Reserve changes negatively related to same-day AND future
+  returns, significant at all horizons, claimed to beat other predictors out of sample. Coefficients
+  are paywalled; the effect is partly contemporaneous; the sample ends before 2022.
+- Industry vendors (Glassnode, CryptoQuant) publish charts and narratives, not backtests.
+
+**Standing conclusion:** daily vendor-aggregate exchange flows are closed in both directions.
+Per-exchange, hourly flows are untested anywhere in print and sit behind paid tiers; a number there
+would be a new question, not a re-run of this one.
