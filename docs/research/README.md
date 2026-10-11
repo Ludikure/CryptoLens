@@ -44,6 +44,8 @@ for the graph/backlink view). Links use `[[note-name]]` wikilink syntax.
 - [[flow-positioning-direction]] — multi-exchange spot flow, perp flow, OI, funding → BTC direction at 4/24/72h: REJECTED (H3 the only lead).
 - [[exchange-flow-direction]] — on-chain exchange in/outflows (Coin Metrics, daily) → BTC 7-14d: outflows → LONG at zero in R (INCONCLUSIVE); inflow-marked 24h declines don't bounce (+0.31R lead, fails the bar by its CI lower bound). Follow-up closed it.
 - [[exchange-flow-mechanism]] — the mechanism (more inflow → less bounce, across all decline days) is flat on BTC and ETH; ETH does not replicate the tail (+0.07R, 6/13). INCONCLUSIVE by rule, closed as a lead.
+- [[notify-gate-coverage]] — the push gate re-expressed as the strongest 10% of live bars (pre-declared 2026-10-11); the calibrated-65 level had come to pass ~65% of bars.
+- [[ml-v14-drift-2026-10]] — live v14 AUC 0.48-0.60 vs 0.674 WF for four months; the decay-vs-pipeline diagnostic and the retrain plan, pre-declared 2026-10-11.
 - [[flow-presample-h3-h4]] — H3 (post-flush recovery) on unseen 2020-22 data: right sign everywhere, INCONCLUSIVE; re-test with time.
 - [[external-paper1-audit]] — Bysik & Ślepaczuk 2026 (hourly ML + cost-aware retention): retention is a cost filter, not an edge; headline = best of ~216 configs, gap to B&H = omitted funding. Covered.
 - [[intraday-geometry-grid]] — tight stops / far targets at 1H-2H-4H scale, 300 cells, 5 coins: net ≈ −fee everywhere; REJECTED.
