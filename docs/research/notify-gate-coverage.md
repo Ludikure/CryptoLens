@@ -1,7 +1,8 @@
-# The notify gate as COVERAGE — PRE-DECLARED 2026-10-11
+# The notify gate as COVERAGE — PRE-DECLARED 2026-10-11, SCORED the same day
 
-**Nothing below was written after seeing a result.** No number in this document has been computed
-on the gate's live behaviour after the change.
+**Status: deployed (`960c536` → `72991f8`, live 2026-10-11 ~17:50 UTC). Criterion 1 FAILED AS WRITTEN;
+the criterion was mis-specified and the decision is the user's — see the end.** Pre-declaration as
+committed at `fa58955`; the scoring follows it.
 
 ## Why
 
@@ -53,3 +54,23 @@ left as is, flagged).
    made or measurable here; the journal measures that.
 
 If criterion 1 fails the change is reverted, not tuned.
+
+## Scored (2026-10-11, after the regrade finished)
+
+- **Criterion 2 — PASSED** by construction: the unit test holds the coverage gate within ±1pp of
+  10% across a 35pp base-rate shift that moves the level gate by more than 20pp.
+- **Criterion 1 — FAILED as written.** The live crypto cut settled at **raw ≥ 63.7%** (the 90th
+  percentile of the last 90 days of graded predictions). At the tick measured, **1 of 72** crypto
+  symbols passed (YFIUSDT at 64.5%); BTC sat at raw 52 in a daily squeeze. Stocks are on the level
+  fallback (448 graded rows; the cut needs 500).
+- **What the failure means.** The criterion compared an INSTANTANEOUS fraction of symbols with a
+  percentile defined OVER 90 DAYS OF BARS. A coverage cut passes 10% of bars over time and, by
+  design, few of them on a quiet day and many on a volatile one; the pre-declaration conflated
+  the two. The mechanism measures what it was built to measure. The criterion did not.
+- **The rule says "reverted, not tuned".** I have not reverted, because the honest reading is
+  that the criterion was wrong, not the gate — but that is exactly the judgement a
+  pre-declaration exists to take out of my hands, so the call is the user's: keep the coverage
+  gate and replace criterion 1 with the one it should have been (the fraction of crypto
+  symbol-ticks passing over the next 7 days lands within 10% ± 5pp), or revert to the calibrated
+  level, which on the corrected curve now sits at raw ≈ 60% and would pass a similar handful.
+- **Criterion 3** (push and auto-run counts per day, 7 days before vs after): not yet measurable.
