@@ -3867,14 +3867,38 @@ const CAL_RETIRE_MS = 21 * 86400 * 1000;
  *  tick — is graded from the D1 candle archive, which holds the same 4H bars for every live symbol.
  *  One indexed query per such row, at most 300 per cron. Same rule as the in-memory path. */
 async function gradeFromArchive(env: Env, symbol: string,
-  row: { logged_at: number; entry_price: number; atr_price: number }): Promise<{ favR: number; goodR: 0 | 1 } | null> {
+  row: { logged_at: number; entry_price: number; atr_price: number }, alignment = 'neutral'): Promise<{ favR: number; goodR: 0 | 1 } | null> {
   try {
     const r = await env.DB.prepare(
       `SELECT timestamp AS time, high, low FROM candles WHERE symbol = ? AND interval = '4h' AND timestamp > ? ORDER BY timestamp LIMIT ?`
     ).bind(symbol, row.logged_at, CAL_GRADE_BARS).all();
     return gradeExcursion((r.results || []) as Array<{ time: number; high: number; low: number }>,
-                          row.logged_at, row.entry_price, row.atr_price, CAL_GRADE_BARS, CAL_GOODR_ATR);
+                          row.logged_at, row.entry_price, row.atr_price, CAL_GRADE_BARS, CAL_GOODR_ATR, alignment, false);
   } catch { return null; }
+}
+
+/** Bias alignment AT the log instant, for rows logged before `bias_alignment` existed (2026-10-11):
+ *  the same faithful scorer the live pass uses (`notificationBiasAlignment`), on the daily / 4H bars
+ *  completed by then — in-memory when the series reaches back far enough, else the D1 archive. The
+ *  training label is direction-aware and the live grader had scored max-of-both for every row.
+ *  null when the history is too short; the caller then grades max-of-both (the neutral rule). */
+async function historicalAlignment(env: Env, symbol: string, loggedAt: number, isCrypto: boolean,
+  daily: ReadonlyArray<{ time: number }>, fourH: ReadonlyArray<{ time: number }>): Promise<string | null> {
+  const DAY = 86_400_000, H4 = 4 * 3_600_000;
+  let d = daily.filter(c => c.time + DAY <= loggedAt) as unknown as FullCandle[];
+  let h = fourH.filter(c => c.time + H4 <= loggedAt) as unknown as FullCandle[];
+  if (d.length < 210 || h.length < 210) {
+    try {
+      const [dr, hr] = await Promise.all([
+        env.DB.prepare(`SELECT timestamp AS time, open, high, low, close, volume FROM candles WHERE symbol = ? AND interval = '1d' AND timestamp <= ? ORDER BY timestamp DESC LIMIT 260`).bind(symbol, loggedAt - DAY).all(),
+        env.DB.prepare(`SELECT timestamp AS time, open, high, low, close, volume FROM candles WHERE symbol = ? AND interval = '4h' AND timestamp <= ? ORDER BY timestamp DESC LIMIT 300`).bind(symbol, loggedAt - H4).all(),
+      ]);
+      d = ((dr.results || []) as unknown as FullCandle[]).reverse();
+      h = ((hr.results || []) as unknown as FullCandle[]).reverse();
+    } catch { return null; }
+  }
+  if (d.length < 60 || h.length < 60) return null;
+  try { return notificationBiasAlignment(d, h, isCrypto, symbol); } catch { return null; }
 }
 /** The envelope gates a SETUP, and the app's setups run to 72h — so grade it at the horizon it governs. */
 const ENV_SIG_HORIZON_MS = 72 * 3600 * 1000;
@@ -3929,6 +3953,10 @@ async function ensureCalibrationTable(env: Env) {
   )`).run();
   await env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_cal_unresolved ON ml_calibration(resolved, resolve_at)`).run();
   await env.DB.prepare(`CREATE INDEX IF NOT EXISTS idx_cal_symbol ON ml_calibration(symbol)`).run();
+  // 2026-10-11: the bias alignment at log time, so the grade can be direction-aware like the
+  // training label. Rows logged before the column existed get it recomputed (historicalAlignment).
+  try { await env.DB.prepare(`ALTER TABLE ml_calibration ADD COLUMN bias_alignment TEXT`).run(); }
+  catch (e) { if (!/duplicate column/i.test(String(e))) throw e; }
   calTableReady = true;
 }
 
@@ -4380,7 +4408,8 @@ async function computeSymbolPredictions(
   await ensureEnvelopeSignalsTable(env);
   const nowCal = Date.now();
   const calLogged: Record<string, number> = JSON.parse((await env.ALERTS.get('cal_logged:all')) || '{}');
-  const calDueBySymbol = new Map<string, Array<{ id: number; logged_at: number; entry_price: number; atr_price: number }>>();
+  const calDueBySymbol = new Map<string, Array<{ id: number; logged_at: number; entry_price: number; atr_price: number; bias_alignment: string | null }>>();
+  const calAlignUpdates: D1PreparedStatement[] = [];
   const calRetire: number[] = [];
   try {
     // The batch used to take the 300 OLDEST due rows, unordered; by 2026-08-10, 363 permanently
@@ -4389,8 +4418,19 @@ async function computeSymbolPredictions(
     // under the notify threshold. Newest-first cannot starve. Rows whose symbol has left the live
     // pass are retired (resolved = 2, excluded everywhere) once CAL_RETIRE_MS past their log; rows
     // older than the in-memory 4H series are graded from the D1 candle archive (gradeFromArchive).
+    // One-off regrade (2026-10-11, KV key cal_regrade:v2): every v14-era graded row is re-graded
+    // under the corrected rules — direction-aware label, series-coverage check — via the archive.
+    // ~12k rows at 300 per cron ≈ 40 min; the staleness guard serves raw until the newest regrade.
+    try {
+      if (!(await env.ALERTS.get('cal_regrade:v2'))) {
+        const r = await env.DB.prepare('UPDATE ml_calibration SET resolved = 0, fav_r = NULL, good_r = NULL WHERE resolved = 1 AND logged_at >= ?')
+          .bind(Date.UTC(2026, 6, 6)).run();
+        await env.ALERTS.put('cal_regrade:v2', String(Date.now()));
+        console.log(`[cal] regrade v2: reset ${(r as { meta?: { changes?: number } })?.meta?.changes ?? '?'} graded rows for direction-aware re-grading`);
+      }
+    } catch (e) { console.log(`[cal] regrade trigger err ${e}`); }
     const due = await env.DB.prepare(
-      'SELECT id, symbol, logged_at, entry_price, atr_price FROM ml_calibration WHERE resolved = 0 AND resolve_at <= ? ORDER BY resolve_at DESC LIMIT 300'
+      'SELECT id, symbol, logged_at, entry_price, atr_price, bias_alignment FROM ml_calibration WHERE resolved = 0 AND resolve_at <= ? ORDER BY resolve_at DESC LIMIT 300'
     ).bind(nowCal).all();
     const liveSymbols = new Set(allSymbols);
     for (const r of due.results || []) {
@@ -4401,7 +4441,8 @@ async function computeSymbolPredictions(
       }
       if (!calDueBySymbol.has(s)) calDueBySymbol.set(s, []);
       calDueBySymbol.get(s)!.push({ id: r.id as number, logged_at: r.logged_at as number,
-        entry_price: r.entry_price as number, atr_price: r.atr_price as number });
+        entry_price: r.entry_price as number, atr_price: r.atr_price as number,
+        bias_alignment: (r.bias_alignment as string | null) ?? null });
     }
   } catch (e) { console.log(`[cal] due-load err ${e}`); }
   const calInserts: D1PreparedStatement[] = [];
@@ -4921,9 +4962,9 @@ async function computeSymbolPredictions(
       // Calibration log: sample this symbol's ML Win at most once per ~20h.
       if (atrPrice > 0 && last4HClose > 0 && (nowCal - (calLogged[symbol] || 0) >= CAL_LOG_INTERVAL_MS)) {
         calInserts.push(env.DB.prepare(
-          `INSERT INTO ml_calibration (symbol, is_crypto, logged_at, entry_price, atr_price, predicted_prob, resolve_at, resolved)
-           VALUES (?, ?, ?, ?, ?, ?, ?, 0)`
-        ).bind(symbol, isCrypto ? 1 : 0, nowCal, last4HClose, atrPrice, mlProb, nowCal + CAL_HORIZON_MS));
+          `INSERT INTO ml_calibration (symbol, is_crypto, logged_at, entry_price, atr_price, predicted_prob, resolve_at, resolved, bias_alignment)
+           VALUES (?, ?, ?, ?, ?, ?, ?, 0, ?)`
+        ).bind(symbol, isCrypto ? 1 : 0, nowCal, last4HClose, atrPrice, mlProb, nowCal + CAL_HORIZON_MS, biasAlignment));
         calLogged[symbol] = nowCal;
       }
       // Envelope forward log: one sample per symbol per ~20h. Runs the REAL prompt builder via
@@ -4984,9 +5025,16 @@ async function computeSymbolPredictions(
           // The first CAL_GRADE_BARS completed 4H bars after the log — the training label's window
           // (24h on crypto, ~5 sessions on stocks). The 24h CLOCK window used before never held a
           // stock bar for a Friday-to-Sunday log, so those rows never graded (2026-10-11).
+          // Direction-aware like the training label; rows without a stored alignment (logged
+          // before 2026-10-11) get it recomputed from the bars completed at their log instant.
+          let align = row.bias_alignment;
+          if (!align) {
+            align = await historicalAlignment(env, symbol, row.logged_at, isCrypto, candles, fourHCandles);
+            if (align) calAlignUpdates.push(env.DB.prepare('UPDATE ml_calibration SET bias_alignment = ? WHERE id = ?').bind(align, row.id));
+          }
           const g = gradeExcursion(fourHCandles as Array<{ time: number; high: number; low: number }>,
-                                   row.logged_at, row.entry_price, row.atr_price, CAL_GRADE_BARS, CAL_GOODR_ATR)
-            ?? await gradeFromArchive(env, symbol, row);
+                                   row.logged_at, row.entry_price, row.atr_price, CAL_GRADE_BARS, CAL_GOODR_ATR, align ?? 'neutral', true)
+            ?? await gradeFromArchive(env, symbol, row, align ?? 'neutral');
           if (!g) {
             // Not enough bars anywhere yet — a later cron grades it. If the archive still has no
             // window CAL_RETIRE_MS after the log, it never will (a symbol that stopped trading).
@@ -5009,6 +5057,7 @@ async function computeSymbolPredictions(
     if (calUpdates.length) await env.DB.batch(calUpdates);
     if (calRetire.length) await env.DB.batch(calRetire.map(id =>
       env.DB.prepare('UPDATE ml_calibration SET resolved = 2 WHERE id = ? AND resolved = 0').bind(id)));
+    if (calAlignUpdates.length) await env.DB.batch(calAlignUpdates);
     if (calInserts.length) await env.ALERTS.put('cal_logged:all', JSON.stringify(calLogged), { expirationTtl: 86400 * 3 });
     if (envSigInserts.length || envSigUpdates.length) {
       try {

@@ -135,13 +135,25 @@ export function gradeExcursion(
   candles: ReadonlyArray<{ time: number; high: number; low: number }>,
   loggedAt: number, entry: number, atr: number,
   bars = CAL_GRADE_BARS, goodRAtr = 1.5,
+  alignment = 'neutral', requireCoverage = true,
 ): { favR: number; goodR: 0 | 1 } | null {
   if (!(atr > 0) || !(entry > 0)) return null;
+  // Coverage: a series that STARTS after the log does not contain the window. Without this check
+  // the first 6 bars of a 43-day in-memory series graded rows logged weeks earlier against bars
+  // weeks later (26 ATR "excursions" on 2026-10-11, ~1,700 August rows). The archive path, whose
+  // query begins at the log by construction, passes requireCoverage = false.
+  if (requireCoverage && !candles.some(c => c.time <= loggedAt)) return null;
   const after = candles.filter(c => c.time > loggedAt).sort((a, b) => a.time - b.time).slice(0, bars);
   if (after.length < bars) return null;
   let hi = -Infinity, lo = Infinity;
   for (const c of after) { if (c.high > hi) hi = c.high; if (c.low < lo) lo = c.low; }
-  const favR = Math.max(hi - entry, entry - lo) / atr;
+  const up = hi - entry, down = entry - lo;
+  // The training label (runBacktest computeFwdMaxFavRDirectional, BacktestEngine.swift:1022-1026)
+  // is DIRECTION-AWARE: bearish-aligned bars score the down move, bullish-aligned the up move, and
+  // only neutral / conflict bars the max of both. The live grader scored max-of-both for every row
+  // until 2026-10-11, which inflated the live realized rate by ~12pp on the aligned half.
+  const fav = alignment.includes('bearish') ? down : alignment.includes('bullish') ? up : Math.max(up, down);
+  const favR = fav / atr;
   return { favR, goodR: favR >= goodRAtr ? 1 : 0 };
 }
 

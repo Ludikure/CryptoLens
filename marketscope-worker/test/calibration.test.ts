@@ -127,8 +127,8 @@ describe('gradeExcursion', () => {
     expect(g.goodR).toBe(1);
   });
 
-  it('is direction-agnostic, ignores bars beyond the window, and keys goodR on 1.5 ATR', () => {
-    const bars = [...Array.from({ length: CAL_GRADE_BARS }, (_, i) => bar(i + 1, 100.5, 97)), bar(CAL_GRADE_BARS + 1, 150, 50)];
+  it('neutral rows take the max of both sides, ignore bars beyond the window, and key goodR on 1.5 ATR', () => {
+    const bars = [bar(-1, 100, 100), ...Array.from({ length: CAL_GRADE_BARS }, (_, i) => bar(i + 1, 100.5, 97)), bar(CAL_GRADE_BARS + 1, 150, 50)];
     const g = gradeExcursion(bars, t0, 100, 2)!;
     expect(g.favR).toBeCloseTo(1.5, 10);
     expect(g.goodR).toBe(1);
@@ -137,8 +137,22 @@ describe('gradeExcursion', () => {
   });
 
   it('refuses a non-positive ATR or entry', () => {
-    expect(gradeExcursion([bar(1, 1, 1)], t0, 1, 0)).toBeNull();
-    expect(gradeExcursion([bar(1, 1, 1)], t0, 0, 1)).toBeNull();
+    expect(gradeExcursion([bar(-1, 1, 1), bar(1, 1, 1)], t0, 1, 0)).toBeNull();
+    expect(gradeExcursion([bar(-1, 1, 1), bar(1, 1, 1)], t0, 0, 1)).toBeNull();
+  });
+
+  it('refuses a series that starts after the log (the 2026-10-11 backlog defect), unless told the series begins at the log', () => {
+    const later = Array.from({ length: CAL_GRADE_BARS }, (_, i) => bar(i + 100, 200, 150));   // weeks later
+    expect(gradeExcursion(later, t0, 100, 2)).toBeNull();
+    expect(gradeExcursion(later, t0, 100, 2, CAL_GRADE_BARS, 1.5, 'neutral', false)!.favR).toBeCloseTo(50, 10);
+  });
+
+  it('is direction-aware like the training label: bearish → down move, bullish → up move', () => {
+    const bars = [bar(-1, 100, 100), ...Array.from({ length: CAL_GRADE_BARS }, (_, i) => bar(i + 1, 104, 99))];   // up 4, down 1
+    expect(gradeExcursion(bars, t0, 100, 2, CAL_GRADE_BARS, 1.5, 'aligned_bullish')).toEqual({ favR: 2, goodR: 1 });
+    expect(gradeExcursion(bars, t0, 100, 2, CAL_GRADE_BARS, 1.5, 'aligned_bearish')).toEqual({ favR: 0.5, goodR: 0 });
+    expect(gradeExcursion(bars, t0, 100, 2, CAL_GRADE_BARS, 1.5, 'conflict')!.favR).toBe(2);
+    expect(gradeExcursion(bars, t0, 100, 2)!.favR).toBe(2);
   });
 });
 
