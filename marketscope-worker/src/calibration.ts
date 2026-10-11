@@ -152,3 +152,14 @@ export const CAL_STALE_DAYS = 7;
 export function calDataIsStale(newestGradedLoggedAt: number | null, now: number, staleDays = CAL_STALE_DAYS): boolean {
   return newestGradedLoggedAt == null || now - newestGradedLoggedAt > staleDays * 86400_000;
 }
+
+
+// ── Notify gate (2026-10-11, docs/research/notify-gate-coverage.md) ─────────────────────
+/** The proactive-push gate decision. `cutRaw` is the live coverage cut on the RAW scale (the
+ *  strongest NOTIFY_COVERAGE of live bars); when the live data cannot give one (thin, stale) the
+ *  gate falls back to the calibrated LEVEL — exactly the pre-2026-10-11 behaviour, never shut. */
+export interface NotifyGate { passes: boolean; mode: 'coverage' | 'level'; threshold: number }
+export function notifyGate(raw: number, calibrated: number, cutRaw: number | null, level: number): NotifyGate {
+  if (cutRaw != null && Number.isFinite(cutRaw)) return { passes: raw >= cutRaw, mode: 'coverage', threshold: cutRaw };
+  return { passes: calibrated >= level, mode: 'level', threshold: level };
+}

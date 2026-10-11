@@ -151,3 +151,57 @@ describe('calDataIsStale', () => {
     expect(calDataIsStale(now - 3600_000, now)).toBe(false);
   });
 });
+
+// 2026-10-11: the notify gate as coverage (docs/research/notify-gate-coverage.md).
+import { notifyGate, coverageCut } from '../src/calibration';
+
+describe('notifyGate', () => {
+  it('uses the raw coverage cut when one exists, else the calibrated level', () => {
+    expect(notifyGate(0.62, 0.90, 0.60, 0.65)).toEqual({ passes: true, mode: 'coverage', threshold: 0.60 });
+    expect(notifyGate(0.58, 0.90, 0.60, 0.65)).toEqual({ passes: false, mode: 'coverage', threshold: 0.60 });
+    expect(notifyGate(0.35, 0.66, null, 0.65)).toEqual({ passes: true, mode: 'level', threshold: 0.65 });
+    expect(notifyGate(0.35, 0.64, null, 0.65).passes).toBe(false);
+    expect(notifyGate(0.35, 0.66, NaN, 0.65).mode).toBe('level');
+  });
+
+  // Criterion 2 of the pre-declaration. Two drifts the live system actually showed:
+  //  (a) the prediction histogram shifts (centre 0.35 → 0.55): the coverage cut still passes ~10%;
+  //  (b) the BASE RATE shifts while predictions do not (what happened Aug-Oct 2026: realized rose
+  //      from 50% to 65-70% at the same raw scores): the calibrated-65 level swings from passing
+  //      almost nothing to passing most bars, while the coverage cut is untouched by definition.
+  function distribution(centre: number, shift = 0, n = 400): CalBucket[] {
+    const out: CalBucket[] = [];
+    for (let i = 1; i <= 19; i++) {
+      const x = i / 20;
+      const w = Math.exp(-((x - centre) ** 2) / (2 * 0.14 ** 2));
+      out.push({ predMean: x, realized: Math.min(0.95, Math.max(0.02, x * 1.1 + shift)), n: Math.round(n * w) + 1 });
+    }
+    return out;
+  }
+  const passFraction = (b: CalBucket[], pass: (x: number) => boolean) =>
+    b.filter(x => pass(x.predMean)).reduce((s, x) => s + x.n, 0) / b.reduce((s, x) => s + x.n, 0);
+
+  it('(a) passes ~10% of live bars wherever the prediction histogram sits', () => {
+    for (const centre of [0.35, 0.45, 0.55]) {
+      const b = distribution(centre);
+      const cut = coverageCut(b, 0.90)!;
+      expect(cut).not.toBeNull();
+      const f = passFraction(b, x => x >= cut);
+      expect(f).toBeGreaterThan(0.07);
+      expect(f).toBeLessThan(0.13);
+    }
+  });
+
+  it('(b) a base-rate shift moves the level gate by >20pp and the coverage gate by <1pp', () => {
+    const cov: number[] = [], lvl: number[] = [];
+    for (const shift of [-0.10, 0, 0.25]) {
+      const b = distribution(0.40, shift);
+      const cut = coverageCut(b, 0.90)!;
+      cov.push(passFraction(b, x => x >= cut));
+      const curve = fitCalibrationCurve(b)!;
+      lvl.push(passFraction(b, x => applyCalibration(curve, x) >= 0.65));
+    }
+    expect(Math.max(...cov) - Math.min(...cov)).toBeLessThan(0.01);
+    expect(Math.max(...lvl) - Math.min(...lvl)).toBeGreaterThan(0.20);
+  });
+});

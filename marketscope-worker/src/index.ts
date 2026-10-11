@@ -2,7 +2,7 @@
 // All API keys stay server-side. Device auth via signed tokens.
 
 import { type Candle as ScoreCandle } from './scoring';
-import { fitCalibrationCurve, applyCalibration, coverageCut, type CalBucket, type CalPoint, gradeExcursion, calDataIsStale, CAL_GRADE_BARS } from './calibration';
+import { fitCalibrationCurve, applyCalibration, coverageCut, type CalBucket, type CalPoint, gradeExcursion, calDataIsStale, CAL_GRADE_BARS, notifyGate } from './calibration';
 import { mlPredict, mlPredictH72, mlPredictMeta, mlPredictQuantile, mlConfident, mlPredictDirection, mlPredictTail, tailRiskBucket, tailRiskInfo, buildMLInput } from './ml-predict';
 import { computeAllFeatures, sectorETFForSymbol, type Candle as FullCandle, type FullFeatures } from './scoring-full';
 import { aggregate1HTo4H_ET } from './aggregation';
@@ -2109,6 +2109,9 @@ export default {
       return json({
         deviceId, hasPushToken: !!pushToken, watchlist,
         mlThresholdPct: ML_THRESHOLD * 100,
+        notifyGate: NOTIFY_COVERAGE != null
+          ? { mode: 'coverage', passFraction: NOTIFY_COVERAGE, fallbackCalibratedPct: ML_THRESHOLD * 100, note: 'per-symbol mlThreshold is the live raw cut; mlGate says which form applied' }
+          : { mode: 'level', calibratedPct: ML_THRESHOLD * 100 },
         note: 'blockedBy = the FIRST gate that would stop a notification. null means all gates open.',
         symbols: perSymbol,
       });
@@ -3518,6 +3521,18 @@ const ML_THRESHOLD = 0.65;            // on the CALIBRATED scale (2026-08-21, wa
 // BELOW the mandate band is deferred silently rather than pushed — so the widened 65-69 band adds
 // analysis coverage without adding "nothing to do" notifications.
 const MANDATE_ML_PCT = 70;            // calibrated %, matches the prompt's mandate window floor
+/**
+ * Selectivity of the proactive push gate as a FRACTION OF LIVE BARS PASSED (2026-10-11,
+ * docs/research/notify-gate-coverage.md). Same reasoning as COVERAGE_FLOOR: ML_THRESHOLD is a level on
+ * the live PAV scale, and that scale refits from outcomes — with the live base rate at 65-70% since
+ * August, "calibrated 65" came to mean raw ~35% and passed most crypto bars; while the grader was
+ * starved the curve's ceiling fell under it and it passed none. A coverage cut holds its meaning.
+ * 0.10 is the gate's ORIGINAL selectivity, recovered, not fitted: raw >= 70 passed 10.6% of v14's
+ * out-of-fold bars, and the 2026-08-21 relevel passed ~5-8% on the curve it was set against.
+ * Never re-optimise it. null restores the level gate exactly. Per market; falls back to the level
+ * when the live buckets are too thin or stale to cut (stocks today).
+ */
+const NOTIFY_COVERAGE: number | null = 0.10;
 
 const NOTIFY_COOLDOWN_SEC = 3.5 * 60 * 60;
 // Calibrated-ML floor for the entry-zone-reached push: one notch below ML_THRESHOLD, so a setup
@@ -3995,15 +4010,28 @@ async function computeSymbolPredictions(
   // curve is now per-market (the old code applied the crypto curve to stock symbols too).
   let cryptoCalCurve: CalPoint[] | null = null;
   let stockCalCurve: CalPoint[] | null = null;
-  try { cryptoCalCurve = fitCalibrationCurve(await fetchLiveCalBuckets(env, true)); } catch { /* best-effort */ }
-  try { stockCalCurve = fitCalibrationCurve(await fetchLiveCalBuckets(env, false)); } catch { /* best-effort */ }
+  // Notify coverage cuts (raw scale), from the SAME buckets as the curves — one query per market.
+  let cryptoNotifyCut: number | null = null;
+  let stockNotifyCut: number | null = null;
+  try {
+    const b = await fetchLiveCalBuckets(env, true);
+    cryptoCalCurve = fitCalibrationCurve(b);
+    cryptoNotifyCut = NOTIFY_COVERAGE != null ? coverageCut(b, 1 - NOTIFY_COVERAGE) : null;
+  } catch { /* best-effort */ }
+  try {
+    const b = await fetchLiveCalBuckets(env, false);
+    stockCalCurve = fitCalibrationCurve(b);
+    stockNotifyCut = NOTIFY_COVERAGE != null ? coverageCut(b, 1 - NOTIFY_COVERAGE) : null;
+  } catch { /* best-effort */ }
+  console.log(`[notify] gate: crypto ${cryptoNotifyCut != null ? `coverage, raw >= ${(cryptoNotifyCut * 100).toFixed(1)}% (top ${Math.round((NOTIFY_COVERAGE ?? 0) * 100)}% of live bars)` : `level, calibrated >= ${Math.round(ML_THRESHOLD * 100)}%`}; stock ${stockNotifyCut != null ? `coverage, raw >= ${(stockNotifyCut * 100).toFixed(1)}%` : `level, calibrated >= ${Math.round(ML_THRESHOLD * 100)}%`}`);
   // Unreachable-gate guard. applyCalibration clamps at the curve's top, so if that top ever falls
   // below ML_THRESHOLD the notify gate can NEVER open for that market — total, silent notification
   // failure with every other component looking healthy. Log it loudly; this is the one failure mode
   // the whole calibrated-gate design can produce on its own.
-  for (const [mkt, c] of [['crypto', cryptoCalCurve], ['stock', stockCalCurve]] as const) {
+  // Only the LEVEL fallback can be shut this way; a coverage cut is reachable by construction.
+  for (const [mkt, c, cut] of [['crypto', cryptoCalCurve, cryptoNotifyCut], ['stock', stockCalCurve, stockNotifyCut]] as const) {
     const ceiling = c ? c[c.length - 1].y : null;
-    if (ceiling != null && ceiling < ML_THRESHOLD) {
+    if (cut == null && ceiling != null && ceiling < ML_THRESHOLD) {
       console.log(`[calibration] WARNING ${mkt} curve tops out at ${(ceiling * 100).toFixed(1)}% — below the ${Math.round(ML_THRESHOLD * 100)}% notify threshold, so NO ${mkt} symbol can page until the curve recovers or the threshold moves`);
     }
   }
@@ -4698,9 +4726,13 @@ async function computeSymbolPredictions(
       // fired because the raw one sat below 70. With the live curve compressed (the 30-50 bucket
       // realising ~65%), raw systematically under-reads — which is exactly "we routinely miss moves".
       const notifyProb = calibratedNotifyProb(mlProb, isCrypto);
-      const crossed = notifyProb >= ML_THRESHOLD;
-      const risingEdge = prevNotifyProb !== undefined && prevNotifyProb < ML_THRESHOLD && notifyProb >= ML_THRESHOLD;
-      if (risingEdge) console.log(`[notify] ${symbol} calibrated ML crossed up through ${Math.round(ML_THRESHOLD * 100)}% (calibrated ${Math.round(notifyProb * 100)}%, raw ${Math.round(mlProb * 100)}%)`);
+      // Coverage gate (2026-10-11): raw against the live cut; the calibrated level is the fallback.
+      const gate = notifyGate(mlProb, notifyProb, isCrypto ? cryptoNotifyCut : stockNotifyCut, ML_THRESHOLD);
+      const prevGate = prevMl !== undefined && prevNotifyProb !== undefined
+        ? notifyGate(prevMl, prevNotifyProb, isCrypto ? cryptoNotifyCut : stockNotifyCut, ML_THRESHOLD) : null;
+      const crossed = gate.passes;
+      const risingEdge = prevGate != null && !prevGate.passes && gate.passes;
+      if (risingEdge) console.log(`[notify] ${symbol} ML crossed up through the ${gate.mode} gate (${gate.mode === 'coverage' ? 'raw' : 'calibrated'} >= ${(gate.threshold * 100).toFixed(1)}%; calibrated ${Math.round(notifyProb * 100)}%, raw ${Math.round(mlProb * 100)}%)`);
 
       // Last 4H bar for pending-setup entry-touch detection. Defensive fallback to 0
       // if candles disappeared — the device-pass code handles 0 by skipping the check.
@@ -4775,7 +4807,7 @@ async function computeSymbolPredictions(
       // map, which persists it and makes the rest of the machinery (cancel-on-fade, 24h prune)
       // work unchanged. Guarded by the ML/direction preconditions so this costs one extra KV read
       // only for the handful of symbols that could actually page.
-      if (!wasSuppressed && notifyProb >= ML_THRESHOLD && metaDirection !== 0) {
+      if (!wasSuppressed && gate.passes && metaDirection !== 0) {
         try {
           if (await env.ALERTS.get(`notif_resuppress:${symbol}`)) {
             wasSuppressed = true;
@@ -4784,7 +4816,7 @@ async function computeSymbolPredictions(
           }
         } catch { /* best-effort — a missed re-arm degrades to the old drop, never to a false page */ }
       }
-      const crossCandidate = notifyProb >= ML_THRESHOLD && (crossed || wasSuppressed) && metaDirection !== 0;
+      const crossCandidate = gate.passes && (crossed || wasSuppressed) && metaDirection !== 0;
       let envelopeFlat: boolean | null = null;
       let envelopeReasons: string[] | null = null;
       if (crossCandidate || newHighStates.length > 0 || pendingSetupSymbols.has(symbol)) {
@@ -4838,7 +4870,7 @@ async function computeSymbolPredictions(
           clearBlobDeferral();   // NOT the key — see above
           if (effectiveCross) console.log(`[notify] ${symbol} envelope cleared — deferred notification firing`);
         }
-      } else if (wasSuppressed && notifyProb < ML_THRESHOLD) {
+      } else if (wasSuppressed && !gate.passes) {
         await clearAllDeferrals();   // the signal faded while suppressed — cancel, don't page
         console.log(`[notify] ${symbol} suppressed cross cancelled (ML faded to ${Math.round(mlProb * 100)}%)`);
       }
@@ -4852,8 +4884,9 @@ async function computeSymbolPredictions(
         at: Date.now(),
         ml: Math.round(mlProb * 1000) / 10,
         mlCalibrated: Math.round(notifyProb * 1000) / 10,
-        mlThreshold: ML_THRESHOLD * 100,
-        mlPasses: notifyProb >= ML_THRESHOLD,
+        mlThreshold: Math.round(gate.threshold * 1000) / 10,   // raw cut (coverage) or calibrated level
+        mlGate: gate.mode,
+        mlPasses: gate.passes,
         biasAlignment,
         dStochCross: features.dStochCross || 0,
         direction: metaDirection,                       // 0 = bias/Stoch conflict → blocked
