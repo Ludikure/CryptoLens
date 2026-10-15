@@ -236,7 +236,9 @@ export async function fetchSpotPressureEnrichment(symbol: string): Promise<SpotP
   return computeSpotPressure(klines, depth);
 }
 
-// ── Sentiment (CoinInfo, crypto) — CoinGecko coin market_data → the 4 fields the prompt prints ──
+// ── Sentiment (CoinInfo, crypto) — CoinGecko coin market_data → the 4 fields the prompt prints,
+// plus ATH / 24h range / 14d for the app's sentiment card (dropped in the thin-client port, so the
+// card showed $0 for all three until 2026-10-15) ──
 const GECKO_IDS: Record<string, string> = { btc: 'bitcoin', eth: 'ethereum', sol: 'solana', xrp: 'ripple', bnb: 'binancecoin', ada: 'cardano', doge: 'dogecoin', avax: 'avalanche-2', dot: 'polkadot', link: 'chainlink' };
 export function parseCoinInfo(coinGecko: any): CoinInfo | null {
   const md = coinGecko?.market_data;
@@ -247,6 +249,10 @@ export function parseCoinInfo(coinGecko: any): CoinInfo | null {
     priceChangePercentage24h: num(md.price_change_percentage_24h),
     priceChangePercentage7d: num(md.price_change_percentage_7d),
     priceChangePercentage30d: num(md.price_change_percentage_30d),
+    priceChangePercentage14d: num(md.price_change_percentage_14d),
+    ath: num(md.ath?.usd),
+    high24h: num(md.high_24h?.usd),
+    low24h: num(md.low_24h?.usd),
   };
 }
 export async function fetchSentimentEnrichment(env: Env, symbol: string): Promise<CoinInfo | null> {

@@ -436,7 +436,9 @@ export interface PromptIndicator {
   addv?: { averageDollarVolume: number; liquidity: string } | null;
 }
 
-export interface CoinInfo { priceChangePercentage24h?: number | null; priceChangePercentage7d?: number | null; priceChangePercentage30d?: number | null; athChangePercentage: number; }
+export interface CoinInfo { priceChangePercentage24h?: number | null; priceChangePercentage7d?: number | null; priceChangePercentage30d?: number | null; athChangePercentage: number;
+  // Display-only (the Market tab's sentiment card); the prompt does not print these.
+  priceChangePercentage14d?: number | null; ath?: number | null; high24h?: number | null; low24h?: number | null; }
 export interface CrossAssetContext { summary: string; dxyPrice: number; dxyEma20: number; dxyTrend: string; spyPrice: number; spyEma20: number; spyTrend: string; }
 interface DataQuality { promptSection?: string | null; missingEnrichments: string[]; }
 interface InsiderTx { date: number; isBuy: boolean; name: string; shares: number; value: number; }

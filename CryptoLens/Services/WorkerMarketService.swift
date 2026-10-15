@@ -231,23 +231,28 @@ enum WorkerMarketService {
         }
     }
 
-    /// Worker sentiment is the 4 fields the prompt prints; the rest of `CoinInfo` (price/ath/caps)
-    /// isn't carried — defaulted (display reads the percentage-change fields).
+    /// Worker sentiment: the 4 fields the prompt prints plus ATH / 24h range / 14d for the card.
+    /// Price and caps aren't carried. A missing value decodes to 0 / nil, which `SentimentView`
+    /// renders as "—" rather than "$0".
     private struct SentimentDTO: Decodable {
         let athChangePercentage: Double?
         let priceChangePercentage24h: Double?
         let priceChangePercentage7d: Double?
         let priceChangePercentage30d: Double?
+        let priceChangePercentage14d: Double?
+        let ath: Double?
+        let high24h: Double?
+        let low24h: Double?
         func toModel() -> CoinInfo {
-            CoinInfo(currentPrice: 0, ath: 0,
+            CoinInfo(currentPrice: 0, ath: ath ?? 0,
                      athChangePercentage: athChangePercentage ?? 0,
                      athDate: "", marketCap: 0, totalVolume: 0,
                      priceChange24h: nil,
                      priceChangePercentage24h: priceChangePercentage24h,
                      priceChangePercentage7d: priceChangePercentage7d,
-                     priceChangePercentage14d: nil,
+                     priceChangePercentage14d: priceChangePercentage14d,
                      priceChangePercentage30d: priceChangePercentage30d,
-                     high24h: 0, low24h: 0)
+                     high24h: high24h ?? 0, low24h: low24h ?? 0)
         }
     }
 

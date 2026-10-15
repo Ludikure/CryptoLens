@@ -74,6 +74,21 @@ describe('enrichment — DerivativesService + PositioningAnalyzer port', () => {
     expect(c.priceChangePercentage7d).toBeCloseTo(-3.2, 6);
     expect(c.priceChangePercentage30d).toBeCloseTo(8.7, 6);
     expect(parseCoinInfo({})).toBeNull();
+    // Card-only fields are absent here → null, never a fake 0.
+    expect(c.ath).toBeNull();
+    expect(c.high24h).toBeNull();
+    expect(c.priceChangePercentage14d).toBeNull();
+  });
+
+  it('parseCoinInfo carries ATH, 24h range and 14d for the sentiment card', () => {
+    const c = parseCoinInfo({ market_data: {
+      ath_change_percentage: { usd: -35.84 }, ath: { usd: 126080 },
+      high_24h: { usd: 83900 }, low_24h: { usd: 80100 }, price_change_percentage_14d: -4.2,
+    } })!;
+    expect(c.ath).toBe(126080);
+    expect(c.high24h).toBe(83900);
+    expect(c.low24h).toBe(80100);
+    expect(c.priceChangePercentage14d).toBeCloseTo(-4.2, 6);
   });
 
   it('directionalSignal + buildCrossAsset mirror computeDirectionalSignal', () => {

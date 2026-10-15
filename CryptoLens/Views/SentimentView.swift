@@ -12,10 +12,10 @@ struct SentimentView: View {
                 .foregroundStyle(.secondary)
 
             LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 8) {
-                sentimentItem("24h", value: info.priceChangePercentage24h ?? 0)
-                sentimentItem("7d", value: info.priceChangePercentage7d ?? 0)
-                sentimentItem("14d", value: info.priceChangePercentage14d ?? 0)
-                sentimentItem("30d", value: info.priceChangePercentage30d ?? 0)
+                sentimentItem("24h", value: info.priceChangePercentage24h)
+                sentimentItem("7d", value: info.priceChangePercentage7d)
+                sentimentItem("14d", value: info.priceChangePercentage14d)
+                sentimentItem("30d", value: info.priceChangePercentage30d)
             }
 
             Divider()
@@ -23,7 +23,7 @@ struct SentimentView: View {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("ATH").font(.caption2).foregroundStyle(.tertiary)
-                    Text(Formatters.formatPrice(info.ath))
+                    Text(info.ath > 0 ? Formatters.formatPrice(info.ath) : "—")
                         .font(.caption).fontWeight(.medium)
                 }
                 Spacer()
@@ -35,7 +35,9 @@ struct SentimentView: View {
                 Spacer()
                 VStack(alignment: .trailing, spacing: 2) {
                     Text("24h Range").font(.caption2).foregroundStyle(.tertiary)
-                    Text("\(Formatters.formatPrice(info.low24h)) – \(Formatters.formatPrice(info.high24h))")
+                    Text(info.low24h > 0 && info.high24h > 0
+                         ? "\(Formatters.formatPrice(info.low24h)) – \(Formatters.formatPrice(info.high24h))"
+                         : "—")
                         .font(.caption).fontWeight(.medium)
                 }
             }
@@ -44,15 +46,16 @@ struct SentimentView: View {
         .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
     }
 
-    private func sentimentItem(_ label: String, value: Double) -> some View {
+    /// nil = the feed didn't carry it: "—", not a fake "+0.00%".
+    private func sentimentItem(_ label: String, value: Double?) -> some View {
         VStack(spacing: 3) {
             Text(label)
                 .font(.caption2)
                 .foregroundStyle(.tertiary)
-            Text(Formatters.formatPercent(value))
+            Text(value.map { Formatters.formatPercent($0) } ?? "—")
                 .font(.callout)
                 .fontWeight(.semibold)
-                .foregroundStyle(value >= 0 ? .green : .red)
+                .foregroundStyle(value.map { $0 >= 0 ? Color.green : Color.red } ?? Color.secondary)
         }
     }
 }
