@@ -12,9 +12,11 @@ class EconomicCalendarService {
     }
 
     func fetchUpcomingEvents() async -> [EconomicEvent] {
-        // Cache 5 minutes to pick up actuals faster
-        if let cache = cache, Date().timeIntervalSince(cache.fetched) < 300 {
-            return cache.events
+        // 5-minute cache, but only 1 minute while a US release from today still lacks its
+        // actual: the worker polls the publishers from the release minute (2026-10-15).
+        if let cache = cache {
+            let awaiting = cache.events.contains { $0.country == "USD" && $0.isRecentlyReleased && !$0.hasActual }
+            if Date().timeIntervalSince(cache.fetched) < (awaiting ? 60 : 300) { return cache.events }
         }
 
         async let fairEconomy = fetchFairEconomy()
@@ -35,8 +37,10 @@ class EconomicCalendarService {
                       event.date < Date(),  // already released
                       event.date >= today    // released today
                 else { return event }
-                guard let key = sortedKeys.first(where: { event.title.localizedCaseInsensitiveContains($0) }),
-                      let actual = actuals[key]
+                // The worker keys actuals by the exact calendar title, already checked to be the
+                // month this release reports on. Substring is the fallback for older workers.
+                let exact = actuals.first { $0.key.caseInsensitiveCompare(event.title) == .orderedSame }?.value
+                guard let actual = exact ?? sortedKeys.first(where: { event.title.localizedCaseInsensitiveContains($0) }).flatMap({ actuals[$0] })
                 else { return event }
                 return EconomicEvent(
                     title: event.title, date: event.date, impact: event.impact,
@@ -127,8 +131,9 @@ class EconomicCalendarService {
     // MARK: - BLS Actuals
 
     private func fetchBLSActuals() async -> [String: String] {
-        // Cache BLS for 1 hour (data only updates monthly)
-        if let cache = blsCache, Date().timeIntervalSince(cache.fetched) < 3600 {
+        // Short cache: the worker answers from its own cache and decides when to hit the
+        // publishers. An hour here used to hide a fresh release for up to an hour.
+        if let cache = blsCache, Date().timeIntervalSince(cache.fetched) < 60 {
             return cache.actuals
         }
 

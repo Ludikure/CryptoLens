@@ -1450,58 +1450,14 @@ export default {
 
     // === BLS Economic Actuals (no auth — public data, cached 1h) ===
     if (path === '/bls/actuals') {
-      const cacheKey = 'cache:bls:actuals:v2';
-      const cached = await env.ALERTS.get(cacheKey);
-      if (cached) {
-        const parsed = JSON.parse(cached);
-        if (Date.now() - parsed.timestamp < 3600_000) return json(parsed.data);
-      }
-
-      // BLS v2 POST — all series in one request (no key needed, 25 req/day limit)
-      const seriesIds = ['CUSR0000SA0', 'CUSR0000SA0L1E', 'LNS14000000', 'CES0000000001'];
+      // Publisher actuals for TODAY's released US events, keyed by the calendar title (exact),
+      // each one checked to be the month that release reports on (src/econ-actuals.ts). Older
+      // apps match these keys by substring and still work; they can no longer receive last
+      // month's value as today's actual, which the pre-2026-10-15 version served after 08:30.
+      const events = await fetchEconomicEvents(Date.now()).catch(() => [] as any[]);
       const actuals: Record<string, string> = {};
-
-      try {
-        const resp = await fetch('https://api.bls.gov/publicAPI/v2/timeseries/data/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ seriesid: seriesIds }),
-        });
-        if (!resp.ok) return json({ error: `BLS ${resp.status}` }, 502);
-        const data = await resp.json() as any;
-        const allSeries = data?.Results?.series || [];
-
-        for (const s of allSeries) {
-          const id = s.seriesID;
-          const obs = s.data; // newest first
-          if (!obs || obs.length < 2) continue;
-
-          const latest = parseFloat(obs[0].value);
-          const prev = parseFloat(obs[1].value);
-          if (isNaN(latest) || isNaN(prev) || latest <= 0 || prev <= 0) continue;
-
-          if (id === 'CUSR0000SA0') {
-            actuals['CPI m/m'] = ((latest - prev) / prev * 100).toFixed(1) + '%';
-            if (obs.length >= 13) {
-              const yoy = parseFloat(obs[12].value);
-              if (!isNaN(yoy) && yoy > 0) actuals['CPI y/y'] = ((latest - yoy) / yoy * 100).toFixed(1) + '%';
-            }
-          } else if (id === 'CUSR0000SA0L1E') {
-            actuals['Core CPI m/m'] = ((latest - prev) / prev * 100).toFixed(1) + '%';
-          } else if (id === 'LNS14000000') {
-            actuals['Unemployment Rate'] = latest.toFixed(1) + '%';
-          } else if (id === 'CES0000000001') {
-            const diff = latest - prev;
-            actuals['Non-Farm Employment Change'] = (diff >= 0 ? '+' : '') + diff.toFixed(0) + 'K';
-          }
-        }
-      } catch { /* skip */ }
-
-      const result = { actuals, fetchedAt: new Date().toISOString(), count: Object.keys(actuals).length };
-      if (Object.keys(actuals).length > 0) {
-        await env.ALERTS.put(cacheKey, JSON.stringify({ data: result, timestamp: Date.now() }), { expirationTtl: 3600 });
-      }
-      return json(result);
+      for (const e of events) if (e.country === 'USD' && e.isRecentlyReleased && e.actual) actuals[e.title] = e.actual;
+      return json({ actuals, fetchedAt: new Date().toISOString(), count: Object.keys(actuals).length });
     }
 
     if (path.startsWith('/finnhub/')) {

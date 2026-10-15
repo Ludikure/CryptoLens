@@ -3,6 +3,7 @@
 // positioning (DerivativesService + PositioningAnalyzer) and macro (FRED via the /macro cache).
 // Stock fundamentals / sentiment / cross-asset / economic events are layered in subsequently.
 
+import { attachActuals } from './econ-actuals';
 import type { DerivativesData, PositioningSnapshot, MacroSnapshot, SpotPressure, CoinInfo, CrossAssetContext, StockInfo, StockSentimentData } from './prompt';
 import { emaArray, sectorETFForSymbol } from './scoring-full';
 
@@ -395,6 +396,11 @@ export async function fetchEconomicEvents(nowMs: number): Promise<EconomicEventO
         actual: actual || null, forecast: forecast || null, previous: previous || null, surprise: surpriseOf(actual || null, forecast || null),
       });
     }
+    // Publisher actuals (BLS / Census) for released-today US events the feed left blank.
+    try {
+      await attachActuals(out, nowMs, e => e.isRecentlyReleased);
+      for (const e of out) if (e.actual && !e.surprise) e.surprise = surpriseOf(e.actual, e.forecast);
+    } catch { /* the calendar never fails because an actual could not be fetched */ }
     out.sort((a, b) => a.date - b.date);
     return out;
   } catch { return []; }
