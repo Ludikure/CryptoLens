@@ -99,8 +99,21 @@ describe('attachActuals', () => {
   it('fetches nothing when no released event needs an actual', async () => {
     route(BLS);
     await attachActuals([ev('FOMC Statement'), { ...ev('PPI m/m'), actual: '0.4%' }, ev('CPI m/m')], PPI_830, () => false);
-    await attachActuals([ev('PPI m/m', PPI_830 - 4 * 3600_000)], PPI_830, () => true);   // over 3h old
     expect(calls.length).toBe(0);
+  });
+
+  it('a process restarted in the afternoon still fills the morning release, then polls hourly', async () => {
+    route(BLS);
+    const afternoon = PPI_830 + 8 * 3600_000;
+    const evs = [ev('PPI m/m')];
+    await attachActuals(evs, afternoon, () => true);
+    expect(evs[0].actual).toBe('1.3%');
+    resetActualsCache(); calls = []; route(AUG_BLS);
+    await attachActuals([ev('PPI m/m')], afternoon, () => true);
+    await attachActuals([ev('PPI m/m')], afternoon + 30 * 60_000, () => true);
+    expect(calls.length).toBe(1);
+    await attachActuals([ev('PPI m/m')], afternoon + 60 * 60_000, () => true);
+    expect(calls.length).toBe(2);
   });
 
   it('the calendar carries the actual and its surprise into the prompt path', async () => {

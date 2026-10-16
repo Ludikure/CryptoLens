@@ -11,7 +11,8 @@
 //
 // Fetching is release-driven: nothing is requested unless a released-today USD event maps to a
 // series and lacks a current-month value. Then each source is polled at most once per minute
-// for 10 minutes after the release and every 10 minutes after that, up to 3 hours.
+// for 10 minutes after the release, every 10 minutes up to 3 hours, then hourly for the rest of
+// the ET day (a restarted process must still fill the morning's numbers in the afternoon).
 
 export interface Actual { value: string; period: string }   // period 'YYYY-MM' (reference month)
 type Source = 'bls' | 'census';
@@ -146,7 +147,7 @@ async function fetchCensus(): Promise<Record<string, Actual> | null> {
   return Object.keys(out).length ? out : null;
 }
 
-const POLL_FAST_MS = 60_000, POLL_SLOW_MS = 10 * 60_000, FAST_FOR_MS = 10 * 60_000, PENDING_FOR_MS = 3 * 3600_000;
+const POLL_FAST_MS = 60_000, POLL_SLOW_MS = 10 * 60_000, POLL_LATE_MS = 3600_000, FAST_FOR_MS = 10 * 60_000, SLOW_FOR_MS = 3 * 3600_000;
 const store: Record<Source, { fetchedAt: number; data: Record<string, Actual> }> = {
   bls: { fetchedAt: 0, data: {} }, census: { fetchedAt: 0, data: {} },
 };
@@ -167,12 +168,13 @@ function currentFor(e: EventLike): Actual | null {
 /** Fill `actual` on released-today USD events from the publishers. Mutates and returns `events`.
  *  `released(e)` says whether an event counts as released today (the caller's own flag). */
 export async function attachActuals<T extends EventLike>(events: T[], nowMs: number, released: (e: T) => boolean): Promise<T[]> {
-  const candidates = events.filter(e => e.country === 'USD' && !e.actual && released(e) && specFor(e.title) && nowMs - e.date < PENDING_FOR_MS);
+  const candidates = events.filter(e => e.country === 'USD' && !e.actual && released(e) && specFor(e.title));
   const due = new Set<Source>();
   for (const e of candidates) {
     if (currentFor(e)) continue;
     const src = specFor(e.title)!.spec.source, st = store[src];
-    const gap = nowMs - e.date < FAST_FOR_MS ? POLL_FAST_MS : POLL_SLOW_MS;
+    const age = nowMs - e.date;
+    const gap = age < FAST_FOR_MS ? POLL_FAST_MS : age < SLOW_FOR_MS ? POLL_SLOW_MS : POLL_LATE_MS;
     if (nowMs - st.fetchedAt >= gap) due.add(src);
   }
   await Promise.all([...due].map(async src => {
