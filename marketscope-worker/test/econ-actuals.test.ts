@@ -20,7 +20,7 @@ describe('parsers', () => {
   it('BLS: month-over-month from index levels, with the reference month', () => {
     const a = parseBls(BLS);
     expect(a['PPI m/m']).toEqual({ value: '1.3%', period: '2026-09' });       // 159.780 / 157.662
-    expect(a['Core PPI m/m']).toEqual({ value: '0.2%', period: '2026-09' });  // 271.972 / 271.372
+    expect(a['Core PPI m/m']).toEqual({ value: '0.7%', period: '2026-09' });  // as published (BLS 2026-10-15)
     expect(a['CPI m/m']).toEqual({ value: '0.6%', period: '2026-09' });
     expect(a['CPI y/y']).toEqual({ value: '3.7%', period: '2026-09' });       // vs 2025-09 324.245
     expect(a['Unemployment Rate']).toEqual({ value: '4.2%', period: '2026-09' });
@@ -45,7 +45,7 @@ describe('parsers', () => {
     });
   });
   it('titles match exactly, so "PPI m/m" never takes core PPI\'s value', () => {
-    expect(specFor('Core PPI m/m')!.spec.id).toBe('WPSFD4131');
+    expect(specFor('Core PPI m/m')!.spec.id).toBe('WPSFD49104');
     expect(specFor('PPI m/m')!.spec.id).toBe('WPSFD4');
     expect(specFor('PPI y/y')).toBeNull();
   });
@@ -70,7 +70,7 @@ describe('attachActuals', () => {
     route(BLS);
     const evs = [ev('Core PPI m/m'), ev('PPI m/m'), ev('Retail Sales m/m'), ev('Core Retail Sales m/m')];
     await attachActuals(evs, PPI_830 + 5 * 60_000, () => true);
-    expect(evs.map(e => e.actual)).toEqual(['0.2%', '1.3%', '0.8%', null]);   // core retail needs CENSUS_API_KEY
+    expect(evs.map(e => e.actual)).toEqual(['0.7%', '1.3%', '0.8%', null]);   // core retail needs CENSUS_API_KEY
   });
 
   it("never shows last month's number as today's actual, and keeps polling until the new month lands", async () => {

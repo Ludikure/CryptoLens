@@ -24,7 +24,9 @@ export const ACTUAL_SPECS: Record<string, Spec> = {
   'CPI y/y': { source: 'bls', id: 'CUSR0000SA0', kind: 'yoy' },
   'Core CPI m/m': { source: 'bls', id: 'CUSR0000SA0L1E', kind: 'mom' },
   'PPI m/m': { source: 'bls', id: 'WPSFD4', kind: 'mom' },              // final demand, SA
-  'Core PPI m/m': { source: 'bls', id: 'WPSFD4131', kind: 'mom' },      // less foods and energy, SA
+  // Final demand less foods and energy (the headline core). NOT WPSFD4131, which is finished
+  // GOODS only and read 0.2% on 2026-10-15 against the published 0.7%.
+  'Core PPI m/m': { source: 'bls', id: 'WPSFD49104', kind: 'mom' },
   'Unemployment Rate': { source: 'bls', id: 'LNS14000000', kind: 'level' },
   'Non-Farm Employment Change': { source: 'bls', id: 'CES0000000001', kind: 'diffK' },
   'Retail Sales m/m': { source: 'census', id: '44X72', kind: 'mom' },
