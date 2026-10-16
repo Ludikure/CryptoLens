@@ -26,19 +26,18 @@ enum AIProviderType: String, Codable, CaseIterable, Identifiable {
     /// cost than the next tier up.
     var models: [(id: String, name: String)] {
         switch self {
-        // NB: the "@thinking-N" suffix is now just an ON/OFF signal. On Sonnet 5 / Opus 4.7 the
+        // NB: the "@thinking-N" suffix is now just an ON/OFF signal. On Sonnet 5 / the 5.5 family the
         // worker uses adaptive thinking + `effort: high` (manual budget_tokens 400s on those); the
-        // number is only honored on the legacy Sonnet 4.6 / Opus 4.6 budget path.
+        // number is only honored on the legacy 4.6 budget path, no longer listed.
         case .claude: return [
             ("claude-sonnet-5@thinking-8000", "Sonnet 5 + Extended Thinking (recommended)"),
             ("claude-sonnet-5", "Sonnet 5 (faster, no thinking)"),
-            ("claude-sonnet-4-6@thinking-8000", "Sonnet 4.6 + Extended Thinking"),
-            ("claude-sonnet-4-6", "Sonnet 4.6 (faster, no thinking)"),
-            ("claude-opus-4-7@thinking-10000", "Opus 4.7 + Extended Thinking (max quality)"),
-            ("claude-opus-4-7", "Opus 4.7"),
-            ("claude-opus-4-6@thinking-10000", "Opus 4.6 + Extended Thinking"),
-            ("claude-opus-4-6", "Opus 4.6"),
-            (Constants.haikuModel, "Haiku 4.5 (fastest, cheapest)"),
+            ("claude-sonnet-5-5@thinking-8000", "Sonnet 5.5 + Extended Thinking"),
+            ("claude-sonnet-5-5", "Sonnet 5.5 (faster, no thinking)"),
+            // Opus 5.5 always thinks; its "no thinking" pick runs at low effort instead.
+            ("claude-opus-5-5@thinking-10000", "Opus 5.5 + Extended Thinking (max quality)"),
+            ("claude-opus-5-5", "Opus 5.5 (low effort)"),
+            (Constants.haikuModel, "Haiku 5.5 (fastest, cheapest)"),
         ]
         case .gemini: return [
             ("gemini-2.5-pro", "Gemini 2.5 Pro"),

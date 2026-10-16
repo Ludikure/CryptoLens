@@ -151,11 +151,21 @@ const MAX_PROMPT_CHARS = 200_000; // ~50K tokens per field; fits within 1M conte
 const MAX_BODY_BYTES = 600_000;   // Max request body size (600KB) — covers system + user prompt + JSON wrapper headroom
 const MAX_NOTE_LENGTH = 500;     // Max alert note length
 const DEVICE_ID_REGEX = /^[a-zA-Z0-9-]{1,128}$/;
-const ALLOWED_MODELS = ['claude-sonnet-5', 'claude-sonnet-4-6', 'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6', 'claude-haiku-4-5-20251001'];
+// The app's picker lists only the current generation (5 / 5.5). The 4.x ids stay accepted so a
+// phone that has not updated keeps working; none is deprecated (checked 2026-10-15).
+const ALLOWED_MODELS = ['claude-sonnet-5', 'claude-sonnet-5-5', 'claude-opus-5-5', 'claude-haiku-5-5', 'claude-sonnet-4-6', 'claude-opus-4-8', 'claude-opus-4-7', 'claude-opus-4-6', 'claude-haiku-4-5-20251001'];
 // Adaptive-thinking family: Sonnet 5 + Opus 4.7/4.8 REJECT manual `thinking:{budget_tokens}` AND
 // non-default `temperature`/`top_p`/`top_k` with a 400. They use adaptive thinking + the `effort`
 // knob instead. (Sonnet 4.6 / Opus 4.6 / Haiku 4.5 still accept the legacy budget_tokens path.)
-const EFFORT_MODELS = new Set(['claude-sonnet-5', 'claude-opus-4-7', 'claude-opus-4-8']);
+const EFFORT_MODELS = new Set(['claude-sonnet-5', 'claude-sonnet-5-5', 'claude-opus-5-5', 'claude-haiku-5-5', 'claude-opus-4-7', 'claude-opus-4-8']);
+// Thinking OFF is spelled per model in the 5.5 family (measured 2026-10-15, both 400 on
+// `disabled`): Opus 5.5 cannot turn it off at all, only down via effort; Sonnet 5.5 wants
+// `between_tools`. Haiku 5.5 and the older effort models accept `disabled`.
+function thinkingOff(model: string): { thinking: Record<string, string>; effort: string } {
+  if (model === 'claude-opus-5-5') return { thinking: { type: 'adaptive' }, effort: 'low' };
+  if (model === 'claude-sonnet-5-5') return { thinking: { type: 'between_tools' }, effort: 'medium' };
+  return { thinking: { type: 'disabled' }, effort: 'medium' };
+}
 // DeepSeek V4 (2026): the API serves `deepseek-v4-pro` / `deepseek-v4-flash`; the old
 // `deepseek-reasoner` / `deepseek-chat` names are no longer in the published model table (checked
 // 2026-09-01). Both V4 models think by default (effort high) and return the chain-of-thought in
@@ -231,8 +241,9 @@ async function callLLM(env: Env, opts: { provider?: string; model?: string; syst
     // the analysis is ≤300 words + a few k thinking tokens; a non-streaming generation much
     // beyond that risks undici's ~300s headers timeout (the response only starts once
     // generation COMPLETES), which would fail exactly the deepest runs.
-    reqBody.thinking = { type: wantThinking ? 'adaptive' : 'disabled' };
-    reqBody.output_config = { effort: wantThinking ? 'high' : 'medium' };
+    const off = thinkingOff(model);
+    reqBody.thinking = wantThinking ? { type: 'adaptive' } : off.thinking;
+    reqBody.output_config = { effort: wantThinking ? 'high' : off.effort };
     reqBody.max_tokens = wantThinking ? 16000 : 8000;
   } else {
     // Legacy family (Sonnet 4.6 / Opus 4.6 / Haiku 4.5): manual budget_tokens still accepted.

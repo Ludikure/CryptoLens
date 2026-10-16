@@ -22,7 +22,7 @@ enum Constants {
     // same price). The "@thinking-N" suffix is now an ON/OFF signal — the worker maps Sonnet 5 to
     // adaptive thinking + `effort: high` (manual budget_tokens 400s on it). See AIProvider.swift.
     static let defaultModel = "claude-sonnet-5@thinking-8000"
-    static let haikuModel = "claude-haiku-4-5-20251001"
+    static let haikuModel = "claude-haiku-5-5"
 
     // MARK: - Crypto
 
