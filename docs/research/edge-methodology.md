@@ -71,3 +71,15 @@ window clears the threshold is mechanically one whose close sits below the previ
 two windows share their future. Every feature on the same timescale (streaks, 4H RSI/%B/MACD/Stoch, r6)
 inherits the bias. Profile onsets only with features lagged behind the onset, or — better — condition
 every bar on the feature and read P(outcome | feature), which has no onset at all.
+
+## A "same regime" control at a horizon of weeks measures regime age (2026-10-18)
+
+In [[ma-cross-direction]] the pre-declared second control — bars in the same SMA50/200 regime more than
+30 days after the latest cross — read +17pp in the cross's favour at 30 days on both sides, which looked
+like "the cross beats the regime". It was the regime decaying: P(claimed direction | 30d) falls from 0.41
+in the regime's first month to 0.33 in months 3–6 (bull), and from 0.61 to 0.46 (bear, mean +9%). The
+cross day was indistinguishable from the first month of its own regime.
+
+**Rule:** a control drawn from "the same state, later" must be matched on time-in-state whenever the
+horizon is long enough for the state to age — or reported by age bins, as that note now does. A
+state-vs-state excess at a horizon of weeks is a claim about the state's lifecycle until shown otherwise.

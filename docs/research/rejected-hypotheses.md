@@ -614,3 +614,20 @@ Rallies and crashes share their precursors. The detector is the tail head with a
 Method lesson: an outcome-defined ONSET mechanically selects a counter-move bar (r1 read −1.37 sd between
 rallies and crashes) and contaminates every same-timescale feature; condition on all bars instead.
 `ml-training/rally_precursors.py`, `rally_model.py`.
+
+## Direction after a golden / death cross (daily SMA50/200) — NOT SUPPORTED at 4h–7d, drift at 30d, 2026-10-18
+
+**Claim (user):** *"did we test for direction after cross of death or golden cross? 24H and 72H or 4H?"*
+**Test:** [[ma-cross-direction]], pre-declared `53eb627`. 77 coins, 360 golden / 396 death crosses on
+development (119 / 123 weeks), P(cross direction) vs the symbol × half-year base rate and vs the settled
+regime, week-cluster CIs, Holm across 10; holdout not opened.
+```
+golden  4h 43.9% up (base 49.6, raw p 0.045, Holm 0.41)   24h 51.9%   72h 48.1%   7d 41.7% (median -2.6%)   30d 40.3% (base 47.3, median -6.8%)
+death   4h 46.0% down (base 50.4)   24h 45.7%   72h 50.0%   7d 53.8% (= base)   30d 63.8% (base 60.0, Holm 1.00)
+vs settled regime at 30d: +17pp both sides = regime AGE, not the cross (bull P(up30d) 0.41 at days 1-30 -> 0.33 at 91-180;
+  bear P(down) 0.61 -> 0.46, mean +9.0%). EMA50/200: same. XRP: 9 of 9 golden crosses followed by a down 30 days (post-hoc).
+```
+The first bars after a cross lean slightly against it; at a week and a month it carries the universe's
+own drift (P(up 30d) 43%). Five NOT SUPPORTED, five INCONCLUSIVE, zero SUPPORTED. The 50/200 regime is
+anti-predictive in probability at a month on this universe at every age, positive only in the mean.
+`ml-training/ma_cross_direction.py`.

@@ -400,6 +400,7 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/cond_direction_s3_followup.py` | Artifact checks + `_payoff` SHORT on the S3 survivor: clean data, right 57% of the time, −0.10R with a 2 ATR stop — the fat right tail |
 | `ml-training/rally_precursors.py` | Rally precursors Arms A/B: profile of 35 features over rally vs crash onsets (with the onset-artifact caveat) and 308 feature-decile cells scored on directional lift with Holm — 0 selected; rallies and crashes share their precursors. See `docs/research/rally-precursors.md` |
 | `ml-training/rally_model.py` | Arm C: LightGBM rally detector (AUC 0.66–0.73, timely under lag-30) that ranks crashes at 0.55–0.63 with the same score; `_payoff` LONG on its top decile +0.009R |
+| `ml-training/ma_cross_direction.py` | Golden/death cross (daily SMA50/200, EMA secondary) → direction at 4h/24h/72h/7d/30d vs the symbol × half-year base rate and the settled regime by age, Holm across 10 — at chance at 4h–72h leaning against the cross, the market's drift at 30d; 0 of 10 SUPPORTED. See `docs/research/ma-cross-direction.md` |
 | `ml-training/earnings_backfill.py` | Downloads historical earnings via yfinance |
 
 ### ML in Live Predictions
@@ -631,6 +632,53 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-10-18b — Golden and death crosses carry no direction at 4h–72h; at a month they carry the market's drift
+
+User: *"did we test for direction after cross of death or golden cross? 24H and 72H or 4H?"* — never
+the cross itself (the regime was at chance three times; `dEmaCross` is a price-vs-EMA count). Then *"we
+should test them."* Pre-declared at `53eb627` (`docs/research/ma-cross-direction.md`): daily SMA50/200 on
+77 coins, 360 golden / 396 death crosses (119 / 123 weeks), P(cross direction) at 4h/24h/72h/7d/30d vs
+the symbol × half-year base rate and vs the settled regime, Holm across 10, holdout opened only on a pass.
+
+- **4h / 24h / 72h: at chance, leaning AGAINST the cross** — golden 4h 43.9% up, death 4h/24h 46% down,
+  best Holm 0.41. **7d:** golden → down 58% (median −2.6%, mean +1.5%). **30d:** golden up 40% vs a 47%
+  base, death down 64% vs a **60%** base — the alt universe is up in only 43% of 30-day windows, and the
+  cross adds nothing to that drift. 5 NOT SUPPORTED, 5 INCONCLUSIVE, 0 SUPPORTED; holdout not opened.
+- **A control lesson, recorded as a rule:** the pre-declared "same regime, settled" control read +17pp
+  for the cross at 30d on both sides. It was regime AGE — P(claimed direction) decays from 0.41 in a bull
+  regime's first month to 0.33 in months 3–6, and a 3–6-month-old bear regime rallies (+9.0% mean 30d).
+  The cross day equals the first month of its regime. Prediction 3 failed for that reason.
+- **The 50/200 regime is anti-predictive in probability at a month on this universe at every age**
+  (bull P(up30d) 33–42%, bear 39–54%) and positive only in the mean — the chase-extended-trend finding
+  from the regime side. XRP: 9 of 9 golden crosses followed by a down 30 days (post-hoc, one coin).
+
+Predictions: 4 held, 1 half, 1 failed (the control). **No code change.** `ml-training/ma_cross_direction.py`.
+
+### 2026-10-18 — The paper trader's record read from the box: 8 stops, one of them a stale-print bug, now fixed and deployed
+
+User: *"The live trader lost money only."* Read from the box's own D1 (read-only): 301 signal runs
+since 2026-08-29, 9 positions, all SHORT, none on BTC (it has never passed the gate); 8 closed, all
+by stop; equity $25,000 → $23,581 (−5.7%, −9.2R); one XRP short open.
+
+- **The 8th loss is a sim defect, not a trade.** XRP opened 2026-10-18 00:03, "stopped" 00:09 at
+  1.3194 (−1.30R, −$169.85). The triggering `market_trades` update carried a trade time of
+  **2026-10-16 22:20**, 26 hours before the position existed (the row has `exit_at < opened_at`,
+  which is how it was found), and Coinbase spot never came within 1.5% of the stop. The venue
+  re-sends old prints on the thin dated contracts. The guard existed only in the uncommitted
+  working tree; the box ran `5ca0f01` without it.
+- **The other 7 are real and correctly priced:** every stop level was reached on Coinbase spot,
+  fills 0–21 bps past the stop, fees ≈ 0.11R per trade — the model's costs. They are **two bets**,
+  not seven (the Sep 11 morning; Sep 16–18, opened 2h after the FOMC statement, inside the window
+  the guard has blocked since Sep 19). Seven straight stops at this structure's hit rate is a
+  1-in-2 to 1-in-3 outcome; the record cannot tell +0.22R from zero, and will not in November
+  either (se ≈ ±0.35R). What it has settled: execution costs are not the problem.
+
+**Fix `0784cbd` (cal-grader-fix, 948 tests): `PaperSim.onTrade` ignores prints timestamped before
+the position opened, and non-finite or non-positive price/size/time, for stop and target alike.**
+Deployed by the user's command via `tools/release-box-image.sh`; `/health` serves `0784cbd`, the
+open XRP position restored on restart. The bogus −$169.85 row is still in `paper_positions` and in
+the equity figure — a DB write, left for the user to call. Test mirrored into the working tree.
 
 ### 2026-10-17c — What preceded significant rallies: the same thing that preceded crashes
 

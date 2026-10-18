@@ -1,7 +1,10 @@
 # Pre-declared: direction after a golden cross or a death cross (daily SMA50 / SMA200)
 
-**Status: PRE-DECLARED 2026-10-18. Results below are to be filled in after the commit that carries this
-note; no conditional number has been computed yet.**
+**Status: DONE 2026-10-18. Pre-declared and committed at `53eb627`; no amendments. Result: of 10 cells,
+5 NOT SUPPORTED and 5 INCONCLUSIVE, zero SUPPORTED, holdout not opened. The first bars after a cross lean
+slightly AGAINST it (golden 4h 44% up); at 7 and 30 days the cross tracks the market's own drift (the
+alt universe is up only 43% of 30-day windows) and nothing survives Holm. One thing learned about the
+control: a "same regime" comparison at a month's horizon measures regime AGE, not the cross. No code change.**
 
 Related: [[conditional-direction-search]] (46 states, S19–S22 regime continuation at chance),
 [[indicator-regime-sweep]] (P7 daily EMA cross, inconclusive), [[regime-hold]] (the 200D as a holding
@@ -91,6 +94,67 @@ golden and a death cross against the same-regime path.
 
 (labelled, if any)
 
-## Results
+## Results (2026-10-18)
 
-(to be written)
+77 symbols, 144,970 daily closes. Development (< 2025-12-29): **golden 360 events in 119 weeks, death 396
+in 123**; holdout 13 / 10, not opened. Unconditional P(up) at the daily close on development: 4h 49.0% ·
+24h 49.9% · 72h 49.0% · 7d 47.4% · **30d 43.2%** — this universe bleeds at a month (33% of 30-day
+windows up in 2022, 32% in 2025).
+
+| SMA50/200 | n | P(correct) [CI] | base | excess vs base [CI] | Holm | vs settled regime | net mean / median | verdict |
+|---|---:|---|---:|---|---:|---|---|---|
+| golden 4h | 360 | **0.439** [0.387, 0.497] | 0.496 | −0.057 [−0.108, −0.000] | 0.41 | −0.032 | −0.52% / −0.44% | NOT SUPPORTED |
+| golden 24h | 360 | 0.519 [0.452, 0.585] | 0.510 | +0.010 | 1.00 | +0.012 | +0.00 / +0.33 | INCONCLUSIVE (at chance) |
+| golden 72h | 360 | 0.481 [0.386, 0.572] | 0.507 | −0.027 | 1.00 | −0.002 | +0.55 / −0.33 | INCONCLUSIVE (at chance) |
+| golden 7d | 360 | **0.417** [0.332, 0.498] | 0.506 | −0.089 [−0.172, −0.010] | 0.29 | +0.003 | +1.52 / **−2.62** | NOT SUPPORTED |
+| golden 30d | 360 | **0.403** [0.309, 0.502] | 0.473 | −0.070 [−0.158, +0.020] | 0.81 | +0.169 [+0.056, +0.279] | +2.44 / **−6.75** | NOT SUPPORTED |
+| death 4h | 396 | 0.460 [0.407, 0.514] | 0.504 | −0.044 | 0.80 | −0.036 | −0.02 / −0.27 | NOT SUPPORTED |
+| death 24h | 396 | 0.457 [0.405, 0.509] | 0.500 | −0.043 | 0.80 | −0.007 | −0.15 / −0.59 | NOT SUPPORTED |
+| death 72h | 396 | 0.500 [0.438, 0.561] | 0.520 | −0.020 | 1.00 | +0.018 | −0.09 / −0.15 | INCONCLUSIVE (at chance) |
+| death 7d | 396 | 0.538 [0.457, 0.618] | 0.539 | −0.001 | 1.00 | +0.047 | +0.76 / +1.07 | INCONCLUSIVE (at chance) |
+| death 30d | 395 | 0.638 [0.551, 0.715] | **0.600** | +0.038 [−0.035, +0.104] | 1.00 | +0.174 [+0.077, +0.263] | +2.22 / +6.74 | INCONCLUSIVE |
+
+"Correct" = the cross's direction; "net" = signed return − 0.171%, positive means the cross's way.
+
+**Reading.**
+- **4h / 24h / 72h — the horizons asked about: at chance, leaning against the cross.** Three cells sit
+  4–6pp UNDER their base rate (golden 4h 43.9% up, raw p 0.045; death 4h/24h 46% down). Best Holm 0.41.
+  The first bars after a cross do not go the cross's way; they go slightly the other way, and not
+  reliably enough to trade.
+- **7d:** after a golden cross the next week is DOWN 58% of the time (−8.9pp vs base, raw p 0.029,
+  Holm 0.29) with a median −2.6% and a mean +1.5% — a few continuations carry the mean. The death
+  cross's 53.8% equals its base (53.9%).
+- **30d:** golden → up 40% (base 47%), death → down 64% (base 60%). Both are the market's drift; the
+  cross adds −7pp on one side and +4pp on the other, neither near Holm.
+- **The settled-regime control at 30d (+17pp both sides) is NOT the cross — it is regime age.** By
+  days since the cross, P(claimed direction) at 30d: bull regime 0.403 (day 0) · 0.412 (days 1–30) ·
+  0.356 (31–90) · 0.331 (91–180) · 0.420 (180+); bear regime 0.638 · 0.614 · 0.569 · **0.458** (91–180,
+  mean 30d **+9.0%**) · 0.596. The cross day is indistinguishable from the first month of its regime; the
+  excess comes from months 2–6, when the regime decays — a 3–6-month-old bear regime rallies. This is
+  the chase-into-extended-trend finding seen from the regime side.
+- **The inversion worth noting:** at a month, the SMA50 > SMA200 regime has P(up) 33–42% at EVERY age,
+  the bear regime 39–54%. In probability the daily 50/200 regime is anti-predictive on this universe;
+  in means it is not (bull mean +1 to +4%, the right tail). Mean and median disagree in sign in 4 of
+  the 10 cells.
+- **EMA50/200:** the same picture; golden 7d moves from 41.7% to 52.7% with the definition — noise.
+- **Mean path** (cross vs settled regime, % from the cross close): golden d1 +0.18 / +0.03, d3 +0.72 /
+  +0.06, d7 +1.69 / +0.10, d30 +2.61 / +0.32; death d1 −0.02 / +0.12, d3 −0.08 / +0.34, d7 −0.93 / +0.85,
+  d30 −2.39 / +4.40. The means go the cross's way on both sides; the medians do not (golden).
+
+**The four coins the user trades (descriptive, whole sample, 30d after the cross):** BTC 11 crosses —
+golden up 3 of 5 (+28, −12, +10, +37, −9), death down 4 of 6. ETH 11 — death crosses were followed by
+30d UP in 4 of 6 (2021-08 +47%). SOL 11 — death crosses followed by 30d up in 5 of 6 (+63%, +56%).
+**XRP 18 — every one of its 9 golden crosses was followed by a down 30 days (−1 to −31%), and 6 of 9
+death crosses by an up one (+87% in 2021-07).** Post-hoc, one coin, n = 18: an anecdote, recorded
+because it is the opposite of the signal's reputation.
+
+**Predictions scored.** 1 mostly held (no Holm; three cells beyond 3pp, all against the cross). 2 half:
+golden's mean is positive but the median is −2.6% / −6.8%, not near zero; death 30d reads 63.8%
+against a 60% base (the +4pp I meant, at a level I did not foresee). **3 FAILED at 30d** (+17pp both
+sides) for the reason above — the pre-declared control was mis-specified at a month's horizon, and that
+is recorded as a rule in [[edge-methodology]], not re-worded here. 4 held (756 events, 119/123
+weeks). 5 held. 6: BTC had 11 crosses, not ≤ 10; 3 of 5 golden up at 30d, held.
+
+**Verdict:** the golden/death cross carries no direction at 4h, 24h or 72h, and at 7–30 days it carries
+the market's drift and a slight lean against itself. Nothing ships. `ml-training/ma_cross_direction.py`;
+outputs `flow_data/ma_cross_cells.csv`, `ma_cross_events.csv`.

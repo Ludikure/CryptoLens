@@ -191,6 +191,10 @@ intersection, the bias∪Stoch union, and variants.
 essentially identical per-trade EV, not by being more accurate. Per-bar directional accuracy sat at
 chance for every primitive.
 
+**The 50/200 golden and death cross itself** (never in the sweep — `dEmaCross` is a price-vs-EMA count) was
+tested 2026-10-18 → [[ma-cross-direction]]: at chance at 4h/24h/72h, leaning slightly against the cross; at 7–30
+days it carries the universe's own drift (P(up 30d) 43%) and nothing clears Holm. 0 of 10 cells.
+
 **What this actually showed:** you can increase total exposure, not hit rate. The union shipped as
 the notification gate for that reason, and remains there.
 
