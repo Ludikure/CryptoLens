@@ -132,6 +132,26 @@ describe('PaperSim — every fill rule', () => {
     expect(c.position.realizedR).toBeLessThan(-1);                                 // slippage + fees past −1R
   });
 
+  it('a print timestamped BEFORE the position opened is not evidence — neither stop nor target (2026-10-18 XRP)', () => {
+    const sim = new PaperSim();
+    const b = book([[100, 1000]], [[100.1, 1000]]);
+    const ev = sim.openShort(intent, 'SOL-25SEP26-CDE', SIZE, b, T0);
+    if (ev.kind !== 'opened') throw new Error();
+    const p = ev.position;
+    // a 26-hour-old print far through the stop, re-sent by the venue after we opened: ignored
+    expect(sim.onTrade('SOL-25SEP26-CDE', p.stopPrice * 1.02, 1, T0 - 26 * H, b)).toEqual([]);
+    // the same for a stale print under the target: accumulates nothing
+    expect(sim.onTrade('SOL-25SEP26-CDE', p.targetPrice - 1, 1000, T0 - 1, b)).toEqual([]);
+    expect(p.targetFilledQty).toBe(0);
+    // garbage prints are ignored too
+    expect(sim.onTrade('SOL-25SEP26-CDE', p.stopPrice, 1, NaN, b)).toEqual([]);
+    expect(sim.onTrade('SOL-25SEP26-CDE', NaN, 1, T0 + H, b)).toEqual([]);
+    expect(sim.onTrade('SOL-25SEP26-CDE', p.stopPrice, 0, T0 + H, b)).toEqual([]);
+    expect(sim.open.length).toBe(1);
+    // a live print at the stop still stops it
+    expect(sim.onTrade('SOL-25SEP26-CDE', p.stopPrice, 1, T0 + H, b).length).toBe(1);
+  });
+
   it('TARGET needs prints AT/UNDER the target to accumulate OUR size — a touch is not a fill', () => {
     const sim = new PaperSim();
     const b = book([[100, 1000]], [[100.1, 1000]]);

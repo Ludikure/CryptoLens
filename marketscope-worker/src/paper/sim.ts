@@ -124,6 +124,10 @@ export class PaperSim {
     const out: SimEvent[] = [];
     for (const p of this.open) {
       if (p.productId !== productId) continue;
+      // A print is evidence only if it happened while the position existed. Coinbase re-sends old
+      // trades on the thin dated contracts (2026-10-18: a 26-hour-old XRP print arrived as an `update`
+      // six minutes after a position opened and "stopped" it at a price spot never approached).
+      if (!Number.isFinite(atMs) || atMs < p.openedAt || !Number.isFinite(price) || price <= 0 || !Number.isFinite(size) || size <= 0) continue;
       if (price >= p.stopPrice) {
         // Stop triggered: cover by walking the asks as they stand this instant.
         // Never better than the triggering print: that print proves the market traded at `price`,
