@@ -398,6 +398,8 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/cond_direction_analogs.py` | Arm 2: k=50 nearest past rows across symbols (30 features, 14-day embargo) vs shuffled-label and base-rate controls — 52–53% at ≥0.7 agreement, never 55% |
 | `ml-training/cond_direction_model.py` | Arm 3: clean LightGBM direction model, 3 walk-forward folds, accuracy by confidence decile — AUC 0.50–0.55, no decile clears 55% in every fold |
 | `ml-training/cond_direction_s3_followup.py` | Artifact checks + `_payoff` SHORT on the S3 survivor: clean data, right 57% of the time, −0.10R with a 2 ATR stop — the fat right tail |
+| `ml-training/rally_precursors.py` | Rally precursors Arms A/B: profile of 35 features over rally vs crash onsets (with the onset-artifact caveat) and 308 feature-decile cells scored on directional lift with Holm — 0 selected; rallies and crashes share their precursors. See `docs/research/rally-precursors.md` |
+| `ml-training/rally_model.py` | Arm C: LightGBM rally detector (AUC 0.66–0.73, timely under lag-30) that ranks crashes at 0.55–0.63 with the same score; `_payoff` LONG on its top decile +0.009R |
 | `ml-training/earnings_backfill.py` | Downloads historical earnings via yfinance |
 
 ### ML in Live Predictions
@@ -629,6 +631,34 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-10-17c — What preceded significant rallies: the same thing that preceded crashes
+
+User: *"the next test should be to evaluate conditions that preceded significant rallies."*
+Pre-declared at `78c2b23` (`docs/research/rally-precursors.md`): rally = +15%/72h (5.4% of bars), the
+control = a −15% crash of the same size, because selecting on the outcome always produces a list and
+the vault's prior is that the list is volatility. Three arms on 77 symbols, 2020 → 2026-06.
+
+- **Profile:** the volatility features (ATR, bandwidth, volume, ADX, time since the last big move)
+  are the same before rallies and crashes. The only clear directional gap runs the other way —
+  **crashes follow larger 7-/30-day run-ups and larger OI build-ups** (d −0.48 / −0.23 / −0.38, CIs
+  clear). A **selection artifact** I did not foresee: the FIRST bar of a +15% move is mechanically a
+  down bar (r1 −1.37 sd vs crash onsets), which contaminates every 4H-timescale feature; recorded as
+  a standing rule in `edge-methodology` (condition on all bars, never on onsets).
+- **Converse, 308 feature-decile cells:** top atrPercent decile catches rallies 2.7× base AND crashes
+  2.3×; the directional residual is +3–4pp in volatile UPTRENDS (high daily RSI, high trailing
+  return, %B over the band), Holm ≥ 0.25 everywhere, **0 of 308 selected**, holdout never opened.
+  The contrarian candidates (fear, drawdown, negative funding) are nowhere near the top.
+- **Rally model:** AUC 0.66–0.73, top decile 2–3× base — and **lag-30 costs 0.15–0.20 AUC**, so it is
+  timely, the opposite of the LONG excursion head. But the same score ranks crashes at 0.55–0.63 and
+  catches them at ~2×: it is the tail head with a longer horizon. Directional lift +1.8 / +7.0 / +2.5pp
+  (one CI clear), LONG mean 72h +0.3 to +2.7% in every fold — and through `_payoff` **+0.009R
+  [−0.07, +0.09]** at the app's geometry, −0.12R convex. Third time today a positive mean return and
+  a zero stopped-trade return came from the same bars.
+
+Predictions: 2 held, 1 mostly, 1 half, 1 failed decisively (lag-30; the detector is timely). **No code
+change.** Scripts in the Files table. Lead only, labelled: volatile-uptrend cells vs the 2026-08-26
+LONG inversion conflict in sign on different conditioning; not pursued.
 
 ### 2026-10-17b — Conditional direction search: one circumstance is predictable, and it loses money
 

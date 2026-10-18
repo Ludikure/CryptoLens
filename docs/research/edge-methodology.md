@@ -63,3 +63,11 @@ fat-tailed variable is not expectancy. Every direction result is reported with P
 median of the forward return, and the tail share; and the economic bar (net after fees > 0) applies on
 DEVELOPMENT as well as on the holdout — a rule that tests it only on the holdout will pass a losing
 trade whenever the holdout period happens to lack the tail.
+
+## An outcome-defined onset contaminates same-timescale features (2026-10-17)
+[[rally-precursors]] profiled the bars that STARTED a +15%/72h move and found them to be down bars
+(r1 −1.37 sd vs crash onsets). That is the definition, not the market: the first bar whose forward
+window clears the threshold is mechanically one whose close sits below the previous close, since the
+two windows share their future. Every feature on the same timescale (streaks, 4H RSI/%B/MACD/Stoch, r6)
+inherits the bias. Profile onsets only with features lagged behind the onset, or — better — condition
+every bar on the feature and read P(outcome | feature), which has no onset at all.

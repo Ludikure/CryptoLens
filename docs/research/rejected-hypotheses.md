@@ -594,3 +594,23 @@ model    AUC 0.50-0.55, top decile 42-60% across folds
 Right 57% of the time on a fat-tailed variable loses money. Standing rule: a direction claim carries
 mean AND median, and the economic bar applies on development. No code change; forward-logging S2/S3
 on the box is the one option left. `ml-training/cond_direction_*.py`.
+
+## Conditions that preceded significant rallies carry direction — NOT SUPPORTED, 2026-10-17
+
+**Claim (user):** *"evaluate conditions that preceded significant rallies."* **Test:**
+[[rally-precursors]], pre-declared `78c2b23`. Rally = +15%/72h (5.4% of bars), the control = a −15%
+crash of the same size; 35 features profiled over onsets; 308 feature-decile cells scored on the
+directional lift [P(rally) − P(crash)] − unconditional gap, Holm; a LightGBM rally model with crash,
+random-label and lag-30 controls and `_payoff` LONG on its top decile.
+```
+plain lift, top decile:  atrPercent  rallies 2.7x base  crashes 2.3x   bandwidth 2.3x / 1.8x   30d run-up 2.2x / 1.8x
+directional lift, best cells (volatile UPTRENDS): +3 to +4pp, Holm >= 0.25 everywhere, 0 of 308 selected
+rally model: AUC 0.66-0.73 (random 0.49-0.53, lag-30 0.46-0.57 - timely); same score ranks CRASHES 0.55-0.63
+  top decile rallies 2.0-3.0x, crashes 1.9-2.2x; directional lift +1.8/+7.0/+2.5pp (1 of 3 CIs clear)
+  LONG mean 72h +0.3 to +2.7% ... _payoff LONG +0.009R [-0.07, +0.09] app geometry, -0.12R convex
+profile: the only clear directional gap runs the OTHER way - crashes follow bigger 7d/30d run-ups (d -0.48/-0.23) and OI build-ups (-0.38)
+```
+Rallies and crashes share their precursors. The detector is the tail head with a longer horizon.
+Method lesson: an outcome-defined ONSET mechanically selects a counter-move bar (r1 read −1.37 sd between
+rallies and crashes) and contaminates every same-timescale feature; condition on all bars instead.
+`ml-training/rally_precursors.py`, `rally_model.py`.
