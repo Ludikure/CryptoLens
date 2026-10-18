@@ -79,7 +79,11 @@ def fomc_rows(F):
     ev = pd.read_csv(FOMC, parse_dates=['date_time_et'])
     ev = ev[ev['Unscheduled'] == 0].copy()
     t_utc = ev['date_time_et'].dt.tz_localize('America/New_York').dt.tz_convert('UTC')
-    ev['bar_ts'] = (t_utc.astype('int64') // 10**9) // BAR_S * BAR_S
+    # AMENDMENT (labelled, 2026-10-17): the first run divided the int64 view by 1e9, but pandas holds these
+    # datetimes in MICROseconds, so every statement landed in 1970 and S37/S38 matched no row ("too few").
+    # Seconds are taken from total_seconds() so the unit cannot matter.
+    secs = (t_utc - pd.Timestamp('1970-01-01', tz='UTC')).dt.total_seconds().astype(np.int64)
+    ev['bar_ts'] = secs // BAR_S * BAR_S
     ev['sgn'] = -np.sign(ev['ME'].astype(float))             # hawkish (ME > 0) -> DOWN
     ev = ev[ev['sgn'] != 0]
     first = dict(zip(ev['bar_ts'], ev['sgn']))

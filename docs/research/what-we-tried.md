@@ -576,8 +576,7 @@ exhausted.
 - **Order-flow microstructure** at sub-minute resolution. `depth_snapshots` exists but at ~20-minute
   cadence — far too coarse. Requires a tick feed and infrastructure not currently present.
 - ~~**On-chain flows**~~ — tested 2026-10-10 → [[exchange-flow-direction]]: outflows → LONG at zero in R; inflow-marked declines don't bounce (+0.31R on BTC) — but the mechanism is flat across all decline days and ETH does not replicate (+0.07R, [[exchange-flow-mechanism]]). Closed. Per-exchange and sub-daily flows (paid tiers) remain untested.
-- **Sequence models** on raw price paths rather than tree models on tabular features. Weak prior; the
-  finance literature is not encouraging.
+- ~~**Sequence / analog models**~~ — the nearest-neighbour version tested 2026-10-17 → [[conditional-direction-search]] Arm 2: 2–3pp above chance at high agreement, never 55%. The same note ran a 46-state CONDITIONAL direction search: one state (a 3-ATR up bar → down 57%) is predictable and loses money on the mean. Raw-path sequence models remain untested; weak prior.
 - **Defensive-flat with a justified return tolerance** → [[regime-flat-defensive]]. The one near-miss
   worth re-running.
 - **Delisted-symbol behaviour.** ICX and STORJ (delisting 2026-09-03) will be the first non-survivors

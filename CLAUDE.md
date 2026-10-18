@@ -394,6 +394,10 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/exchange_flow_test.py` | On-chain exchange in/outflows (Coin Metrics community daily, `exchange_flows_btc.csv`) → BTC 7-14d, through `_payoff` with entry after the value publishes vs the momentum-matched control — INCONCLUSIVE both sides: outflows → LONG at zero; inflow-marked 24h declines don't bounce (+0.31R lead). See `docs/research/exchange-flow-direction.md` |
 | `ml-training/exchange_flow_mechanism.py` | Follow-up: the mechanism (more inflow → less bounce) as a partial-Spearman slope across all 24h-decline days, BTC and ETH, plus the ETH replication of the tail test — flat on both coins, ETH tail +0.07R (6/13). Closed as a lead. See `docs/research/exchange-flow-mechanism.md` |
 | `ml-training/indicator_regime_sweep.py` | 12 production indicator events × 2 sides vs the momentum-matched control INSIDE each BTC 90-day regime; Δ = excess(RISING) − excess(FALLING) — 24/24 INCONCLUSIVE (under-powered by design: power must be counted in weeks, not events); ≥ 0.2R regime switch excluded for the shipped primitives. See `docs/research/indicator-regime-sweep.md` |
+| `ml-training/cond_direction_states.py` | Conditional direction search Arm 1: 46 mechanism-motivated states × 4h/24h/72h, Holm across 138, frozen holdout opened once — one survivor (3-ATR up bar → DOWN 57%) that is predictable and NOT tradeable (mean return +1.1% against the direction). See `docs/research/conditional-direction-search.md` |
+| `ml-training/cond_direction_analogs.py` | Arm 2: k=50 nearest past rows across symbols (30 features, 14-day embargo) vs shuffled-label and base-rate controls — 52–53% at ≥0.7 agreement, never 55% |
+| `ml-training/cond_direction_model.py` | Arm 3: clean LightGBM direction model, 3 walk-forward folds, accuracy by confidence decile — AUC 0.50–0.55, no decile clears 55% in every fold |
+| `ml-training/cond_direction_s3_followup.py` | Artifact checks + `_payoff` SHORT on the S3 survivor: clean data, right 57% of the time, −0.10R with a 2 ATR stop — the fat right tail |
 | `ml-training/earnings_backfill.py` | Downloads historical earnings via yfinance |
 
 ### ML in Live Predictions
@@ -625,6 +629,39 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-10-17b — Conditional direction search: one circumstance is predictable, and it loses money
+
+User: *"There must be a time that is predictable enough for things to repeat based on the prior
+events. Market cannot be so unique."* Direction had been measured unconditionally six ways; never
+searched by STATE. Pre-declared at `bed7750` (`docs/research/conditional-direction-search.md`): 46
+mechanism-motivated states × 4h/24h/72h on 77 symbols (870k rows, 314 dev weeks), Holm across 138, a
+frozen 26-week holdout opened once; plus k-NN analogs (the user's framing taken literally) and a clean
+LightGBM direction model read by confidence decile.
+
+- **Ten Holm-significant rows, all one family: after aggressive buying, the next bars lean DOWN** —
+  a 3-ATR up bar 57–58%, an OI surge with price up 55%, four up bars 54%, a blow-off 55%, taker buy
+  aggression 51%. Eight of ten are under the 55% bar. Fear/greed, funding, basis, crowding, regimes,
+  sessions, weekend, post-FOMC, and the shipped bias/Stoch primitives: within 3pp of 50%.
+- **S3 (a 4H close ≥ +3 ATR → DOWN) passed development AND the holdout (68.8% [0.62, 0.79], 173
+  events) — PREDICTABLE by the letter of the rule — and is NOT TRADEABLE.** Mean 24h return +1.10%
+  against a median of −1.22%: 14% of squeezes keep running and dwarf the 57% that give back. Naked
+  short −1.27% per trade on development; through `_payoff` with a 2-ATR stop −0.10R [−0.26, +0.06],
+  3/8 half-years, 40% win rate. Artifact checks clean (76 symbols, every year, normal ATR). The
+  holdout's positive net is 2026 H1: a bear with half the runaway pumps.
+- **Analogs:** 52–53% at ≥ 0.7 agreement, 4–5pp above the shuffled control, never 55% in a block;
+  the agreement band is 16–27% of rows because features are shared across symbols on a day. **Model:**
+  AUC 0.50–0.55, top-confidence decile 42–60% across folds, no decile clears 55% in all three.
+- **Cascade → UP over the next 4h: 67–81% on 52–931 events, fails Holm** — the vault's H3 lead, a
+  fourth time, still starved of events.
+
+**A hole in my own rule, recorded not re-worded:** the economic bar (net > 0) applied on the holdout
+only; on development both forms of the short lose. **Standing rule (in `edge-methodology`): a direction
+claim carries the mean AND the median, and the net-after-fees bar applies on development too.** One
+labelled amendment: a microsecond/nanosecond unit bug left the post-FOMC states unmeasured in run 1;
+fixed, arm re-run, nothing else moved. Predictions: 4 held, 1 mostly, 1 half, 2 failed (the survivor
+confirmed on the holdout; analogs beat shuffle). **No code change.** Four scripts in the Files table.
+The one option left is a forward log of S2/S3 on the box; not started.
 
 ### 2026-10-17 — Bull vs bear indicator sets: inconclusive by design, and a power rule learned
 

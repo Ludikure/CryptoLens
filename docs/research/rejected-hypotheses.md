@@ -571,3 +571,26 @@ so the week-cluster CI counts ~weeks, and no family can reach NOT REGIME-DEPENDE
 dataset. Lead only, post-hoc and under every bar: daily bearish crosses (Stoch/MACD/EMA) short
 better in a FALLING regime (pooled +0.115R [−0.03, +0.27] vs +0.019R in RISING, 21/24 symbols,
 p 0.29). No code change. `ml-training/indicator_regime_sweep.py`.
+
+## Direction is predictable in SOME circumstances — one state found, and it loses money, 2026-10-17
+
+**Claim (user):** *"There must be a time that is predictable enough for things to repeat based on the
+prior events. Market cannot be so unique."* **Test:** [[conditional-direction-search]], pre-declared
+`bed7750`: 46 mechanism-motivated states (cascades, squeezes, funding, OI, crowding, basis, fear/greed,
+regimes, volatility, BB, divergence, streaks, sessions, post-FOMC, the shipped primitives as controls)
+× 4h / 24h / 72h on 77 symbols, 2020 → 2026-06, Holm across 138, a frozen 6-month holdout; plus k-NN
+analogs and a clean direction model by confidence.
+```
+Holm-significant: 10 of 132, ALL "after aggressive buying -> down", 51-58%
+  S3 4H bar >= +3 ATR -> DOWN   dev 57.5% / 58.0% (24h/72h)   holdout 68.8% [0.62, 0.79]  <- PREDICTABLE by the rule
+     but mean 24h return +1.10% vs median -1.22%; P(r > +10%) 13.8%; naked SHORT -1.27%/trade;
+     with a 2 ATR stop -0.10R [-0.26, +0.06], 3/8 half-years                <- NOT TRADEABLE
+  S11 OI surge + price up 55.0% (4h), S30 four up bars 54.1%, S6 blow-off 54.7%: facts under the bar
+  cascade -> UP next 4h: 67-81% on 52-931 events, Holm fails (the H3 lead, a fourth time)
+  fear/greed, funding, basis, crowding, regimes, sessions, weekend, bias, Stoch: within 3pp of 50%
+analogs  >= 0.7 agreement: 52.4% (24h) / 53.4% (72h), shuffled 48%; never 55% in a block
+model    AUC 0.50-0.55, top decile 42-60% across folds
+```
+Right 57% of the time on a fat-tailed variable loses money. Standing rule: a direction claim carries
+mean AND median, and the economic bar applies on development. No code change; forward-logging S2/S3
+on the box is the one option left. `ml-training/cond_direction_*.py`.

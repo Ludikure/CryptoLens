@@ -54,3 +54,12 @@ week-cluster CI is ~2.5× wider than one computed from event counts. [[indicator
 declared ±0.07R from 4k events and realised ±0.18R — it could never have returned its own
 NOT-SUPPORTED verdict. Compute `overlap_eff_n` / the week count first; if the detectable effect is
 above the bar, say so in the pre-declaration and lower expectations, do not run and discover it.
+
+## A direction claim carries the mean AND the median (2026-10-17)
+[[conditional-direction-search]] selected a state that is DOWN 57-58% of the time at 24h/72h, confirmed
+on the holdout at 69% — and whose mean forward return is +1.1%, because the minority of squeezes that
+keep running are huge. A naked short loses 1.3% per trade; a stopped short loses 0.1R. Accuracy on a
+fat-tailed variable is not expectancy. Every direction result is reported with P(side), the mean and the
+median of the forward return, and the tail share; and the economic bar (net after fees > 0) applies on
+DEVELOPMENT as well as on the holdout — a rule that tests it only on the holdout will pass a losing
+trade whenever the holdout period happens to lack the tail.
