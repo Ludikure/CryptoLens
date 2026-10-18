@@ -547,3 +547,27 @@ flat on BTC (ρ −0.054 [−0.15, +0.04]) and ETH (−0.023), and ETH's replica
 +0.07R, 6/13 half-years, inside the shuffle band. **Closed as a lead**; the forward log is not
 recommended. Daily vendor-aggregate exchange flows, both directions: nothing usable.
 `ml-training/exchange_flow_test.py`.
+
+## A bull indicator set vs a bear indicator set — INCONCLUSIVE, under-powered, 2026-10-17
+
+**Claim (user):** *"did we test if certain set of indicators work better during bear rally vs bull
+rally?"* — i.e. the same signal, on an equally strong move, inside a bear vs inside a bull.
+
+**Test:** [[indicator-regime-sweep]], pre-declared `028ab33`. 12 production indicator events × 2
+sides (the shipped Stoch / bias / union primitives, MACD, EMA, RSI, BB, divergence, ADX on daily and
+4H), 24 symbols, 2020 → 2026-06, G1 trade (2 ATR / 3R / 72h, net of fees) against the momentum-matched
+control INSIDE each regime (BTC trailing 90-day return; secondary: the app's `emaRegime`).
+Statistic Δ = excess(RISING) − excess(FALLING), bar ±0.04R, Holm across 24.
+```
+shipped primitives     Delta     week-cluster 95% CI
+  daily Stoch  LONG   -0.016    [-0.19, +0.16]       4H Stoch LONG  +0.008  [-0.11, +0.12]
+  daily Stoch  SHORT  -0.086    [-0.30, +0.13]       4H Stoch SHORT -0.005  [-0.15, +0.13]
+  union        LONG   +0.024    [-0.13, +0.18]       union    SHORT -0.046  [-0.24, +0.16]
+24/24 INCONCLUSIVE, every Holm p 1.00.  A regime switch worth >= 0.2R/trade is EXCLUDED.
+raw take-all by regime  LONG +0.017 RISING / -0.161 NEUTRAL / -0.041 FALLING  (the bad tape is BTC FLAT)
+```
+The power statement was computed from events and missed by 2.5×: 24 crypto symbols share each week,
+so the week-cluster CI counts ~weeks, and no family can reach NOT REGIME-DEPENDENT at 0.04R on this
+dataset. Lead only, post-hoc and under every bar: daily bearish crosses (Stoch/MACD/EMA) short
+better in a FALLING regime (pooled +0.115R [−0.03, +0.27] vs +0.019R in RISING, 21/24 symbols,
+p 0.29). No code change. `ml-training/indicator_regime_sweep.py`.

@@ -46,3 +46,11 @@ memorization. Examples:
 - `ml-training/_harness.py` — holdout split, model factory, scorecard, fill sim.
 - `ml-training/edge_revalidate.py` — clean multi-fold WF spanning 2022 bear.
 - `ml-training/edge_validation.py` — `FEATURES` list (111), feature loader, candle index.
+
+## Power is counted in clusters, not events (2026-10-17)
+A pre-declared power statement must use the CLUSTER count the headline CI will be built on. Here
+that is calendar weeks with events: the 24 crypto symbols share each week and move together, so a
+week-cluster CI is ~2.5× wider than one computed from event counts. [[indicator-regime-sweep]]
+declared ±0.07R from 4k events and realised ±0.18R — it could never have returned its own
+NOT-SUPPORTED verdict. Compute `overlap_eff_n` / the week count first; if the detectable effect is
+above the bar, say so in the pre-declaration and lower expectations, do not run and discover it.

@@ -1,7 +1,9 @@
 # Pre-declared: do the app's indicators work differently in a bear market than in a bull?
 
-**Status: PRE-DECLARED 2026-10-17, before any number was computed.** Results are appended below the
-line once the script has run; every amendment after that is labelled.
+**Status: DONE 2026-10-17. Pre-declared and committed at `028ab33` before any number was computed; no
+amendments. Result: 24 of 24 INCONCLUSIVE — the test was under-powered by design (power was computed
+from events, not weeks), but a regime switch worth ≥ 0.2R per trade is excluded for the shipped
+primitives. No code change.**
 
 Related: [[edge-direction-primitive]], [[envelope-rules]] (the 2026-08-26 ML-floor regime split),
 [[cryptocred-battery]] (the signal battery whose geometry and control this reuses),
@@ -136,3 +138,110 @@ EV claim, and is not touched by either outcome.
 Script: `ml-training/indicator_regime_sweep.py`.
 
 ---
+
+# RESULTS — run 2026-10-17, design at `028ab33`, no amendments
+
+Regime cross-check against the box's own 1d archive: 2,264 days overlap, label agreement 99.9%.
+**Sanity gate passed** in all six side × regime cells — the matched control sits within 0.011R of
+take-all everywhere (e.g. LONG RISING +0.025 vs +0.017; SHORT FALLING +0.010 vs −0.000).
+
+## Primary — 24 of 24 INCONCLUSIVE. Zero REGIME-DEPENDENT, zero NOT REGIME-DEPENDENT
+
+| signal | side | n RISING / FALLING | excess RISING | excess FALLING | **Δ** | 95% CI (week-cluster) | symbols agreeing | Holm p | verdict |
+|---|---|---:|---:|---:|---:|---|---:|---:|---|
+| P1 daily Stoch cross | LONG | 2,429 / 1,716 | -0.008 | +0.007 | **-0.016** | [-0.192, +0.164] | 13/23 | 1.00 | INCONCLUSIVE |
+| P1 daily Stoch cross | SHORT | 2,461 / 1,769 | +0.010 | +0.096 | **-0.086** | [-0.296, +0.126] | 19/23 | 1.00 | INCONCLUSIVE |
+| P2 bias alignment | LONG | 2,335 / 288 | -0.051 | -0.184 | **+0.133** | [-0.080, +0.349] | 2/3 | 1.00 | INCONCLUSIVE |
+| P2 bias alignment | SHORT | 821 / 2,154 | -0.120 | -0.052 | **-0.068** | [-0.326, +0.191] | 11/19 | 1.00 | INCONCLUSIVE |
+| P3 union (shipped) | LONG | 4,100 / 1,304 | -0.057 | -0.081 | **+0.024** | [-0.127, +0.180] | 13/24 | 1.00 | INCONCLUSIVE |
+| P3 union (shipped) | SHORT | 2,497 / 3,471 | -0.027 | +0.019 | **-0.046** | [-0.236, +0.158] | 17/23 | 1.00 | INCONCLUSIVE |
+| P4 daily MACD cross | LONG | 716 / 552 | +0.033 | +0.028 | **+0.005** | [-0.178, +0.192] | 11/18 | 1.00 | INCONCLUSIVE |
+| P4 daily MACD cross | SHORT | 732 / 512 | -0.050 | +0.151 | **-0.201** | [-0.416, +0.006] | 11/16 | 1.00 | INCONCLUSIVE |
+| P5 4H Stoch cross | LONG | 13,713 / 10,219 | -0.005 | -0.013 | **+0.008** | [-0.106, +0.121] | 15/24 | 1.00 | INCONCLUSIVE |
+| P5 4H Stoch cross | SHORT | 13,756 / 10,114 | +0.005 | +0.010 | **-0.005** | [-0.146, +0.129] | 16/24 | 1.00 | INCONCLUSIVE |
+| P6 4H MACD cross | LONG | 3,915 / 2,971 | +0.060 | +0.018 | **+0.041** | [-0.116, +0.194] | 18/23 | 1.00 | INCONCLUSIVE |
+| P6 4H MACD cross | SHORT | 4,184 / 2,932 | +0.039 | -0.003 | **+0.042** | [-0.117, +0.203] | 16/23 | 1.00 | INCONCLUSIVE |
+| P7 daily EMA cross | LONG | 1,772 / 872 | +0.001 | -0.117 | **+0.118** | [-0.051, +0.286] | 14/22 | 1.00 | INCONCLUSIVE |
+| P7 daily EMA cross | SHORT | 1,833 / 843 | +0.051 | +0.146 | **-0.095** | [-0.337, +0.124] | 14/22 | 1.00 | INCONCLUSIVE |
+| P8 daily RSI 30/70 | LONG | 94 / 310 | +0.276 | +0.157 | **+0.119** | [-0.238, +0.570] | — | 1.00 | INCONCLUSIVE |
+| P8 daily RSI 30/70 | SHORT | 546 / 70 | -0.002 | +0.121 | **-0.124** | [-0.548, +0.192] | — | 1.00 | INCONCLUSIVE |
+| P9 daily BB extreme | LONG | 643 / 774 | +0.005 | +0.019 | **-0.014** | [-0.276, +0.262] | 13/22 | 1.00 | INCONCLUSIVE |
+| P9 daily BB extreme | SHORT | 1,072 / 461 | +0.003 | -0.012 | **+0.015** | [-0.236, +0.259] | 6/11 | 1.00 | INCONCLUSIVE |
+| P10 daily divergence | LONG | 121 / 233 | +0.065 | +0.115 | **-0.050** | [-0.494, +0.392] | — | 1.00 | INCONCLUSIVE |
+| P10 daily divergence | SHORT | 240 / 42 | -0.004 | +0.125 | **-0.129** | [-0.626, +0.246] | — | 1.00 | INCONCLUSIVE |
+| P11 4H RSI 30/70 | LONG | 1,458 / 1,562 | +0.086 | -0.023 | **+0.109** | [-0.151, +0.371] | 17/23 | 1.00 | INCONCLUSIVE |
+| P11 4H RSI 30/70 | SHORT | 2,246 / 1,136 | -0.011 | +0.064 | **-0.076** | [-0.260, +0.098] | 15/23 | 1.00 | INCONCLUSIVE |
+| P12 ADX>25 onset | LONG | 208 / 64 | +0.002 | +0.166 | **-0.164** | [-0.575, +0.235] | — | 1.00 | INCONCLUSIVE |
+| P12 ADX>25 onset | SHORT | 118 / 176 | -0.293 | -0.004 | **-0.290** | [-0.693, +0.106] | — | 1.00 | INCONCLUSIVE |
+
+Every Holm p is 1.00. The smallest raw two-sided p in the battery is P4 SHORT at 0.068.
+
+## The pre-declared power statement was wrong by about 2.5×, and that is the main result
+
+I computed the expected CI from EVENT counts (±0.07R for the largest families). The realised CIs are
+±0.11R for P5 with 24k events and ±0.18R for P1 with 4k. The reason is the one the vault already
+knows from `overlap_eff_n`: the 24 symbols share each week, and when crypto moves it moves together,
+so the week-cluster bootstrap — correctly the wider one in 23 of 24 rows — counts weeks, not events.
+Adding symbols would not help (same weeks); adding years is not possible. **So this dataset cannot
+return NOT REGIME-DEPENDENT at 0.04R for any family**, and the INCONCLUSIVE column is the honest
+output of a test that was under-powered as designed, not evidence of a small effect.
+
+**Standing rule:** a power statement is computed from the CLUSTER count the headline CI will use —
+here weeks-with-events — never from the event count. See [[edge-methodology]].
+
+## What the data does say
+
+- **A regime switch worth ≥ 0.15–0.2R per trade on the shipped primitives is excluded.** P1 LONG
+  [−0.19, +0.16], P3 LONG [−0.13, +0.18], P5 [−0.11, +0.12] / [−0.15, +0.13], P6 [−0.12, +0.19] /
+  [−0.12, +0.20]. Their point estimates are all inside ±0.09R and the shipped LONG primitives sit at
+  −0.016 / +0.024 / +0.008. Whatever regime dependence exists in the direction primitives is smaller
+  than the stop-width effect by a factor the data cannot resolve.
+- **The raw (uncontrolled) regime effect is real but has the wrong shape.** Event-weighted take-all
+  at G1: LONG **+0.017 RISING / −0.161 NEUTRAL / −0.041 FALLING**; SHORT **−0.051 / +0.149 / −0.000**.
+  The bad regime for alt LONGs is not when BTC is FALLING over 90 days — it is when BTC is FLAT
+  (−10% … +10%): the alt-bleed tape. After BTC has already fallen > 10%, the next 72h are near zero
+  on both sides. This is a take-all fact about every bar, consistent with "long crypto was only right
+  if it meant BTC" ([[mechanism-diversification]]); it is not a signal and was not pre-declared.
+- **One starred cell in 72**: P8 LONG in RISING (daily RSI entering < 30 → LONG in a rising market),
+  excess +0.276 [+0.048, +0.644], n = 94, one half-year. At 72 cells and a 5% test, 3.6 such stars are
+  expected by chance. Not a finding.
+- **The `emaRegime` split** (the app's own CRYPTO REGIME flag) agrees in sign with the BTC split on
+  3 of the 4 computable shipped rows, all within ±0.05R, and changes no verdict. Its one CI clear of
+  zero — P4 SHORT, Δ −0.19 [−0.37, −0.01], uncorrected — mirrors the primary's P4 SHORT (−0.20,
+  raw p 0.068, Holm 1.00).
+
+## A lead, labelled: daily bearish crosses short better in a falling market
+
+Three independent rows point the same way — a daily bearish Stoch, MACD or EMA cross taken SHORT
+beats its momentum-matched control by more in FALLING than in RISING (Δ −0.086 / −0.201 / −0.095;
+symbols agreeing 19/23, 11/16, 14/22). **Post-hoc pooling of the three (deduped, EXPLORATORY — not
+pre-declared, not a finding):** n 4,851 / 3,027, excess RISING +0.019 [−0.081, +0.119] vs FALLING
+**+0.115 [−0.026, +0.267]**, 8/10 half-years, Δ −0.096 [−0.270, +0.086], 21/24 symbols, p 0.29.
+Under every bar; the LONG mirror shows no pattern (Δ −0.016 / +0.005 / +0.118). If anything here is
+worth a pre-declared follow-up it is this one hypothesis, with the power computed in weeks first — and
+it would need ~4× the independent weeks this dataset has.
+
+## Predictions scored
+
+1. **No REGIME-DEPENDENT row — HELD, but trivially.** The test could not have failed it at 0.04R;
+   what it adds is that ≥ 0.2R is excluded for the shipped primitives.
+2. **Large raw regime effect, every LONG positive in RISING / negative in FALLING — HALF HELD.**
+   Direction right (8/12 LONGs positive in RISING, 9/12 negative in FALLING), magnitude and shape
+   wrong: RISING–FALLING raw gaps are ~0.05R, not 0.1–0.3R; the 0.18R gap is RISING vs NEUTRAL.
+3. **Mean-reversion LONGs least bad in RISING, Δ positive under 0.04R — FAILED on 2 of 3.** P9 has
+   the wrong sign (−0.014); P8 and P11 have the right sign but Δ of +0.12 and +0.11, over the bar,
+   with CIs spanning zero.
+4. **P2 LONG FALLING thin (< 500), P1 LONG FALLING > 1,000 — HELD** (288 and 1,716).
+5. **`emaRegime` agrees with the BTC split on P1–P3 and changes no verdict — HELD** (3 of 4
+   computable rows agree; P2 too thin on the EMA split).
+
+## Verdict and consequence
+
+**No code change.** Nothing REGIME-DEPENDENT, nothing NOT REGIME-DEPENDENT; filed in
+[[rejected-hypotheses]] as INCONCLUSIVE-under-powered with the ≥ 0.2R exclusion. The CRYPTO REGIME
+overlay is untouched, as declared. The user's question — do some indicators work better in a bear
+rally than a bull rally — has the answer: *against an equally strong move in the same regime, no
+indicator the app computes shows a difference this dataset can measure, and a difference big enough
+to matter (≥ 0.2R) is ruled out for the ones the app actually uses.*
+
+`ml-training/indicator_regime_sweep.py`; rows at `ml-training/flow_data/indicator_regime_sweep.pkl`.
