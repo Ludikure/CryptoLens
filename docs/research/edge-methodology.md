@@ -94,3 +94,13 @@ do not open the holdout for them — the holdout is for cells that passed, and a
 selected cell. Also recorded again today: pandas 3 parses date strings at ms/µs resolution, so `astype('int64') //
 1e9` is wrong by 10³–10⁶; convert with `total_seconds()` (second occurrence this week, [[conditional-direction-search]]).
 
+
+## A base computed over the window that produced a persistent state is contaminated (2026-10-19)
+
+[[weekly-direction]] pre-declared "P(up | state) − the symbol × year P(up)". For a persistent state that is the wrong
+control: the state is on after the weeks that lifted the year's base, so its forward weeks are compared with an inflated
+number. An iid simulation with the real per-year drift and volatility reads above-SMA40 **−2.0pp** and below **+1.8pp**
+with no predictability in the data — the size of the "effect" the battery showed. **Rule:** for a state that persists,
+the base must be out of sample in time, or the null must be the state itself shifted (circular shift by ≥ 52 weeks,
+**one offset for every symbol per shift** — independent offsets destroy the week clustering and halve the null spread,
+which run 1 of that battery also did). The within-year "trend states reverse" reading is the base, not the market.

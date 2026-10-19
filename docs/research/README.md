@@ -43,6 +43,7 @@ for the graph/backlink view). Links use `[[note-name]]` wikilink syntax.
 - [[strategy-levels]] — S/R validation: tags are noise; the "+4.3pp vs random" was a control artifact (retracted 2026-09-19, [[level-chart-lines]]).
 - [[flow-positioning-direction]] — multi-exchange spot flow, perp flow, OI, funding → BTC direction at 4/24/72h: REJECTED (H3 the only lead).
 - [[exchange-flow-direction]] — on-chain exchange in/outflows (Coin Metrics, daily) → BTC 7-14d: outflows → LONG at zero in R (INCONCLUSIVE); inflow-marked 24h declines don't bounce (+0.31R lead, fails the bar by its CI lower bound). Follow-up closed it.
+- [[weekly-direction]] — weekly SMA / RSI / MACD / StochRSI / %B / momentum / breakout states, combinations and a model → next 1–4 weeks, BTC/ETH/XRP since 2011 + 24 coins since 2020: 0 SUPPORTED; the symbol × year base is contaminated for persistent states (rule in edge-methodology); two leads under the bar.
 - [[exchange-flow-mechanism]] — the mechanism (more inflow → less bounce, across all decline days) is flat on BTC and ETH; ETH does not replicate the tail (+0.07R, 6/13). INCONCLUSIVE by rule, closed as a lead.
 - [[notify-gate-coverage]] — the push gate re-expressed as the strongest 10% of live bars (pre-declared 2026-10-11); the calibrated-65 level had come to pass ~65% of bars.
 - [[ml-v14-drift-2026-10]] — live v14 AUC 0.48-0.60 vs 0.674 WF for four months; the decay-vs-pipeline diagnostic and the retrain plan, pre-declared 2026-10-11.

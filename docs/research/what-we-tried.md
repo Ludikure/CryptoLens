@@ -195,6 +195,12 @@ chance for every primitive.
 tested 2026-10-18 → [[ma-cross-direction]]: at chance at 4h/24h/72h, leaning slightly against the cross; at 7–30
 days it carries the universe's own drift (P(up 30d) 43%) and nothing clears Holm. 0 of 10 cells.
 
+**The weekly timeframe** (tested 2026-10-19 → [[weekly-direction]]): SMA sides and crosses, RSI zones and crosses, MACD,
+StochRSI, %B, momentum, Donchian breakouts, their combinations and a walk-forward model, on BTC/ETH/XRP since 2011 and
+24 coins since 2020 — every always-on state within ±2pp of its shifted null at one week, 0 of 168 cells SUPPORTED, model
+AUC 0.40–0.55. Two leads under the bar (4-week breakout on the long panel; weekly RSI crossing below 50 → a down month,
+on both panels).
+
 **What this actually showed:** you can increase total exposure, not hit rate. The union shipped as
 the notification gate for that reason, and remains there.
 

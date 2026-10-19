@@ -713,3 +713,20 @@ G10 on-chain  hash ribbons 25 signals = ordinary days (+180d +38% vs +51% all da
 ```
 `ml-training/chart_patterns_objects.py`, `calendar_effects.py`, `leftovers_battery.py`, `cross_section_states.py`, `onchain_descriptive.py`.
 
+
+
+## Weekly direction from weekly indicators (SMA, RSI, MACD, StochRSI, %B, momentum, breakouts, combinations, a model) — 0 SUPPORTED, 2026-10-19
+
+User: *"test if on a weekly time frame you can predict direction by SMA or RSI or any combination of indicators."*
+Pre-declared at `e3a7440` ([[weekly-direction]]). Two panels: BTC/ETH/XRP weekly bars from 2011/2016 (748 development
+weeks) and the 24-coin panel from 2020 (311 weeks); 84 cells × next 1 / 4 weeks; base-rate, circular-shift and WRC
+controls; Holm; a walk-forward logistic / LightGBM model on 16 weekly indicator values. **0 SUPPORTED on either panel
+under either control; holdout not opened.** Every always-on state (SMA sides, crosses, MACD sign, momentum signs) is
+within ±2pp of its null at one week; at four weeks the alt panel's uptrend states lean 4–6pp *against* continuation.
+Overbought (RSI > 70) continues, not reverses (+6.5pp at 1w on the long panel, p 0.09). Weekly RSI < 30 on BTC marked
+every bear bottom (23 rows, 91% up a month later) — descriptive; on alts the same state is a coin flip. Model AUC
+0.40–0.55. **A defect in my pre-declared control:** a symbol × year base is contaminated for persistent states (iid
+simulation: above SMA40 −2.0pp, below +1.8pp with no predictability); judged on the shift null instead, disclosed as an
+amendment. Leads under the bar: Murphy's 4-week breakout → next week up on the long panel only (+12.4pp, Holm 0.076,
+−0.1pp on alts); weekly RSI crossing below 50 → the next four weeks down on BOTH panels (−14.5 / −10.5pp, p 0.005 /
+0.006, Holm 0.38 / 0.45). Script `ml-training/weekly_direction.py`.

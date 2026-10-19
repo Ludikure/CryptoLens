@@ -13,5 +13,6 @@ Every number traces to a note in `docs/research/` (Appendix A has the map). Befo
    *Six Hundred Thousand Candles*).
 3. Figures: every table that is a time series or a grid wants a chart; the scripts in `ml-training/`
    produce the data.
-4. Coin Metrics community data is non-commercial — relicense or re-source the MVRV / hash-rate table.
+4. Coin Metrics community data is CC BY-NC 4.0 — re-sourcing in progress (`ml-training/onchain_own_series.py`: chain-derived hash rate and Bitstamp prices done; realized cap from BigQuery's public bitcoin dataset pending a Google sign-in). Chapter 23 and Appendix A then cite our own computation; chapter 22 keeps a one-line attribution for the flows.
 5. The leads in Chapter 28 must stay labelled as leads in every edition.
+6. Fold `docs/research/weekly-direction.md` (2026-10-19) into chapters 16–17: the weekly timeframe is at chance too, overbought continues, and the yearly-base control lesson belongs in Part I's failure modes. Add its two leads to Chapter 28.

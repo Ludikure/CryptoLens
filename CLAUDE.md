@@ -410,7 +410,9 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/calendar_effects.py` | G7: Deribit / CME expiry days and the day before, NYSE holidays, turn of month — |return| ratios and P(up) with month clusters; quiet eve and holidays under the bar, nothing directional |
 | `ml-training/leftovers_battery.py` | G8: 26 leftover indicator entries, floor pivots / CPR as levels vs same-distance random, variance ratios, Hurst, SADF — all at chance; pivots below random |
 | `ml-training/cross_section_states.py` | G9: breadth (77 coins), dominance, Coinbase and Kimchi premium deciles → direction states; 118 cells, none past 55% |
-| `ml-training/onchain_descriptive.py` | G10: hash ribbons and MVRV episodes from Coin Metrics community data, forward-return tables, descriptive only |
+| `ml-training/onchain_descriptive.py` | G10: hash ribbons and MVRV episodes, forward-return tables, descriptive only; `--source cm` (Coin Metrics community, CC BY-NC) or `--source own` (our series from public chain data) |
+| `ml-training/onchain_own_series.py` | Builds our own BTC hash rate / realized cap / MVRV series from public data (mempool.space headers, Bitstamp + Coinbase prices, BigQuery public bitcoin dataset); `sql` writes the realized-cap query, `build` assembles and compares against Coin Metrics |
+| `ml-training/weekly_direction.py` | Weekly direction battery: 84 indicator states and combinations × next 1 / 4 weeks on BTC/ETH/XRP since 2011 and 24 coins since 2020, shift-null and WRC controls, walk-forward model — 0 SUPPORTED; see `docs/research/weekly-direction.md` |
 | `ml-training/earnings_backfill.py` | Downloads historical earnings via yfinance |
 
 ### ML in Live Predictions
@@ -642,6 +644,38 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-10-19 — Weekly timeframe: SMA / RSI / MACD states, combinations and a model do not predict the next week or month; a contaminated control caught and replaced. Also: Coin Metrics re-sourced for the book
+
+User: *"test if on a weekly time frame you can predict direction by SMA or RSI or any combination of indicators."*
+Never tested here — every direction measurement was on 4H/daily bars. Pre-declared at `e3a7440`
+(`docs/research/weekly-direction.md`): BTC/ETH/XRP weekly bars from 2011/2016 (748 development weeks) and the
+24-coin panel from 2020 (311 weeks); 84 cells (SMA sides and crosses, RSI zones and crosses, MACD, StochRSI, %B,
+momentum, Donchian 4-week rule, ADX, pairwise grids, six named set-ups, Murphy's weekly–daily combination) × next
+1 / 4 weeks; a walk-forward LR / LightGBM over 16 weekly indicator values; holdout frozen at 2025-12-29.
+
+- **0 of 168 cells SUPPORTED on either panel, model AUC 0.40–0.55, holdout not opened.** Every always-on state is
+  within ±2pp of its null at one week; at four weeks the alt panel's uptrend states lean 4–6pp AGAINST continuation.
+  Overbought (RSI > 70) continues rather than reverses (+6.5pp at 1w, long panel, p 0.09). Weekly RSI < 30 on BTC
+  marked every bear bottom (23 rows, 91% up a month later, +24% mean) — descriptive, 15 weeks; on alts it is a coin flip.
+- **My pre-declared control was wrong, and the second control caught it.** A symbol × year base is contaminated for a
+  persistent state: the state is on after the weeks that lifted the base. An iid simulation with the real drift and
+  volatility reads above-SMA40 −2.0pp / below +1.8pp with no predictability — the "trend states reverse" pattern the
+  battery showed. Judged instead on the circular-shift null (one offset for every symbol per shift; run 1's independent
+  offsets halved the null spread). Both disclosed as amendments; rule recorded in `edge-methodology`.
+- **Leads under the bar:** Murphy's 4-week breakout → next week up, long panel only (+12.4pp [+6.7, +18.2], Holm
+  0.076; −0.1pp on alts); **weekly RSI crossing below 50 → the next four weeks down on BOTH panels** (−14.5pp / −10.5pp,
+  p 0.005 / 0.006, Holm 0.38 / 0.45) — the most replicated lead of the battery, still under every bar.
+
+Predictions: 4 held, 1 half, 1 failed (the 4-week lean against continuation). **No code change.**
+`ml-training/weekly_direction.py`.
+
+Same day, user: *"Can we reproduce their data or source it from a place where it can be used?"* — Coin Metrics
+community data is CC BY-NC 4.0 and cannot carry a sold book. `ml-training/onchain_own_series.py`: hash rate from block
+headers via mempool.space (log-corr 0.998 with Coin Metrics), Bitstamp / Coinbase daily prices (ratio 0.9999), and a
+realized-cap SQL for BigQuery's public `crypto_bitcoin` dataset (every output valued at the Bitstamp close of its
+creation day; pending the user's `gcloud auth login`). `onchain_descriptive.py --source cm|own`. Exchange flows are not
+reproducible (proprietary wallet attribution) and the flows chapter keeps a one-line attribution of facts.
 
 ### 2026-10-18g — A book draft from the vault: *Nothing on the Chart*
 
