@@ -574,6 +574,9 @@ These outlast every specific finding.
 
 ## 9. Part VI — What remains genuinely untested
 
+> **2026-10-18:** the whole TA canon is now mapped family by family in [[ta-canon-coverage]], with the
+> untested families ranked G1–G10 and a design for each. Check it before proposing a chart-TA test.
+
 Stated honestly, so a future session neither re-litigates closed categories nor assumes the space is
 exhausted.
 

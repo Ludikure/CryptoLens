@@ -1,0 +1,234 @@
+# The technical-analysis canon mapped to the vault: what has been tested, what has not
+
+**Status: inventory, 2026-10-18.** User: *"search for pdfs of technical analysis books and analyze them
+to verify if there is anything else that we didn't test."* Every rule family in the canon is listed
+below with its source, the vault's status and the pointer. The untested families are ranked at the end
+by popularity × testability × prior, with a design sketch for each worth running. Nothing here is a
+result; it is the queue.
+
+Related: [[what-we-tried]] (start there for "has this been tested?"), [[rejected-hypotheses]],
+[[cryptocred-rules-map]] (the same exercise for one modern practitioner's ~110 rules),
+[[edge-methodology]].
+
+## Sources read or inventoried
+
+**Read in full text (public domain, archive.org):** Nelson, *The ABC of Stock Speculation* (1902 —
+Dow's editorials: the three movements, double tops, cutting losses, swings within swings); Wyckoff,
+*Studies in Tape Reading* (1910 — volume, dullness, stop orders, closing trades) and *How I Trade and
+Invest* (1922); Selden, *Psychology of the Stock Market* (1912 — crowd psychology, contrary opinion);
+Hamilton, *The Stock Market Barometer* (1922 — Dow theory: confirmation of the averages, "lines",
+the averages discount everything); **Schabacker, *Stock Market Theory and Practice* (1930)**, the
+first chart-pattern textbook: its "seven cardinal chart forecasting formations" (head and
+shoulders, the common turn, the triangle or coil, ascending bottom / descending top, double bottom,
+triple top and bottom, the complex and broadening formations), the three gap types (common,
+break-away, exhaustion), shake-outs and false moves, recurrence of support points, intermediate trend
+lines, volume indicating distribution, the importance of closing prices, the normal extent of the
+intermediate reaction, cycles and the interest-rate lag. Nearly every rule in a 2020s book is in
+this one under an older name.
+
+**Inventoried by chapter and rule list (in copyright; not downloaded):** Murphy, *Technical Analysis
+of the Financial Markets* (1999); Edwards & Magee, *Technical Analysis of Stock Trends*; Pring,
+*Technical Analysis Explained*; Nison, *Japanese Candlestick Charting Techniques*; Wilder, *New
+Concepts in Technical Trading Systems* (1978 — RSI, ATR, Parabolic SAR, DMI/ADX, the volatility
+system); Appel (MACD); Bollinger, *Bollinger on Bollinger Bands*; Bulkowski, *Encyclopedia of Chart
+Patterns* (3rd ed.) and *Encyclopedia of Candlestick Charts*; Elder, *Trading for a Living*; Brooks,
+*Price Action* series; Grimes, *The Art and Science of Technical Analysis*; Dalton, *Mind over
+Markets* (Market Profile); Carney, *Harmonic Trading*; the Ichimoku literature; the "ICT / Smart
+Money Concepts" retail canon (order blocks, fair-value gaps, liquidity sweeps, market-structure
+shifts, kill zones); Zerodha Varsity's Technical Analysis module (fetched: 22 chapters — candlestick
+set, S/R, volume, SMA system, RSI, MACD, Bollinger, Fibonacci, Dow theory, ADX/DI, Central Pivot
+Range); Wikipedia's chart-pattern and indicator inventories (fetched).
+
+**Academic rule universes and crypto evidence (the actual test of the canon):** Brock, Lakonishok &
+LeBaron (1992 — 26 rules: variable/fixed moving averages, trading-range breakout, on the DJIA);
+Sullivan, Timmermann & White (1999 — 7,846 rules in five classes: filter, moving average,
+support/resistance, channel breakout, on-balance volume; nothing survives data-snooping correction
+out of sample); Park & Irwin (2007 — 95 modern studies, 56 positive, the field's results dominated
+by snooping and cost assumptions); Lo, Mamaysky & Wang (2000 — objective pattern detection by kernel
+regression; patterns carry some conditional information, not profits); Marshall, Young & Rose (2006
+— candlesticks add no value on the DJIA); Caginalp & Laurent (1998 — eight 3-day candlestick
+reversals predictive on S&P 500 1992–96); **Hudson & Urquhart (2021 — ~15,000 rules on five
+cryptocurrencies: predictability in every class, break-even costs above typical fees, but *no
+predictability for Bitcoin out of sample*)**; Gerritsen, Bouri, Ramezanifar & Roubaud (2020 —
+trading-range breakout beats buy-and-hold on BTC 2010–2019, strongest in trends; MA rules do not);
+Detzel, Liu, Strauss, Zhou & Zhu (2021 — price-to-MA ratios predict daily BTC returns 2011–2018 as a
+*hold-or-cash* rule); Wei, Kyriakou, Sermpinis & Stasinakis (2024 — with multiple-testing
+corrections only a short-term MA ratio and a hashrate index survive across 12 coins).
+
+The academic picture and the vault's agree: trend rules "work" as **holding systems judged over
+years** (they sidestep the long declines), and nothing works as a **bar-level direction call** once
+costs and snooping are priced. The canon's rules are almost all tested here at the second horizon;
+the first is where most of the gaps below sit.
+
+## Coverage map
+
+Status: **TESTED** (a pre-declared test with controls), **PARTIAL** (a neighbour or the feature, not
+the rule as stated), **UNTESTED**. Pointer = the note that holds the numbers.
+
+### Trend and Dow theory
+
+| rule family | canonical source | status | result / pointer |
+|---|---|---|---|
+| Trend continuation: trade with the primary trend (bias, EMA stacks, price vs 200D) | Dow, Hamilton, Murphy ch. 2–4, Pring | TESTED | per-bar direction at chance three times; S19–S22 within 2pp of base ([[conditional-direction-search]]); as a HOLDING rule [[regime-hold]] captured 2025–26, −82% maxDD |
+| Golden / death cross (50/200) | Murphy ch. 9, every retail course | TESTED 2026-10-18 | at chance at 4h–72h leaning against the cross; drift at 30d ([[ma-cross-direction]]) |
+| Price vs moving average as hold-or-cash (Detzel; BLL variable MA) | Detzel 2021, BLL 1992 | PARTIAL | only the 200D + slope version ([[regime-hold]]); the 5–100-day family never run as a system — **gap G3** |
+| Trading-range / N-day-high breakout (Donchian, Turtle 20/55, BLL TRB) | Murphy ch. 15, Gerritsen 2020 | PARTIAL | swing-high break at 72h ≈ 0 ([[channel-breakout]]); the 50/150/200-day TRB as a holding system never run — **gap G3** |
+| Filter rules (buy after an x% rise) | Alexander 1961, STW class 1 | PARTIAL | streak states (four up bars 54% → down) in [[conditional-direction-search]]; the x% filter as a system never — folds into G3 |
+| Trendlines, channels, wedges as lines | Murphy ch. 4, E&M, Schabacker | TESTED | break ≈ 0 both sides, fade loses, slope worse than flat ([[channel-breakout]], [[channel-rail-fade]], [[level-trend-channels]]) |
+| Hamilton's "line" / rectangle: breakout direction from a range | Hamilton, E&M | TESTED | range breakout = horizontal TRB ≈ 0; buying range lows / selling highs loses ([[cryptocred-battery]]) |
+| Confirmation of the averages (BTC and ETH must confirm; Dow's two averages) | Dow, Hamilton | PARTIAL | `ethBtcRatio` is an ML feature; never a direction rule — **gap G2 / G9** |
+| Volume must confirm the trend / the breakout | Dow, Wyckoff, Murphy ch. 7 | PARTIAL | volume as level strength rejected; volume in the ML; **breakout × volume never split — gap G8** |
+| ADX trend filter, +DI/−DI cross | Wilder 1978 | PARTIAL | ADX in the regime label and the regime sweep; DI cross never — leftovers battery G8 |
+| Parabolic SAR, SuperTrend, Keltner / chandelier trailing bands | Wilder; retail | UNTESTED as entries | as EXITS they are the ATR trail that survived ([[strategy-variance-harvest]]); as entries prior ≈ 0 — G8 |
+| Ichimoku TK cross, Kumo breakout | Hosoda | TESTED | TK LONG +0.108R lead, under the bar; Kumo 0 ([[cryptocred-battery]]) |
+
+### Oscillators and bands
+
+| rule family | source | status | pointer |
+|---|---|---|---|
+| RSI 30/70, RSI 50 held, failure swings, RSI trendlines, divergence (regular / hidden) | Wilder, Cardwell, Murphy ch. 10 | TESTED | 0 of 10 cells; RSI-50-held LONG +0.057R lead ([[cryptocred-battery]]); divergence demoted ([[envelope-rules]]) |
+| Stochastics, Stoch RSI cross | Lane | TESTED | the shipped primitive; at chance as a direction state |
+| MACD cross, histogram turn, MACD divergence | Appel | TESTED (cross, hist) / PARTIAL (divergence) | regime sweep P4/P6 inconclusive; primitive sweep hMacdCross rejected |
+| Bollinger: squeeze → expansion; %B extremes; band walk | Bollinger | TESTED | squeeze predicts SIZE not side ([[rally-precursors]]); fading %B extremes loses −0.052R; walking the band = continuation |
+| CCI, Williams %R, MFI, ROC / momentum, TRIX, Aroon, Vortex, RVI | Lambert, Williams, Murphy ch. 10 | UNTESTED individually | monotone re-encodings of the same windows; one leftovers battery closes them — G8, prior ≈ 0 |
+
+### Volume
+
+| rule family | source | status | pointer |
+|---|---|---|---|
+| OBV / A-D line / Chaikin: volume leads price, OBV divergence | Granville, STW class 5 | PARTIAL | OBV and A/D are stock-only features; never a crypto rule — G8 |
+| Selling climax / capitulation volume → bottom | Wyckoff, Murphy ch. 7 | PARTIAL | the crypto form is post-liquidation recovery: right sign in three disjoint periods, INCONCLUSIVE ([[flow-presample-h3-h4]]); blow-off top state 54.7% down |
+| Volume at price: POC / value area; naked POC | Steidlmayer, Dalton | TESTED (POC, VA) | POC +1.4pp under the bar ([[level-chart-lines]]); initial balance / single prints untested, same class |
+| VWAP; anchored VWAP | Shannon | TESTED (daily) / UNTESTED (anchored) | VWAP +1.1pp under the bar; anchored is the same object |
+| Effort vs result (VSA: high volume, small range) | Williams VSA, Wyckoff | UNTESTED | a volume-divergence rule; cheap in G8 |
+
+### Chart patterns (Schabacker → Edwards & Magee → Bulkowski)
+
+| rule family | source | status | pointer |
+|---|---|---|---|
+| Head and shoulders, double / triple tops and bottoms, rounding turns | Schabacker 1930, E&M, Bulkowski | UNTESTED as pattern objects | double tops ≈ equal highs (liquidity; [[cryptocred-battery]] equilibrium swing); no pattern detector has ever run — **gap G4** |
+| Triangles, flags, pennants, wedges, rectangles, broadening, cup and handle, measured move | same | UNTESTED | converging channels ≈ the line tests; the pattern-as-object with Bulkowski's breakout rules never — **G4** |
+| Gaps: breakaway / runaway / exhaustion; "gaps get filled" | Schabacker, Murphy ch. 4 | UNTESTED | crypto spot has no gaps; the crypto forms are the **CME weekend gap** and the **fair-value gap** — **gap G1** |
+| Island reversal, key reversal day, inside / outside bars | E&M, Brooks | PARTIAL | 3-ATR bar → down 57% (not tradeable); inside-bar breakout untested — G5 |
+| Candlesticks: doji, hammer, engulfing, harami, stars, marubozu, tweezers, three soldiers / crows, piercing, dark cloud | Nison, Bulkowski | PARTIAL | engulfing / hammer / star AFTER a 3-ATR move: 0 ([[cryptocred-battery]] S11); the full set unconditionally never — **gap G5** |
+| Harmonic patterns (Gartley, bat, butterfly, crab, AB=CD) | Gartley 1935, Carney | UNTESTED | built from Fibonacci ratios, which are a location artifact here ([[strategy-levels]] F5) — predicted null, low value |
+| Elliott wave | Elliott, Prechter | not operationalizable | its testable kernel (impulse / correction alternation) is swing structure, at chance |
+| Wyckoff spring / upthrust; accumulation schematics | Wyckoff | TESTED (spring = SFP) / not operationalizable (schematics) | SFP indistinguishable from an equally strong bar |
+| Point & figure, Renko, Heikin Ashi | Murphy ch. 11, retail | re-encodings | their signals are breakouts and trend filters already tested |
+
+### Levels and geometry
+
+| rule family | source | status | pointer |
+|---|---|---|---|
+| Support / resistance: test count, flips, timeframe, age, first retest | E&M, Murphy ch. 4, every course | TESTED | none better than a same-distance random price; pivot lines WORSE ([[level-chart-lines]], [[cryptocred-battery]]) |
+| Fibonacci retracements, golden pocket, extensions | Murphy ch. 4, Carney | TESTED | ratio is a location artifact ([[strategy-levels]] F5); extensions 0 ([[cryptocred-battery]]) |
+| Round numbers | folklore | TESTED | rounded vs micro: nothing |
+| Daily / weekly / monthly opens, highs, lows, closes | ICT, Brooks | TESTED | prior-day H/L and weekly opens hold WORSE than random; daily / monthly closes = any close ([[level-daily-close]], [[level-monthly-extremes]]) |
+| Floor-trader pivots (PP, R1–R3, S1–S3), Central Pivot Range | Murphy ch. 15, Zerodha ch. 22 | UNTESTED | derived from the prior-day H/L/C that already fail; one afternoon in the level harness — G8 |
+| Order blocks, fair-value gaps / imbalances, breaker blocks | ICT / SMC | UNTESTED | the FVG "gets filled" claim is G1's twin; order block = last opposing candle before a displacement — a level class for the harness, G1 |
+| Liquidity sweeps, equal highs / lows, stop hunts | ICT, CryptoCred | TESTED | SFP = a strong bar; liquidation clusters are not magnets ([[liquidation-magnet]]); forced liquidations DO cluster 30–40× beyond 7-day extremes ([[liquidation-map]]) |
+| Gann angles, squares of nine, fib time zones | Gann | not operationalizable | his one testable rule, the 50% retracement, is the fib-0.5 artifact |
+
+### Time, cycles, calendar
+
+| rule family | source | status | pointer |
+|---|---|---|---|
+| Day of week, weekend, sessions / kill zones, US open | Murphy ch. 14, ICT | TESTED | within 3pp of 50% ([[conditional-direction-search]]) |
+| Month-of-year seasonality ("Uptober", September), 4-year halving cycle | folklore, Gann | untestable at power | 6 observations per month, 1.5 cycles in the sample |
+| Turn-of-month, options-expiry day (Deribit last Friday, "max pain"), CME expiry, US holidays | folklore, Murphy ch. 14 | UNTESTED | ~72 monthly observations each — testable at the ±5pp level — **gap G7** |
+| Hurst / spectral cycles | Hurst, Murphy ch. 14 | UNTESTED | literature finds none; a one-script spectral check, low value — G8 |
+
+### Sentiment, contrary opinion, intermarket, "crypto on-chain TA"
+
+| rule family | source | status | pointer |
+|---|---|---|---|
+| Fear & Greed, funding, OI, basis, long/short crowding | Selden, Murphy ch. 10 (contrary opinion), crypto canon | TESTED | within 3pp of 50% ([[conditional-direction-search]]); OI surge + price up → down 55% |
+| Put/call ratio, 25-delta skew, implied vol (DVOL) | Murphy ch. 10 / 17 | UNTESTED on crypto | selling vol tested ([[five-hypotheses]] H5, fail); skew as direction never; DVOL history is public, skew history is not — medium cost, low prior |
+| Intermarket: DXY, SPX, VIX, gold, yields → crypto | Murphy ch. 17 | PARTIAL | features and MACRO_CONTEXT; FOMC surprises measured ([[fomc-surprise-btc]]); SPX-open → BTC lead-lag never — G2 |
+| BTC → alt lead-lag ("alts follow with a lag"), beta lag by hours | crypto folklore | UNTESTED | hourly data for 24 coins is on disk — **gap G2** |
+| Breadth across coins (% above 50D, advance/decline), dominance / ETH-BTC regime → alts | Murphy ch. 18, crypto canon | UNTESTED as rules | 77 coins on disk; cheap — G9 |
+| Coinbase premium, Kimchi premium (cross-venue basis as flow proxy) | crypto canon | UNTESTED | the flow category has failed three times ([[flow-positioning-direction]]); public data; low prior — G9 |
+| Exchange flows, whale prints, liquidation heatmaps | crypto canon | TESTED | closed ([[exchange-flow-mechanism]], [[rejected-hypotheses]]) |
+| MVRV, SOPR, NUPL, Puell, Pi Cycle, S2F, rainbow; hash ribbons | crypto canon; Wei 2024 (hashrate index survives) | UNTESTED | cycle-level, 8–12 signals in six years — descriptive only; hash ribbons the one with literature support — G10 |
+| Google Trends / social volume | Kristoufek 2013 | UNTESTED | contemporaneous in the literature; low prior; free data — G9 |
+
+### Management rules
+
+| rule family | source | status | pointer |
+|---|---|---|---|
+| Stop placement, width, break-even, partials, time stops, trailing | Murphy ch. 16, Elder, CryptoCred | TESTED | [[stop-width]], [[stop-target-joint]], [[break-even-stop]], [[cryptocred-battery]] |
+| Pyramiding into winners | Murphy ch. 16, Livermore | TESTED | +0.216R/signal, part of the convex structure ([[strategy-variance-harvest]]) |
+| Fixed-fraction sizing, 2% rule | Elder, Vince | in use | `PositionSizer`; [[continuous-sizing]] |
+| Cost-aware retention band | Bysik & Ślepaczuk 2026 | audited | an execution rule, not an edge ([[external-paper1-audit]]) |
+
+## What is genuinely untested, ranked
+
+Popularity × testability × prior. "Cheap" = one script on data already on disk through an existing
+harness (`_payoff`, the level harness, the state machinery). Power is counted in clusters.
+
+**G1 — "Gaps get filled": the CME weekend gap and the fair-value gap.** The most-repeated crypto TA
+claim with no vault entry. CME gap = spot at Friday 21:00 UTC vs Sunday 22:00 UTC (CME's close and
+reopen), ~340 weekends, graded on time-to-fill and fill rate against a same-size move on a random
+weekday pair of hours; FVG = a three-candle imbalance on 4H, graded as a level against a
+same-distance random price (the standard harness). Both are "price returns to a level" claims, both
+cheap, both have a tested sibling (daily opens, prior-day extremes) that failed. Prior: the fill rate
+will be high AND no higher than the control's, because any level near price gets revisited.
+
+**G2 — BTC → alt lead-lag at 1–24h, and SPX-open → BTC.** "Alts follow BTC with a lag" is a direct
+tradeable claim if true. Cross-correlation of hourly returns at lags 1–24h on the 24 hourly symbols,
+plus the trade: after a BTC hourly move of ≥ 2σ, LONG/SHORT the alt basket through `_payoff` at 4h
+and 24h vs the momentum-matched control. Cheap. Prior: contemporaneous correlation 0.7–0.9, lag-1
+correlation under 0.05 for liquid alts — the efficient-market answer — but the illiquid tail of the 77
+may show something, and that is where the fee would eat it.
+
+**G3 — The academic survivors as HOLDING systems on 2020–2026.** Detzel's price-vs-MA (5/10/20/50/100
+d) hold-or-cash rules, BLL's variable-MA and TRB (50/150/200-day) rules, Alexander filters — the
+~30-rule BLL universe — run as daily-rebalanced long/cash systems on BTC/ETH/SOL/XRP with White's
+Reality Check / Hansen SPA across the universe, judged on Sharpe and drawdown vs buy-and-hold and vs
+[[regime-hold]], with the 2025-12 holdout. This is the test the literature keeps passing and the vault
+has only run in one configuration. Medium cost. Prior: beats B&H on drawdown, not on return; Hudson &
+Urquhart's "no predictability for Bitcoin out of sample" is the likely verdict for BTC.
+
+**G4 — Classic chart patterns as objects.** Lo–Mamaysky–Wang's kernel-regression detector for H&S,
+inverse H&S, double/triple tops and bottoms, broadening and triangles (their ten definitions are
+objective and published), plus flags/wedges by Bulkowski's rules, on daily and 4H; outcome = the
+breakout traded through `_payoff` vs a same-pivot horizontal break (the control that killed
+channels). Medium-high cost (the detector). Prior: LMW found conditional information, no profit;
+every "line" object here has lost to its horizontal; expect ≈ 0 with triangles the least bad.
+
+**G5 — The full candlestick set, unconditionally.** Nison's dozen most-used patterns on daily and 4H
+(doji, hammer / hanging man, engulfing, harami, morning / evening star, marubozu, tweezers, three
+soldiers / crows, piercing / dark cloud, inside-bar break) vs the momentum-matched control, Holm
+across the set. Cheap — the S11 code already detects four of them. Prior: at chance; Marshall et al.
+on equities; the vault's S11 result.
+
+**G7 — Calendar effects with real sample sizes.** Options-expiry day (last Friday 08:00 UTC), the
+first/last trading day of the month, CME futures expiry, US holidays: ~72 observations each over six
+years, direction and |return| vs the same weekday in other weeks. Cheap. Prior: |return| elevated
+around expiry, direction at chance; month-of-year is excluded on power and should not be run.
+
+**G8 — The indicator and level leftovers, one battery.** Floor pivots / CPR as levels; DI cross,
+Parabolic SAR flip, SuperTrend flip, Donchian 20/55 break, CCI ±100, Williams %R, MFI, OBV-slope
+and volume-divergence (VSA) rules as entries; breakout × relative-volume split. One pre-declared
+battery through the existing harnesses, Holm across ~24 cells. Cheap. Prior ≈ 0 for all; its value is
+closing the retail list the way [[cryptocred-battery]] did.
+
+**G9 — Cross-sectional structure: breadth, dominance, cross-venue premium.** % of the 77 above their
+50D and the alt advance/decline as a BTC/alt-index direction state; ETH-BTC regime → alt returns;
+Coinbase and Kimchi premium → 24h/72h BTC direction. Cheap to medium (Upbit history). Prior: low;
+breadth is a regime descriptor and regimes are at chance; the flow category has failed three times.
+
+**G10 — Hash ribbons and the on-chain valuation set.** Descriptive only: 8–12 signals in the sample
+is not a test. Worth one table because Wei et al. (2024) report a hashrate index among the two
+survivors across 12 coins, and Coin Metrics' free tier carries hash rate.
+
+**Not runnable as stated:** Elliott wave, Gann geometry, Wyckoff schematics beyond the spring,
+harmonic patterns (fib-defined: a predicted null), month-of-year and the four-year cycle (n ≤ 6).
+
+## The one-line answer
+
+The canon's bar-level rules are tested here in every family that can be stated objectively, and
+all sit at chance or under their fee. What remains is (a) two popular "price returns to a level"
+myths (G1), (b) one lead-lag claim (G2), (c) the academic trend-following survivors run honestly as
+holding systems on this period (G3), (d) the pattern and candlestick object batteries (G4, G5), and
+(e) calendar and leftovers batteries that close lists rather than find edges (G7–G9).

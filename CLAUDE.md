@@ -633,6 +633,26 @@ Reverse-chronological log of major architectural changes. New sessions should sc
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
 
+### 2026-10-18c — The TA canon mapped to the vault; ten untested families ranked
+
+User: *"search for pdfs of technical analysis books and analyze them to verify if there is anything
+else that we didn't test."* Read the public-domain roots in full (Nelson 1902, Wyckoff 1910/1922,
+Selden 1912, Hamilton 1922, **Schabacker 1930** — whose "seven cardinal formations", three gap types,
+shake-outs and support recurrence are the whole modern pattern canon under older names), inventoried
+the in-copyright canon by chapter (Murphy, Edwards & Magee, Pring, Nison, Wilder, Bollinger,
+Bulkowski, Elder, Brooks, Grimes, Dalton, Carney, Ichimoku, ICT/SMC, Zerodha), and the academic rule
+universes (BLL 1992, STW 1999, Park & Irwin 2007, LMW 2000, Hudson & Urquhart 2021, Gerritsen 2020,
+Detzel 2021, Wei 2024). `docs/research/ta-canon-coverage.md` holds the family-by-family map.
+
+**Every bar-level rule the canon states objectively is already tested here and at chance or under
+its fee.** Untested, ranked: **G1** "gaps get filled" (CME weekend gap, fair-value gap) · **G2** BTC →
+alt lead-lag at 1–24h · **G3** the academic trend survivors (price-vs-MA hold-or-cash, TRB
+50/150/200) run honestly as HOLDING systems on 2020–26 with a snooping correction · **G4** chart
+patterns as objects (Lo–Mamaysky–Wang detector) · **G5** the full candlestick set · **G7** calendar
+effects with real n (expiry day, turn of month) · **G8** indicator/level leftovers battery · **G9**
+breadth / dominance / cross-venue premium · **G10** hash ribbons, descriptive. Not runnable as stated:
+Elliott, Gann, harmonics (fib-defined → predicted null), month-of-year (n ≤ 6). No code change.
+
 ### 2026-10-18b — Golden and death crosses carry no direction at 4h–72h; at a month they carry the market's drift
 
 User: *"did we test for direction after cross of death or golden cross? 24H and 72H or 4H?"* — never

@@ -58,6 +58,7 @@ for the graph/backlink view). Links use `[[note-name]]` wikilink syntax.
 
 ### The graveyard
 - [[break-even-stop]] — the tracker's +1R break-even / half-off rule vs holding the stop: no material difference in expectancy; lower variance, higher win rate. Stays.
+- [[ta-canon-coverage]] — the TA canon (Schabacker 1930 → Murphy → Bulkowski → ICT) mapped to the vault: every rule family's status and pointer; the untested ones ranked G1–G10 with designs.
 - [[cryptocred-rules-map]] — CryptoCred's 12 TA lessons: ~110 rules mapped to the vault (tested / worth testing / closed category). All now tested.
 - [[cryptocred-battery]] — every untested CryptoCred rule in three pre-declared batteries: 0/24 entry signals, 0/12 management rules, 0/7 level classes clear their bars; leads: TK cross, RSI-50, trailing LONG, "violent" levels.
 - [[what-we-tried]] — **START HERE for "has this been tested?"** Synthesis of every strategy and
