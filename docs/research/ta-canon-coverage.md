@@ -181,7 +181,7 @@ and 24h vs the momentum-matched control. Cheap. Prior: contemporaneous correlati
 correlation under 0.05 for liquid alts — the efficient-market answer — but the illiquid tail of the 77
 may show something, and that is where the fee would eat it.
 
-**G3 — The academic survivors as HOLDING systems on 2020–2026.** Detzel's price-vs-MA (5/10/20/50/100
+**G3 — The academic survivors as HOLDING systems on 2020–2026.** → **TESTED 2026-10-18, [[trend-systems-holding]]: the papers reproduce (28/33 beat B&H on BTC, all with smaller drawdowns) and White's Reality Check across the 33 says p 0.66–0.82 — NOT SUPPORTED on all four coins. Lead: Kaufman's ER gate, top rule on 3 of 5.** Detzel's price-vs-MA (5/10/20/50/100
 d) hold-or-cash rules, BLL's variable-MA and TRB (50/150/200-day) rules, Alexander filters — the
 ~30-rule BLL universe — run as daily-rebalanced long/cash systems on BTC/ETH/SOL/XRP with White's
 Reality Check / Hansen SPA across the universe, judged on Sharpe and drawdown vs buy-and-hold and vs
@@ -196,7 +196,7 @@ breakout traded through `_payoff` vs a same-pivot horizontal break (the control 
 channels). Medium-high cost (the detector). Prior: LMW found conditional information, no profit;
 every "line" object here has lost to its horizontal; expect ≈ 0 with triangles the least bad.
 
-**G5 — The full candlestick set, unconditionally.** Nison's dozen most-used patterns on daily and 4H
+**G5 — The full candlestick set, unconditionally.** → **TESTED 2026-10-18, [[candlestick-battery]]: 111k events, 0 of 91 cells; P(correct) 0.5006 event-weighted; context adds nothing; WRC p 0.068 from two rare three-bar cells.** Nison's dozen most-used patterns on daily and 4H
 (doji, hammer / hanging man, engulfing, harami, morning / evening star, marubozu, tweezers, three
 soldiers / crows, piercing / dark cloud, inside-bar break) vs the momentum-matched control, Holm
 across the set. Cheap — the S11 code already detects four of them. Prior: at chance; Marshall et al.

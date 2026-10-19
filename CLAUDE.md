@@ -403,6 +403,8 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/ma_cross_direction.py` | Golden/death cross (daily SMA50/200, EMA secondary) → direction at 4h/24h/72h/7d/30d vs the symbol × half-year base rate and the settled regime by age, Holm across 10 — at chance at 4h–72h leaning against the cross, the market's drift at 30d; 0 of 10 SUPPORTED. See `docs/research/ma-cross-direction.md` |
 | `ml-training/gap_fill_myths.py` | G1: CME weekend gap (BTC/ETH spot proxy) vs same-size weekday moves, and 39,551 4H fair-value gaps vs a same-distance level on matched bars, plus the fade and CE-limit trades — weekend gaps revisited +10pp sooner at 72h, not more by 7d; FVG not a level; bullish-FVG limit +0.038R lead. See `docs/research/gap-fill-myths.md` |
 | `ml-training/btc_alt_lead_lag.py` | G2: hourly BTC → alt cross-correlation at lags 0–24h (shuffle control), the catch-up trade after a BTC 2σ hour vs base and matched controls, the reverse — NOT SUPPORTED, lag-1 ρ −0.019, catch-up 45–47% correct. See `docs/research/btc-alt-lead-lag.md` |
+| `ml-training/trend_systems_holding.py` | G3: 33 trend rules (SMA, crossovers, bands, Donchian, filters, KAMA, ER gate, regime-hold) as daily long/cash holding systems on BTC/ETH/SOL/XRP + basket with White's Reality Check across the universe — most beat B&H on Sharpe and drawdown, WRC p 0.66–0.82: NOT SUPPORTED. See `docs/research/trend-systems-holding.md` |
+| `ml-training/candlestick_battery.py` | G5: 22 Nison candlestick patterns (TA-Lib-style definitions), raw and in context, 4H and daily, 111k events — direction vs base and `_payoff` vs the matched cell, Holm + WRC — 0 of 91 cells; a one-hour daily look-ahead caught in run 1. See `docs/research/candlestick-battery.md` |
 | `ml-training/earnings_backfill.py` | Downloads historical earnings via yfinance |
 
 ### ML in Live Predictions
@@ -634,6 +636,33 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-10-18e — G3 and G5 run: trend rules reproduce the literature and fail its correction; candlesticks are at chance on 111k events
+
+User: *"Continue."* Pre-declared at `3f63067` (`docs/research/trend-systems-holding.md`,
+`docs/research/candlestick-battery.md`), both with a universe-wide White's Reality Check per Aronson.
+
+- **G3, 33 trend rules as long/cash holding systems** (Detzel SMAs, BLL crossovers and breakouts, filters, KAMA,
+  Kaufman's efficiency-ratio gate, regime-hold), daily, signal → next close, fee per switch, 2020 → 2025-12: on
+  BTC **28 of 33 beat buy-and-hold on Sharpe and all 33 have a smaller drawdown** (best: 50-day with a 1% band,
+  Sharpe 1.17 vs 0.66, −59% vs −77%), exactly the literature — and **WRC p across the 33 is 0.72 / 0.82 / 0.66 /
+  0.78** on BTC / ETH / SOL / XRP (basket 0.43). The best of 33 correlated rules on one six-year path is the best
+  of 33 by luck. **NOT SUPPORTED** ×4, basket INCONCLUSIVE; holdout not opened. The golden cross is the worst named
+  rule (at or below B&H everywhere, −0.30 on XRP; the 200-day rule on XRP has a negative six-year CAGR). Lead under
+  the correction: Kaufman's ER gate is the top rule on SOL, XRP and the basket at half the volatility.
+- **G5, 22 candlestick patterns, raw and in Nison's context, 4H and daily, 111,314 events:** event-weighted
+  P(correct) **0.5006**; every cell with ≥ 1,000 events between 47% and 54% and within ±0.09R of its
+  momentum-matched control; Holm minimum 0.27; WRC p 0.068 from two rare three-bar cells (three white soldiers on
+  4H +0.44R on 170 events; a daily long-legged doji +0.44R on 133). Context adds nothing (50.3% vs 50.1%).
+  **0 of 91 SUPPORTED.**
+- **A look-ahead caught by its fingerprint:** G5's first run grouped hourly bars into days as 01:00 → 01:00 UTC and
+  mapped daily patterns to the midnight 4H bar, so one hour of the pattern's confirmation lay after the entry —
+  every daily cell, bullish AND bearish, read +0.5 to +1.6R. Fixed; recorded in `edge-leak-daily-candle` as a rule:
+  **a large positive result on both sides of a symmetric test is a look-ahead until shown otherwise.** G3 had the
+  same grouping with no look-ahead (execution is a day later); fixed to the declared midnight anyway.
+
+Predictions: G3 2 of 4 (CAGR and the ER gate surprised); G5 3 of 4. **No code change.** Two scripts in the Files
+table. Remaining queue: G4 (patterns, incl. the FVG limit and the streak objects), G7–G10.
 
 ### 2026-10-18d — G1 and G2 run: gaps are revisited, not profitably; alts do not lag BTC, they slightly reverse
 

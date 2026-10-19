@@ -663,3 +663,35 @@ laggard filter ("hasn't moved yet"): 47-48%; reverse (alt index -> BTC): 45-47%
 Contemporaneous co-movement, then a slight reversal that is the alt's own-move mean reversion, below
 fees. `ml-training/btc_alt_lead_lag.py`.
 
+## Trend rules as HOLDING systems (33 rules, long/cash) — NOT SUPPORTED after the data-mining correction, 2026-10-18
+
+**Claim (the literature):** MA, breakout and filter rules beat buy-and-hold on risk-adjusted terms by missing the
+long declines. **Test:** [[trend-systems-holding]], pre-declared `3f63067`. 33 rules (Detzel SMAs, BLL crossovers
+and TRB, filters, KAMA, Kaufman's ER gate, regime-hold), daily, signal → next close, fee per switch, BTC/ETH/SOL/
+XRP and a 24-coin basket, 2020 → 2025-12, White's Reality Check across the universe.
+```
+BTC  B&H Sharpe 0.66 DD -77%   28/33 rules beat on Sharpe, 33/33 smaller DD   best MA1/50 band 1%: Sharpe 1.17, DD -59%   WRC p 0.72
+ETH  0.62 / -79%   19/33, 33/33   best TRB20 0.95 / -59%                     WRC p 0.82
+SOL  0.60 / -96%   25/33, 33/33   best SMA50 if ER high 1.48 / -42%          WRC p 0.66
+XRP  0.35 / -83%   10/33, 21/33   best SMA50 if ER high 0.89 / -49%          WRC p 0.78
+basket 0.26 / -87% 27/33, 29/33   best SMA50 if ER high 1.27 / -44%          WRC p 0.43 (INCONCLUSIVE)
+golden cross 50/200: at or below B&H on every asset (XRP -0.30); price>SMA200 on XRP: CAGR -1.6%, DD -94%
+```
+The papers reproduce and the best of 33 correlated rules on one six-year path is indistinguishable from luck.
+Lead under the correction: Kaufman's efficiency-ratio gate (top rule on 3 of 5, half the volatility, ~40% time in
+market). `ml-training/trend_systems_holding.py`.
+
+## Candlestick patterns (22, raw and in context, 4H and daily) — 0 of 91 cells, 2026-10-18
+
+**Claim:** Nison's candle set signals reversal / continuation; context (a prior leg) makes it work. **Test:**
+[[candlestick-battery]], pre-declared `3f63067`. 111,314 events on 24 symbols; direction at 72h / 3d vs the base
+rate; `_payoff` 2 ATR / 6 ATR / 72h vs the momentum-matched cell; Holm + WRC across the battery.
+```
+event-weighted P(correct) 0.5006; cells with >= 1,000 events: P 0.47-0.54, excess R -0.09..+0.07; Holm min 0.27; WRC p 0.068
+raw 0.503 vs in-context 0.501; 90 INCONCLUSIVE, 1 NOT SUPPORTED, 0 SUPPORTED
+rare cells with a clear excess R: three white soldiers 4H +0.44R (n 170, P 0.61); long-legged doji after a down leg, daily, +0.44R (n 133)
+```
+Common candles are at chance on tens of thousands of events; the two positives are rare and at the edge of what
+91 cells produce by chance. A one-hour daily look-ahead in run 1 made every daily cell read +1R on both sides —
+caught, recorded in [[edge-leak-daily-candle]]. `ml-training/candlestick_battery.py`.
+

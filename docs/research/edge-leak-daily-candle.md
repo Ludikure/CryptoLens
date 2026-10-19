@@ -57,3 +57,12 @@ A continuous-price market will leak the in-progress bar's close into any feature
 the "current" higher-timeframe candle. **Any crypto timing/direction backtest must confirm the
 higher-TF slice drops the in-progress bar.** And when a number is suspiciously stable across
 regimes, or holds only on the 24/7 instrument and not the gapping one, suspect the clock.
+
+## 2026-10-18 — the same defect class, caught in an hour by its fingerprint
+
+[[candlestick-battery]] run 1 built daily bars from hourly ones grouped 01:00 → 01:00 UTC and mapped each daily
+pattern to the 4H bar that closes at midnight, so the pattern's own close lay one hour AFTER the trade's entry.
+Every daily cell, bullish AND bearish, read +0.5 to +1.6R against its control. **A result that is large and
+positive on both sides of a symmetric test is a look-ahead until shown otherwise.** Fixed; the corrected daily
+side means are −0.02R / +0.02R.
+
