@@ -425,6 +425,34 @@ remove per-trade judgment and run the edge mechanically over a sample — is the
 canon the vault's own measurements support without qualification, and the sample size he names is an
 order of magnitude too small for a convex structure.
 
+## López de Prado, *Advances in Financial Machine Learning* (2018) — contents read from the publisher preview, 2026-10-18
+
+Not technical analysis: the methodology of the ML layer that sits under the app. Twenty-two chapters
+in five parts (data structures, modelling, backtesting, features, high-performance computing). Mapped
+against the shipped pipeline (`calibrate_v14.py`, the excursion label, the heads, the harness):
+
+| his chapter | vault status |
+|---|---|
+| 2 Financial data structures: tick / volume / **dollar bars**, imbalance and run bars, ETF trick, **sampling by CUSUM events** | the vault samples TIME bars (4H, daily-downsampled). Information-driven bars are untested here; they change the sampling, not the hypothesis — a methodological experiment, low prior for changing a direction result, moderate for the excursion model's calibration |
+| 3 Labeling: fixed horizon, dynamic thresholds, **triple-barrier method**, learning side and size, **meta-labeling** | **the vault is already built this way.** `goodR` (≥1.5 ATR favourable excursion inside a bar window) is a triple-barrier label with the vertical barrier in bars; the architecture "direction primitive decides the side, ML decides whether to bet" is meta-labeling by his definition; H4 (ML_WIN as size) tested the bet-sizing half and found the binary gate better ([[five-hypotheses]]) |
+| 4 Sample weights: overlapping outcomes, **average uniqueness of a label**, sequential bootstrap, time decay | time-decay weights are in the training script; **uniqueness weights are not** — overlapping 72h windows at 4h spacing (≈18 rows per outcome) are handled by week-cluster CIs and the purged gap, not by down-weighting. Adopting uniqueness weighting at the next retrain is the one concrete pipeline change this book suggests; prior: a small calibration gain, no AUC change |
+| 5 Fractional differentiation (stationarity vs memory) | untested as a feature transform; the features are already ratios, z-scores and deltas, which is the ad-hoc version; prior ≈ 0 for direction |
+| 6 Ensembles: bagging vs boosting in finance | LightGBM / XGBoost shipped; his preference for bagging over boosting on noisy labels is a retrain-time comparison never run (the model_comparison sweep compared depths and trees, not learners' variance behaviour) |
+| 7 Cross-validation: why k-fold fails, **purged k-fold with embargo** | the walk-forward CV with a 48-bar purge and 14-day embargo is this |
+| 8 Feature importance: MDI, **MDA**, SFI, substitution effects, synthetic-data experiments | `feature-pruning.md` used importance to prune and the pruned set failed the ship bar; MDA on the shipped model never run; `volScalarML` was dropped as an r = 1.000 duplicate, which is his substitution effect caught by hand |
+| 9 Hyper-parameter tuning | done, under the +0.005 ship bar |
+| 10 Bet sizing from predicted probabilities, averaging active bets, discretisation | H4 tested; `PositionSizer` is fixed-fraction; the crash overlay is a size cut |
+| 11 The dangers of backtesting: "even if flawless, probably wrong", **strategy selection**; 12 combinatorial purged CV; 13 synthetic data; 14 backtest statistics (**deflated Sharpe, PBO**, runs, drawdown, implementation shortfall) | the pre-declare-and-holdout discipline is his chapter 11 in practice; **deflated Sharpe / probability of backtest overfitting across the vault's ~40 batteries is the same gap Aronson's universe-wide correction names** — recorded once, not twice |
+| 15 Strategy risk: symmetric vs **asymmetric payouts**, probability of strategy failure | the convex structure's arithmetic ([[strategy-variance-harvest]]); the November caveat (se ±0.35R) is his "probability of failure" |
+| 16 ML asset allocation: Markowitz's curse, **HRP** | the mechanism portfolio's permutation control inverted ([[mechanism-portfolio]]); HRP on four coins is not worth a test |
+| 17 Structural breaks: CUSUM, **explosiveness (SADF) tests** | untested as named; the crash model and tail head are the vault's break detectors; an SADF "bubble" flag is a cheap descriptive add to G8 |
+| 18 Entropy features; 19 microstructural features (Roll, Kyle's λ, Amihud, **VPIN**, order-flow imbalance) | entropy → G8 with Hurst; microstructure: the multi-venue flow and OI tests REJECTED ([[flow-positioning-direction]]); VPIN specifically untested and needs the tick infrastructure [[what-we-tried]] lists as absent |
+| 20–22 HPC | n/a |
+
+**Net effect on the queue:** no new rule family. Two pipeline notes for the next retrain: uniqueness
+weights (ch. 4) and a bagging-vs-boosting comparison (ch. 6); one descriptive add to G8 (SADF). The
+book's main value is confirmatory: the label, the gate architecture and the CV are already his.
+
 ## The one-line answer
 
 The canon's bar-level rules are tested here in every family that can be stated objectively, and
