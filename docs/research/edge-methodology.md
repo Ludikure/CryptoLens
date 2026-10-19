@@ -83,3 +83,14 @@ cross day was indistinguishable from the first month of its own regime.
 **Rule:** a control drawn from "the same state, later" must be matched on time-in-state whenever the
 horizon is long enough for the state to age — or reported by age bins, as that note now does. A
 state-vs-state excess at a horizon of weeks is a claim about the state's lifecycle until shown otherwise.
+
+## A battery-level rejection with no cell-level pass is a lead list, not a result (2026-10-18)
+
+[[canon-remainder]] G4: 38 pattern cells, none with a P(correct) lower bound past 0.55, and a White's Reality Check
+across the battery of p = 0.014, carried by cells of 80–150 events. The universe-wide test says "not all noise"; the
+cell rule says "nothing here is established". Both are right. **Rule:** when WRC rejects and no cell passes its own
+bar, report the cells that carry the maximum as leads for a forward look (or a fresh period), never as findings, and
+do not open the holdout for them — the holdout is for cells that passed, and a battery-max is the definition of a
+selected cell. Also recorded again today: pandas 3 parses date strings at ms/µs resolution, so `astype('int64') //
+1e9` is wrong by 10³–10⁶; convert with `total_seconds()` (second occurrence this week, [[conditional-direction-search]]).
+

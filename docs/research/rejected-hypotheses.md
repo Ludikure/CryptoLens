@@ -695,3 +695,21 @@ Common candles are at chance on tens of thousands of events; the two positives a
 91 cells produce by chance. A one-hour daily look-ahead in run 1 made every daily cell read +1R on both sides —
 caught, recorded in [[edge-leak-daily-candle]]. `ml-training/candlestick_battery.py`.
 
+## The remainder of the canon — patterns, calendar, leftover indicators, breadth / premium, on-chain — 0 SUPPORTED, 2026-10-18
+
+**Test:** [[canon-remainder]], pre-declared `ba10911`; five batteries on 24 symbols (77 for breadth), 2020 → 2025-12.
+```
+G4 patterns   34,580 events, 38 breakout cells: 37 INCONCLUSIVE, 1 NOT SUPPORTED (daily broadening bottom -0.33R); Holm min 0.06; WRC p 0.014
+              carried by: 5-bar strong streaks continue (+0.74R up / +0.30 down, n 80/83); tight 4H rectangles break DOWN and continue (+0.47 / +0.53R, n 150/99)
+              H&S +0.15R [-0.02,+0.32]; doubles -0.08; Grimes pullback -0.01/-0.07; the Anti +0.02; flag -0.14 (n 105); retests +0.04R pooled; busted trades nothing
+G7 calendar   expiry day |ret| 0.88/0.81x (BTC/ETH), the day BEFORE 0.73/0.74x [CIs clear of 1], NYSE holidays 0.74/0.77x; every direction cell at chance
+              turn of month +0.30% [-0.26,+0.86]; day 1 of the month up 57% (+0.9%), last day 43% - a flip under the bar
+G8 leftovers  26 entries: P(correct) 0.465-0.527, WRC p 0.59; MFI-80 short -0.08R NOT SUPPORTED; volume-confirmed break up +0.06R [-0.06,+0.18] over unconfirmed
+              floor pivots / CPR touched LESS than a same-distance random level: R1 -3.1pp, S1 -2.9pp, BC -2.0pp (CIs clear)
+              VR(6/18/42) 0.98/0.96/0.99, Hurst(R/S) 0.56: a random walk in variance
+G9 cross-sec  118 cells, 0 past 55%: narrow breadth -> next day +4-7pp (BTC and alts); most alts down today -> BTC up 57% tomorrow; ETH/BTC falling -> alt week +5pp
+              Coinbase premium D10 +2.4pp @24h; Kimchi D10 +3.0pp @4h (19 months) - monotone, under the fee
+G10 on-chain  hash ribbons 25 signals = ordinary days (+180d +38% vs +51% all days); MVRV<1 8 episodes, +180d +92%, P 0.89 - every bottom, three bears, not a test
+```
+`ml-training/chart_patterns_objects.py`, `calendar_effects.py`, `leftovers_battery.py`, `cross_section_states.py`, `onchain_descriptive.py`.
+

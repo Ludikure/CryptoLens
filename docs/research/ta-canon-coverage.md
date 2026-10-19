@@ -189,7 +189,7 @@ Reality Check / Hansen SPA across the universe, judged on Sharpe and drawdown vs
 has only run in one configuration. Medium cost. Prior: beats B&H on drawdown, not on return; Hudson &
 Urquhart's "no predictability for Bitcoin out of sample" is the likely verdict for BTC.
 
-**G4 — Classic chart patterns as objects.** Lo–Mamaysky–Wang's kernel-regression detector for H&S,
+**G4 — Classic chart patterns as objects.** → **TESTED 2026-10-18, [[canon-remainder]]: 38 cells, 0 SUPPORTED; WRC p 0.014 carried by 5-bar streaks (+0.74R, n 80) and downside rectangle breaks (+0.5R, n 100–150) — leads for a forward look; Grimes' template, the Anti, flags, doubles at or below zero.** Lo–Mamaysky–Wang's kernel-regression detector for H&S,
 inverse H&S, double/triple tops and bottoms, broadening and triangles (their ten definitions are
 objective and published), plus flags/wedges by Bulkowski's rules, on daily and 4H; outcome = the
 breakout traded through `_payoff` vs a same-pivot horizontal break (the control that killed
@@ -202,23 +202,23 @@ soldiers / crows, piercing / dark cloud, inside-bar break) vs the momentum-match
 across the set. Cheap — the S11 code already detects four of them. Prior: at chance; Marshall et al.
 on equities; the vault's S11 result.
 
-**G7 — Calendar effects with real sample sizes.** Options-expiry day (last Friday 08:00 UTC), the
+**G7 — Calendar effects with real sample sizes.** → **TESTED 2026-10-18: expiry eve and NYSE holidays ~25% quieter (CIs clear, under the 20% bar); nothing directional; day 1 of the month up 57% vs last day 43%, under the bar.** Options-expiry day (last Friday 08:00 UTC), the
 first/last trading day of the month, CME futures expiry, US holidays: ~72 observations each over six
 years, direction and |return| vs the same weekday in other weeks. Cheap. Prior: |return| elevated
 around expiry, direction at chance; month-of-year is excluded on power and should not be run.
 
-**G8 — The indicator and level leftovers, one battery.** Floor pivots / CPR as levels; DI cross,
+**G8 — The indicator and level leftovers, one battery.** → **TESTED 2026-10-18: 26 entries at chance (WRC p 0.59); pivots/CPR touched LESS than a same-distance random level; VR ≈ 1.** Floor pivots / CPR as levels; DI cross,
 Parabolic SAR flip, SuperTrend flip, Donchian 20/55 break, CCI ±100, Williams %R, MFI, OBV-slope
 and volume-divergence (VSA) rules as entries; breakout × relative-volume split. One pre-declared
 battery through the existing harnesses, Holm across ~24 cells. Cheap. Prior ≈ 0 for all; its value is
 closing the retail list the way [[cryptocred-battery]] did.
 
-**G9 — Cross-sectional structure: breadth, dominance, cross-venue premium.** % of the 77 above their
+**G9 — Cross-sectional structure: breadth, dominance, cross-venue premium.** → **TESTED 2026-10-18: 118 cells, 0 past 55%; narrow breadth / down days lean up 4–7pp next day; premia 2–3pp at the extremes, under the fee.** % of the 77 above their
 50D and the alt advance/decline as a BTC/alt-index direction state; ETH-BTC regime → alt returns;
 Coinbase and Kimchi premium → 24h/72h BTC direction. Cheap to medium (Upbit history). Prior: low;
 breadth is a regime descriptor and regimes are at chance; the flow category has failed three times.
 
-**G10 — Hash ribbons and the on-chain valuation set.** Descriptive only: 8–12 signals in the sample
+**G10 — Hash ribbons and the on-chain valuation set.** → **DESCRIBED 2026-10-18: hash ribbons = ordinary days; MVRV < 1 marked every bottom in 8 episodes (three bears).** Descriptive only: 8–12 signals in the sample
 is not a test. Worth one table because Wei et al. (2024) report a hashrate index among the two
 survivors across 12 coins, and Coin Metrics' free tier carries hash rate.
 
@@ -454,6 +454,8 @@ weights (ch. 4) and a bagging-vs-boosting comparison (ch. 6); one descriptive ad
 book's main value is confirmatory: the label, the gate architecture and the CV are already his.
 
 ## The one-line answer
+
+**Update, end of 2026-10-18:** G1–G10 have all run (five notes, ten scripts, ~600k events). Zero SUPPORTED cells across the queue. Leads under the bar, in order: the bullish-FVG / pullback-into-impulse limit (+0.038R), five-bar strong streaks continuing (+0.74R, n 80), downside breaks of tight 4H rectangles (+0.5R), Kaufman's efficiency-ratio gate on trend holding rules (top on 3 of 5 assets), narrow-breadth next-day reversion (+4–7pp), the pre-expiry and holiday quiet (0.73–0.77× |ret|). None is a finding; each is a forward-look item.
 
 The canon's bar-level rules are tested here in every family that can be stated objectively, and
 all sit at chance or under their fee. What remains is (a) two popular "price returns to a level"

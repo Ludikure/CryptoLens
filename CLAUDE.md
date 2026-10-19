@@ -405,6 +405,12 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/btc_alt_lead_lag.py` | G2: hourly BTC → alt cross-correlation at lags 0–24h (shuffle control), the catch-up trade after a BTC 2σ hour vs base and matched controls, the reverse — NOT SUPPORTED, lag-1 ρ −0.019, catch-up 45–47% correct. See `docs/research/btc-alt-lead-lag.md` |
 | `ml-training/trend_systems_holding.py` | G3: 33 trend rules (SMA, crossovers, bands, Donchian, filters, KAMA, ER gate, regime-hold) as daily long/cash holding systems on BTC/ETH/SOL/XRP + basket with White's Reality Check across the universe — most beat B&H on Sharpe and drawdown, WRC p 0.66–0.82: NOT SUPPORTED. See `docs/research/trend-systems-holding.md` |
 | `ml-training/candlestick_battery.py` | G5: 22 Nison candlestick patterns (TA-Lib-style definitions), raw and in context, 4H and daily, 111k events — direction vs base and `_payoff` vs the matched cell, Holm + WRC — 0 of 91 cells; a one-hour daily look-ahead caught in run 1. See `docs/research/candlestick-battery.md` |
+| `ml-training/_canon_common.py` | Shared helpers for the 2026-10-18 batteries: 4H/daily bars from hourly (midnight days), ATR, cached take-all `_payoff` pools per symbol/side (`flow_data/pool_cache/`), matched-cell controls, week-cluster CIs, Holm, week-resampled White's Reality Check |
+| `ml-training/chart_patterns_objects.py` | G4: LMW kernel-smoothed pattern detector (H&S, broadening, triangles, rectangles, doubles), Bulkowski flag, Grimes pullback template, the Anti, strong-bar streaks; breakout / retest-limit / busted trades vs matched cells — 38 cells, 0 SUPPORTED, WRC p 0.014 from small streak and rectangle cells (leads). See `docs/research/canon-remainder.md` |
+| `ml-training/calendar_effects.py` | G7: Deribit / CME expiry days and the day before, NYSE holidays, turn of month — |return| ratios and P(up) with month clusters; quiet eve and holidays under the bar, nothing directional |
+| `ml-training/leftovers_battery.py` | G8: 26 leftover indicator entries, floor pivots / CPR as levels vs same-distance random, variance ratios, Hurst, SADF — all at chance; pivots below random |
+| `ml-training/cross_section_states.py` | G9: breadth (77 coins), dominance, Coinbase and Kimchi premium deciles → direction states; 118 cells, none past 55% |
+| `ml-training/onchain_descriptive.py` | G10: hash ribbons and MVRV episodes from Coin Metrics community data, forward-return tables, descriptive only |
 | `ml-training/earnings_backfill.py` | Downloads historical earnings via yfinance |
 
 ### ML in Live Predictions
@@ -636,6 +642,36 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-10-18f — The rest of the canon queue run (G4, G7–G10): zero SUPPORTED; a battery-level rejection recorded as a lead list
+
+User: *"Proceed with the rest."* Pre-declared at `ba10911` (`docs/research/canon-remainder.md`); 24 symbols (77 for
+breadth), 2020 → 2025-12; shared machinery in `_canon_common.py` (cached take-all `_payoff` pools, matched cells,
+Holm, week-resampled White's Reality Check).
+
+- **G4 chart patterns as objects** (Lo–Mamaysky–Wang kernel detector for the ten classics, Bulkowski's flag, Grimes'
+  pullback template, Raschke's Anti, strong-bar streaks; breakout / throwback-retest / busted trades; 34,580 events):
+  **38 cells, 0 SUPPORTED, 1 NOT SUPPORTED** (daily broadening bottom −0.33R). Grimes' template −0.01 / −0.07R, the Anti
+  +0.02, the flag −0.14, double tops and bottoms −0.08, H&S +0.15R [−0.02, +0.32], retest limits +0.04R pooled. **WRC
+  across the battery p = 0.014**, carried by five-bar strong streaks continuing (+0.74R on 80 events) and downside
+  breaks of tight 4H rectangles (+0.47 / +0.53R on 150 / 99). **New standing rule in `edge-methodology`: a battery-level
+  rejection with no cell-level pass is a lead list for a forward look, never a finding, and never opens the holdout.**
+- **G7 calendar:** the day before expiry (0.73× / 0.74× the usual |return| on BTC / ETH) and NYSE holidays (0.74× /
+  0.77×) are quieter with CIs clear of 1, under the ≥ 20% bar; expiry day and the 24h after it ordinary; every
+  direction cell at chance; day 1 of the month up 57% vs the last day 43% across 24 coins, under the bar.
+- **G8 leftovers:** 26 indicator entries (DI, SAR, SuperTrend, Donchian, CCI, %R, MFI, OBV, VSA, inside bars, volume-split
+  swing breaks), 243k events, P(correct) 0.465–0.527, WRC p 0.59; Dow's volume confirmation +0.06R [−0.06, +0.18] on
+  upside breaks, 0.00 on downside. **Floor pivots and the CPR are touched LESS than a random level the same distance
+  away** (R1 −3.1pp, S1 −2.9pp, CIs clear) — the fourth level class to measure below random. Variance ratios 0.96–1.02.
+- **G9 cross-section:** 118 state cells, 0 past 55%. Narrow breadth and a down day across alts lean the next day UP
+  4–7pp (the own-move reversal seen cross-sectionally); ETH/BTC falling → a better alt week by 5pp; Coinbase premium
+  top decile +2.4pp at 24h, Kimchi (19 months of KRW-USDT) +3.0pp at 4h — monotone and under the fee.
+- **G10 on-chain, descriptive:** hash-ribbon buys are ordinary days (+38% at 180d vs +51% for all days since 2017);
+  MVRV < 1 marked every bottom in 8 episodes (+92% at 180d, P 0.89) — three bear markets, not a test.
+
+Three implementation fixes caught before any number was read (a pandas datetime-resolution unit bug for the second
+time this week, now in `edge-methodology`). **No code change.** Six scripts in the Files table. **The canon queue is
+closed**: G1–G10 run, zero SUPPORTED, six leads under the bar listed at the end of `ta-canon-coverage`.
 
 ### 2026-10-18e — G3 and G5 run: trend rules reproduce the literature and fail its correction; candlesticks are at chance on 111k events
 
