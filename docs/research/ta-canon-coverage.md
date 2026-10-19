@@ -166,7 +166,7 @@ the rule as stated), **UNTESTED**. Pointer = the note that holds the numbers.
 Popularity × testability × prior. "Cheap" = one script on data already on disk through an existing
 harness (`_payoff`, the level harness, the state machinery). Power is counted in clusters.
 
-**G1 — "Gaps get filled": the CME weekend gap and the fair-value gap.** The most-repeated crypto TA
+**G1 — "Gaps get filled": the CME weekend gap and the fair-value gap.** → **TESTED 2026-10-18, [[gap-fill-myths]]: weekend gaps are revisited sooner (+10pp at 72h), not more by a week, and the fade loses; FVGs are revisited exactly as often as a same-distance level (excess 0 / +1pp). Lead: the bullish-FVG limit +0.038R, +0.036R over its control → G4.** The most-repeated crypto TA
 claim with no vault entry. CME gap = spot at Friday 21:00 UTC vs Sunday 22:00 UTC (CME's close and
 reopen), ~340 weekends, graded on time-to-fill and fill rate against a same-size move on a random
 weekday pair of hours; FVG = a three-candle imbalance on 4H, graded as a level against a
@@ -174,7 +174,7 @@ same-distance random price (the standard harness). Both are "price returns to a 
 cheap, both have a tested sibling (daily opens, prior-day extremes) that failed. Prior: the fill rate
 will be high AND no higher than the control's, because any level near price gets revisited.
 
-**G2 — BTC → alt lead-lag at 1–24h, and SPX-open → BTC.** "Alts follow BTC with a lag" is a direct
+**G2 — BTC → alt lead-lag at 1–24h, and SPX-open → BTC.** → **TESTED 2026-10-18 (the BTC → alt half), [[btc-alt-lead-lag]]: NOT SUPPORTED; lag-1 ρ −0.019, the catch-up trade 45–47% correct, the own-move reversal below fees. SPX → BTC deferred (no hourly stock data on disk).** "Alts follow BTC with a lag" is a direct
 tradeable claim if true. Cross-correlation of hourly returns at lags 1–24h on the 24 hourly symbols,
 plus the trade: after a BTC hourly move of ≥ 2σ, LONG/SHORT the alt basket through `_payoff` at 4h
 and 24h vs the momentum-matched control. Cheap. Prior: contemporaneous correlation 0.7–0.9, lag-1

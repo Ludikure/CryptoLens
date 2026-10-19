@@ -631,3 +631,35 @@ The first bars after a cross lean slightly against it; at a week and a month it 
 own drift (P(up 30d) 43%). Five NOT SUPPORTED, five INCONCLUSIVE, zero SUPPORTED. The 50/200 regime is
 anti-predictive in probability at a month on this universe at every age, positive only in the mean.
 `ml-training/ma_cross_direction.py`.
+
+## "Gaps get filled" — CME weekend gap INCONCLUSIVE (fills sooner, not more), fair-value gap NOT SUPPORTED, 2026-10-18
+
+**Claims:** the CME weekend gap gets filled (folklore: "95%"); the ICT fair-value gap gets filled / acts as a
+level. **Test:** [[gap-fill-myths]], pre-declared `5e40c4f`. Spot-proxy weekend gaps on BTC/ETH vs same-size
+49h weekday moves; 39,551 4H FVGs on 24 symbols vs a same-distance level on momentum-matched bars; the
+fade and the CE-limit trades.
+```
+CME  BTC |gap|>=0.5% (n 213): filled 49/66/75/86% at 24h/72h/7d/30d; weekday same-size 27/43/62/78%
+     size-matched excess +9.5 / +10.3 / +1.7 / +1.7pp  (72h CI [+4.3,+16.2]; 7d CI [-4.1,+7.5]); ETH 7d +7.1 [+2.0,+12.1]
+     fade at the reopen (target fill, stop 1 gap): -0.335R mean, median -1.05, win 40%; close-to-close mark-out = weekday's
+FVG  CE touched 78% (bull) / 75% (bear) within 72h; matched same-distance level 78% / 74%; excess -0.0 [-1.8,+1.7] / +1.0 [-1.0,+3.0]
+     limit at the CE: bull +0.038R [-0.018,+0.094], 8/12, +0.036R over the matched random limit [+0.006,+0.067]  <- LEAD, under the bar
+```
+Weekend moves are revisited sooner (a reverting PATH component in the first 72h), not more often by a
+week, and not profitably. An FVG is revisited exactly as often as any price the same distance away. The
+bullish-FVG limit is a pullback-into-impulse entry and belongs to G4. `ml-training/gap_fill_myths.py`.
+
+## Alts follow BTC with a lag (hourly) — NOT SUPPORTED, the sign is the other way, 2026-10-18
+
+**Claim:** "alts follow BTC with a lag" / Dow's confirmation of the averages. **Test:** [[btc-alt-lead-lag]],
+pre-declared `5e40c4f`. 23 alts, hourly, 2020 → 2025-12; cross-correlation at lags 0–24h with a within-week
+shuffle control; the catch-up trade after a BTC 2σ hour vs base rate and vs small-BTC-move hours matched on
+the alt's own move; the reverse.
+```
+corr(alt[t+k], BTC[t]):  k=0 +0.679   k=1 -0.019 [-0.029,-0.009]   k=2 -0.013   k=3 -0.010   k=24 -0.031;  no alt positive at k=1
+catch-up after BTC 2 sigma: P(alt goes BTC's way) 45.3% (1h) / 46.8% (4h) / 47.4% (24h); vs matched +0.6pp; net -0.19 to -0.37%
+laggard filter ("hasn't moved yet"): 47-48%; reverse (alt index -> BTC): 45-47%
+```
+Contemporaneous co-movement, then a slight reversal that is the alt's own-move mean reversion, below
+fees. `ml-training/btc_alt_lead_lag.py`.
+

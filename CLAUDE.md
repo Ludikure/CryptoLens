@@ -401,6 +401,8 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/rally_precursors.py` | Rally precursors Arms A/B: profile of 35 features over rally vs crash onsets (with the onset-artifact caveat) and 308 feature-decile cells scored on directional lift with Holm — 0 selected; rallies and crashes share their precursors. See `docs/research/rally-precursors.md` |
 | `ml-training/rally_model.py` | Arm C: LightGBM rally detector (AUC 0.66–0.73, timely under lag-30) that ranks crashes at 0.55–0.63 with the same score; `_payoff` LONG on its top decile +0.009R |
 | `ml-training/ma_cross_direction.py` | Golden/death cross (daily SMA50/200, EMA secondary) → direction at 4h/24h/72h/7d/30d vs the symbol × half-year base rate and the settled regime by age, Holm across 10 — at chance at 4h–72h leaning against the cross, the market's drift at 30d; 0 of 10 SUPPORTED. See `docs/research/ma-cross-direction.md` |
+| `ml-training/gap_fill_myths.py` | G1: CME weekend gap (BTC/ETH spot proxy) vs same-size weekday moves, and 39,551 4H fair-value gaps vs a same-distance level on matched bars, plus the fade and CE-limit trades — weekend gaps revisited +10pp sooner at 72h, not more by 7d; FVG not a level; bullish-FVG limit +0.038R lead. See `docs/research/gap-fill-myths.md` |
+| `ml-training/btc_alt_lead_lag.py` | G2: hourly BTC → alt cross-correlation at lags 0–24h (shuffle control), the catch-up trade after a BTC 2σ hour vs base and matched controls, the reverse — NOT SUPPORTED, lag-1 ρ −0.019, catch-up 45–47% correct. See `docs/research/btc-alt-lead-lag.md` |
 | `ml-training/earnings_backfill.py` | Downloads historical earnings via yfinance |
 
 ### ML in Live Predictions
@@ -632,6 +634,32 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-10-18d — G1 and G2 run: gaps are revisited, not profitably; alts do not lag BTC, they slightly reverse
+
+User: *"ok, run it."* The two most-repeated crypto TA claims the canon review found untested, pre-declared
+at `5e40c4f` (`docs/research/gap-fill-myths.md`, `docs/research/btc-alt-lead-lag.md`), hourly data for 24
+symbols 2020 → 2025-12, holdout never opened.
+
+- **CME weekend gap (BTC, ETH; spot proxy):** gaps of ≥ 0.5% are revisited within 24h / 72h / 7d / 30d
+  49 / 66 / 75 / 86% of the time; the folklore "95%" is not reached at a month. Against same-size 49-hour
+  WEEKDAY moves the weekend gap is revisited **+10pp more within 72h on both coins (CIs clear)** and
+  **+1.7pp [−4, +8] more by 7 days on BTC** (ETH +7pp, under the +10 bar). Fading the gap at the reopen
+  loses −0.19 to −0.34R (the stop is hit before the fill); the close-to-close mark-out equals a weekday's.
+  INCONCLUSIVE by the rule: a reverting path component in the first three days, nothing to trade.
+- **Fair-value gap (39,551 on 4H):** revisited 78% / 75% within 72h — and a level the same distance from a
+  bar with the same displacement and no gap is revisited 78% / 74%. **The FVG is not a level** (bull NOT
+  SUPPORTED, bear INCONCLUSIVE). Lead under the bar: a resting LONG limit at a bullish FVG midpoint nets
+  **+0.038R per opportunity, 8/12 half-years, +0.036R [+0.006, +0.067] over the depth-matched random
+  limit** — the first visible-level limit here not to lose to its control; it is a pullback-into-impulse
+  entry and goes to G4 under that name.
+- **BTC → alt lead-lag (23 alts):** contemporaneous ρ 0.68; **lag-1 ρ −0.019 [−0.029, −0.009]**, no alt
+  positive; after a BTC 2σ hour the alt goes BTC's way **45–47%** of the time at 1–24h, the same as after a
+  small BTC move once the alt's own move is matched (+0.6pp), net −0.2 to −0.4%. The "laggard" filter and
+  the reverse direction are no different. **NOT SUPPORTED**; the sign is the other way and below fees.
+
+Predictions: G1 3 of 4 held (the 72h excess and the bullish-FVG limit were the surprises); G2 1 of 4 held
+(I expected a small positive lag, got a small negative one). **No code change.** Two scripts in the Files table.
 
 ### 2026-10-18c — The TA canon mapped to the vault; ten untested families ranked
 
