@@ -1078,6 +1078,603 @@ useful as a picture of where leverage sits. The forward map draws confident band
 information about the coin under them, and the magnet claim dissolves under a two-variable match. The
 heatmap's honest use is the one the stop-clustering result implies: do not put your stop where
 everyone else's is.
+# Chapter 13 — Candlesticks
+
+Steve Nison's 1991 book introduced Japanese candlestick patterns to Western traders and became, in his
+own description, "the bible of candle charting". It describes some two dozen one-to-five-bar shapes —
+hammers, engulfing patterns, stars, dojis, harami, three white soldiers — each a reversal or continuation
+signal, each to be read in context. Nison's own rule is that a candle needs *confirmation*: a prior
+trend to reverse, or a Western indicator to agree. This chapter tests the set he describes, raw and
+with his context rule, on 4-hour and daily bars for 24 coins over six years.
+
+## The battery
+
+Twenty-two patterns, defined mechanically the way charting libraries define them (body sizes relative to
+a ten-bar average, shadows relative to the body, dojis at a tenth of the range), each with its canonical
+side. Two arms per pattern: every occurrence, and only those after a prior leg of at least two ATR
+against a reversal pattern or with a continuation one. Two outcomes: the direction of price 72 hours
+(4H) or three days (daily) later against the base rate for that coin and half-year, and a trade at the
+pattern's close — 2-ATR stop, 6-ATR target, 72 hours, net of fees — against the momentum-matched control:
+other bars of that coin in that half-year with the same one- and six-bar displacement that did not form a
+pattern. 111,314 pattern events. Holm across the cells and a Reality Check across the battery.
+
+A third of Nison's patterns are built on gaps between candles — tasuki, gapping plays, side-by-side white
+lines, upside-gap two crows — and gaps do not occur on a 24-hour market whose candles open where the
+previous one closed. Those objects cannot exist here and were not tested. (His "windows become support"
+is Chapter 11's fair-value gap, and had its answer there.)
+
+## The result
+
+| | |
+|---|---|
+| events | 111,314 (95,919 on 4H, 15,395 daily) |
+| cells judged (≥ 50 events in ≥ 30 weeks) | 91 |
+| **event-weighted probability the pattern was right at 72h / 3 days** | **50.06%** |
+| cells within three points of their base rate | 63 of 91 |
+| cells with at least 1,000 events: range of hit rates | 47.1% – 53.5% |
+| cells with at least 1,000 events: excess return vs matched control | −0.09R to +0.07R |
+| smallest Holm-adjusted p-value | 0.27 |
+| Reality Check across the battery | p = 0.068 |
+| raw arm vs Nison's in-context arm, mean hit rate | 50.3% vs 50.1% |
+| verdicts | 90 inconclusive, 1 not supported, **0 supported** |
+
+The common patterns are at chance on tens of thousands of events each, on both timeframes, raw and in
+context, by direction and through a stop:
+
+| pattern (4H, raw) | n | right at 72h | vs base | excess R |
+|---|---|---|---|---|
+| bullish engulfing | 11,794 | 50.8% | +1.7pp | +0.02R |
+| bearish engulfing | 12,609 | 50.9% | +1.0pp | −0.03R |
+| hammer | 4,798 | 50.0% | +0.5pp | −0.04R |
+| shooting star | 3,252 | 50.9% | +1.0pp | −0.01R |
+| tweezers bottom / top | 10,544 / 11,510 | 48.7% / 51.6% | −0.4 / +1.8pp | +0.01 / 0.00R |
+| doji after a down leg / up leg | 4,891 / 4,708 | 48.5% / 51.1% | −0.5 / +1.2pp | −0.01 / 0.00R |
+| harami, bullish / bearish | 1,857 / 1,856 | 52.5% / 51.8% | +3.6 / +2.3pp | +0.05 / −0.02R |
+
+Nison's context rule — the thing his Part II is entirely about — changes nothing. Patterns after a leg of
+two ATR in the required direction are right 50.1% of the time; patterns anywhere, 50.3%.
+
+## The two cells that stand out, and what the battery says about them
+
+| cell | n | right | vs base | excess R |
+|---|---|---|---|---|
+| three white soldiers, 4H | 170 | 60.6% [51.9, 68.6] | +9.3pp | **+0.44R** [+0.17, +0.70] |
+| three black crows, 4H | 186 | 45.7% | −6.2pp | +0.09R |
+| long-legged doji after a down leg, daily | 133 | 63.9% [52.9, 73.9] | +14.0pp | **+0.44R** [+0.15, +0.72] |
+
+Two rare three-bar objects with excess returns whose intervals clear zero. Each has a Holm-adjusted
+p-value of 1.0 on direction, and together they produce the battery's Reality Check of 0.068: the best of
+91 cells is at the edge of what 91 cells of these sizes produce by chance. They are leads, not results,
+and the soldiers-versus-crows pair has a shape worth remembering for Chapter 15: three strong up bars
+*continue* and three strong down bars *reverse*, an upward lean after any three-bar streak that the
+five-bar version of the test made sharper.
+
+## The leak this battery caught
+
+The first run of this battery grouped the hourly data into days from 01:00 to 01:00 UTC rather than
+midnight to midnight, and mapped each daily pattern to the 4-hour bar that closes at midnight. One hour
+of the pattern's own confirmation therefore fell *after* the simulated entry. Every daily cell — bullish
+belt-hold +1.55R, bearish belt-hold +1.38R, bullish engulfing +0.81R, bearish engulfing +0.78R — read
+between half and one and a half units of risk in excess of its control. Both sides. The fix took a
+line; the corrected daily side means are −0.02R and +0.02R. It is in this book as the clearest example of
+Chapter 2's fingerprint rule: a signal that pays the bullish and the bearish version of a symmetric test
+equally is telling you about your pipeline, not about the market.
+
+## Reading candlesticks after this
+
+A candlestick is a picture of one bar's open, high, low and close. On a market where the next bar's
+direction is a coin flip, the shape of the last one carries no information about it, and the shape of the
+last three carries a few points in rare configurations that a battery-wide correction does not confirm.
+The patterns are real as descriptions — the shapes exist, in the frequencies the books say — and that is
+all they are.
+# Chapter 14 — Chart patterns as objects
+
+Head and shoulders, double tops, triangles, rectangles, broadening formations. Schabacker named them in
+1930, Edwards and Magee codified them in 1948, and Thomas Bulkowski's *Encyclopedia of Chart Patterns* —
+76 of them in the third edition, each with failure rates, average moves and "busted pattern" statistics on
+thirty years of US stocks — is the most statistical book in the canon. It has no control group. Not one
+of its thousands of numbers asks how a same-size breakout from no pattern behaves.
+
+Testing patterns requires detecting them objectively. The method here is Lo, Mamaysky and Wang's (2000):
+smooth the closes with a kernel regression over a rolling 35-bar window, find the local extrema of the
+smoothed curve, and classify every run of five consecutive extrema by their published definitions — a
+head-and-shoulders is three maxima with the middle highest and the outer two within 1.5% of each other,
+separated by two minima within 1.5%; a rectangle is tops within 0.75%, bottoms within 0.75%; and so on.
+Ten patterns, 24 coins, 4-hour and daily bars, plus three trades per pattern: the breakout at completion,
+the throwback retest (a resting limit at the pattern's level, Bulkowski's preferred entry), and the busted
+pattern (if the breakout closes back through the level within five bars, trade the other way — his
+favourite trade).
+
+## The breakout trade
+
+| 4H, breakout at completion | n | right at 72h | vs base | net R | vs matched bar |
+|---|---|---|---|---|---|
+| head-and-shoulders, short | 1,149 | 52.6% | +2.7pp | +0.13 | +0.15 [−0.02, +0.32] |
+| inverse head-and-shoulders, long | 1,109 | 50.1% | 0.0 | +0.03 | +0.06 |
+| double top, short / double bottom, long | 938 / 929 | 51.7% / 45.9% | +2.1 / −3.3 | −0.11 / −0.11 | −0.08 / −0.06 |
+| broadening top, short / bottom, long | 719 / 793 | 54.5% / 47.4% | +4.8 / −1.4 | +0.05 / −0.07 | +0.07 / −0.03 |
+| triangle top, break down / up | 705 / 183 | 50.9% / 47.0% | 0.0 / −2.5 | +0.16 / −0.04 | +0.11 / −0.05 |
+| triangle bottom, break up / down | 647 / 244 | 46.7% / 47.5% | −3.4 / −3.8 | +0.01 / +0.11 | 0.00 / +0.05 |
+| **rectangle top, break down** | 150 | 60.0% [49.7, 69.8] | +10.8 | +0.46 | **+0.47 [+0.14, +0.80]** |
+| **rectangle bottom, break down** | 99 | 61.6% [47.2, 73.8] | +12.5 | +0.47 | **+0.53 [+0.02, +1.06]** |
+| rectangle top / bottom, break up | 88 / 152 | 46.6% / 55.9% | −5.0 / +4.8 | −0.03 / +0.19 | 0.00 / +0.19 |
+| daily broadening bottom, long | 136 | 38.2% | −10.2 | −0.38 | **−0.33 [−0.51, −0.13]** → not supported |
+
+Head-and-shoulders, the most famous pattern in the canon, leans +0.15R on 1,149 events with the interval
+across zero and a 52.6% hit rate. Double tops and bottoms lose a little. Daily broadening bottoms lose
+decisively. The only cells clear of zero are the downside breaks of tight 4-hour rectangles, on 150 and 99
+events, at a 60–62% hit rate whose intervals reach down to 47–50%.
+
+## The retest and the bust
+
+Bulkowski's preferred entry is to wait for the throwback and buy the retest of the breakout level. 4,045
+such opportunities with a resting limit at the level, wait 40 hours, hold 72, scored per opportunity:
+**+0.04R [−0.02, +0.11]**, 78% filled; the head-and-shoulders neckline retest +0.09R, the inverse +0.02,
+nothing clear of zero.
+
+His favourite trade is the busted pattern — the breakout that fails and reverses. Seventeen cells: sixteen
+inconclusive, one not supported (daily broadening top bust, −0.34R). The 4-hour double-bottom bust leaned
++0.16R [−0.00, +0.33]; the triangle-top bust the other way, −0.16R.
+
+## What the battery-wide test said, and what it means
+
+No cell met the pre-declared bar: a 55% hit rate with the interval clear, and a positive excess R with
+its interval clear. Thirty-seven cells inconclusive, one not supported, zero supported. The smallest
+Holm-adjusted p-value on direction was 0.061, for the *reversal* of three-bar down streaks (Chapter 15).
+
+And yet the Reality Check across the 38 breakout cells rejected "all noise" at **p = 0.014**. Both facts are
+true. The universe-wide test says the battery contains real positive excess somewhere; the cell rule says
+nothing in it is established at its own bar. The cells that carry the maximum — five-bar streaks and
+downside rectangle breaks — have 80 to 150 events in 34 to 82 weeks, and the resolution is not to split
+the difference. A cell that carries a battery maximum is, by construction, a selected cell; the holdout
+exists for cells that passed on their own, and these did not. They go to the lead list in Chapter 28 for
+a forward look on new data, where they may well evaporate. That rule was written into the methodology on
+the day this battery ran.
+
+## Bulkowski's method, reconsidered
+
+Bulkowski computed, for each of 76 patterns, the average rise after an upward breakout. This chapter's
+numbers say what that statistic is: the average rise after a strong bar. The matched-bar control — an
+equally displaced bar from the same coin in the same half-year, with no pattern behind it — removes the
+pattern's apparent edge in every case but two, and those two are at the edge of what 38 cells produce by
+chance. The patterns are real as shapes; the kernel detector finds them at the frequencies the books
+describe. Their breakouts behave like breakouts.
+# Chapter 15 — Streaks, pullbacks, flags and the Anti
+
+Three modern pattern claims, tested alongside the classics in the same battery. They matter because each
+has a champion who, unusually for the field, tested his own work: Adam Grimes against a random-entry
+baseline, Thomas Bulkowski with thirty years of statistics, Linda Raschke with a career.
+
+## Grimes' pullback template
+
+*The Art and Science of Technical Analysis* (2012) calls the pullback "the quintessential trend trading
+pattern": an impulse to a new high, a pullback that touches the 20-period average with weaker momentum
+than the impulse had, an entry when price resumes. Grimes reports small positive excess returns for it on
+US stocks at 5–20 days, baseline-corrected. Mechanically: impulse of at least 3 ATR to a 20-bar high
+within 10 bars; pullback within 1 ATR of the EMA20 with three-bar momentum under a third of the impulse's;
+entry on the first close above the pullback bar's high; mirror for shorts.
+
+| | n | right at 72h | vs base | excess R vs matched bar |
+|---|---|---|---|---|
+| 4H, long | 1,695 | 48.0% | −2.3pp | −0.01 [−0.12, +0.09] |
+| 4H, short | 1,464 | 46.3% | −5.1pp | −0.07 [−0.21, +0.09] |
+| daily, long / short | 321 / 195 | 52.3% / 48.2% | +0.6 / −4.5pp | −0.10 / −0.06 |
+
+Zero, or slightly below. His small positive on equities does not transfer to crypto, and the matched-bar
+control — a bar with the same displacement that is not a pullback resumption — does as well. The one
+pullback-shaped object in this book that did beat its control is Chapter 11's limit at a bullish FVG
+midpoint (+0.036R over a matched limit), which is a pullback entry at a *resting price inside the impulse
+bar* rather than a breakout from the pullback. The difference between the two — buying the dip at a limit
+versus buying the resumption at market — is the only version of "buy the pullback" that showed anything.
+
+## The Anti
+
+Raschke's pattern: a 3/10 oscillator (the difference between a 3- and a 10-period EMA) with a 16-period
+signal line; when the signal is rising and the oscillator dips below it and crosses back up, go long. 7,283
+long and 7,187 short events on 4H: 49.6% and 50.4% right, +0.02R and +0.03R over the matched bar. Daily,
++0.03 and +0.14R [−0.03, +0.31]. At zero, where Chapter 2's prediction put it.
+
+## Bulkowski's flag
+
+The high-and-tight flag is Bulkowski's best-ranked pattern: a rise of 90% or more in under two months,
+then a short consolidation, then a breakout above it. On 4H crypto (threshold 25% over 40 bars, a 3–15
+bar consolidation with range under a quarter of the pole): 105 events, 51.4% right, **−0.14R** [−0.39,
++0.12] against the matched bar. On daily bars with the 90% threshold there were eight. Negative where the
+encyclopedia says it is the best, which is what a top-ranked pattern with no control looks like out of
+sample.
+
+## Streaks
+
+Three white soldiers and three black crows, from Nison, generalized: three, four or five consecutive
+bars of the same colour with bodies at least the ten-bar average, traded *with* the streak.
+
+| 4H | n | right at 72h | vs base | excess R |
+|---|---|---|---|---|
+| 3 up | 1,841 | 52.5% | +2.4pp | +0.06 |
+| **3 down** | 1,826 | **43.2%** | **−8.0pp** (Holm 0.06) | −0.05 |
+| 4 up / down | 370 / 392 | 55.1% / 47.4% | +4.6 / −4.1 | +0.10 / −0.05 |
+| **5 up** | 80 | 61.3% [48.7, 73.1] | +10.2 | **+0.74R** [+0.16, +1.27] |
+| 5 down | 83 | 42.2% | −9.4 | +0.30 |
+
+There is a shape here. Up-streaks continue and the continuation grows with length. Down-streaks *reverse*
+in direction — three strong down bars are followed by an up move 57% of the time, the closest any cell in
+the whole project came to the Holm bar on a reversal claim — and yet the five-bar down-streak trade still
+earns +0.30R, because when it does continue, it continues far. Both five-bar cells are on the lead list
+and both are 80 events. Note also that this sits beside, and in apparent tension with, two earlier
+findings: four consecutive up bars lean *down* 54% over the next four hours (Chapter 7), and the project's
+"chase into an extended trend" guard was built on pullback entries being negative after a run. Different
+horizons and different definitions; the tension is a thing to resolve on new data, not a result in either
+direction.
+
+## What this chapter adds to the pattern verdict
+
+The modern, tested, baseline-corrected practitioners fare no better than the classics on this market:
+Grimes' template at zero, Raschke's Anti at zero, Bulkowski's best pattern negative. The two things with
+life in them — a resting bid inside a strong bar, and the continuation of a long streak of strong bars —
+are both momentum-of-the-bar phenomena with no chart shape required, and both are too rare to be
+established on six years.
+# Chapter 16 — Oscillators and the rest
+
+Wilder's RSI (1978), Lane's stochastics, Appel's MACD, Lambert's CCI, Williams' %R, the money-flow index,
+on-balance volume, the directional movement system, the parabolic SAR, Ichimoku, Bollinger Bands. Murphy's
+chapter 10 and Kaufman's chapter 9 catalogue them; every charting package ships them. They are all
+transforms of the same price and volume windows, and this chapter is the record of the batteries that
+tested them as *entries* — a crossover, a threshold, a flip — against the momentum-matched control.
+
+## The shipped signals
+
+The trading system this book comes from used two direction signals in production: multi-timeframe trend
+alignment ("bias") and the daily stochastic crossover, in union. They were chosen from a twelve-signal
+sweep on *total return captured*, which the union won by firing more often — not by being more accurate.
+Per-bar accuracy for every signal in the sweep was at chance (Chapter 4). In the 46-state search both
+shipped signals were included as controls and landed where expected: within three points of 50%. The
+system kept them as a way of choosing *when to look*, not as a forecast.
+
+## The RSI family
+
+The CryptoCred battery took the RSI rules as a practitioner states them, on 24 coins, against an equally
+strong bar with a 3R target:
+
+| rule | result |
+|---|---|
+| RSI crossing back from 30 / 70 (the textbook reversal) | at chance; the 70-short NOT SUPPORTED |
+| RSI 50 held for three bars (trend confirmation), long | **+0.057R**, positive in 13 of 13 half-years, p 0.070 — the one lead |
+| RSI failure swings | at chance |
+| trendlines drawn on the RSI itself | at chance |
+| RSI divergence, regular and hidden | rejected as a direction primitive (−0.006R on stocks); the system removed divergence from its kill conditions |
+
+The battery's Holm minimum was 1.000; RSI-50-held and the Ichimoku TK cross (+0.108R, p 0.055) were the
+only two of 24 entry signals to lean at all.
+
+## The leftovers battery
+
+Everything else in Murphy's and Kaufman's indicator chapters that had not been run, in one battery:
+243,373 events on 4H bars.
+
+| entry | n | right at 72h | excess R vs matched bar |
+|---|---|---|---|
+| +DI/−DI cross with ADX > 20, long / short | 4,591 / 4,502 | 49.5% / 48.3% | +0.01 / −0.05 |
+| Parabolic SAR flip, up / down | 11,331 / 11,326 | 49.9% / 49.8% | +0.03 / −0.01 |
+| SuperTrend (10, 3) flip, up / down | 2,985 / 2,986 | 48.4% / 50.8% | +0.01 / +0.07 |
+| Donchian 20 break, up / down | 14,044 / 10,863 | 50.9% / 47.7% | 0.00 / +0.01 |
+| Donchian 55 break, up / down | 7,906 / 5,362 | 51.8% / 46.5% | −0.01 / −0.03 |
+| CCI crossing +100 / −100 (momentum) | 12,701 / 12,544 | 48.8% / 49.8% | +0.02 / +0.05 |
+| CCI back inside ±100 (fade) | 12,549 / 12,704 | 50.6% / 51.1% | +0.01 / −0.02 |
+| Williams %R back through −80 / −20 | 17,717 / 18,918 | 50.3% / 50.7% | −0.01 / −0.03 |
+| MFI back through 20 / 80 | 3,339 / 3,391 | 51.9% / 49.4% | 0.00 / **−0.08** (not supported) |
+| OBV crossing its 20-bar average, up / down | 18,920 / 18,918 | 48.9% / 51.0% | +0.01 / +0.02 |
+| inside-bar breakout, up / down | 13,395 / 12,219 | 48.7% / 48.9% | −0.01 / −0.02 |
+
+Every hit rate between 46.5% and 52.7%; Reality Check across the 26 cells p = 0.59; the one "not supported"
+is a cell that loses. The Donchian-55 downside break leaning to *reversal* (46.5%) is the only
+direction lean worth a line, and it is Holm 0.62.
+
+## Bollinger Bands
+
+The one indicator result with a clear sign, from earlier in the project: fading a touch of the outer band
+(buying at the lower band, selling at the upper) **loses −0.052R** per trade. Band extremes are
+continuation, not reversal, which is why the production prompt tells the model not to short an upper-band
+touch. The squeeze (narrow bands) predicts a large move — and Chapter 24 shows it predicts a large move
+in *either* direction equally, which is what a volatility measure does.
+
+## Ichimoku
+
+The TK cross (Tenkan over Kijun with price above the cloud) is the strongest lead in the indicator family
+at +0.108R on the long side, p 0.055 before correction and 1.0 after. The Kumo breakout is at zero.
+
+## Exhaustion
+
+An early user request: gate entries on momentum exhaustion. On crypto, exhaustion was uncorrelated or
+*positively* correlated with the subsequent move's size — fading exhaustion loses. No gate shipped.
+
+## What an oscillator is
+
+A bounded function of the last N bars of price. On a market where the next bar is a coin flip, a function
+of the last N bars is a function of noise with respect to the next one, and that is what 26 batteries say.
+The two leads — RSI holding above 50, and the Ichimoku TK cross — are both *trend-confirmation* rules
+rather than reversal rules, both under 0.11R, both uncorrected-significant only. They are consistent
+with the one thing about trends that this book did find (Chapter 5): being in one is weakly good and
+calling the next bar from it is not possible.
+# Chapter 17 — Trend-following as a holding system
+
+The academic literature on technical analysis has one result that keeps reproducing: moving-average and
+breakout rules, judged as *holding systems* over years, beat buy-and-hold on risk-adjusted terms, mostly
+by missing the long declines. Brock, Lakonishok and LeBaron found it on the Dow in 1992; Gerritsen and
+colleagues found it on Bitcoin to 2019; Detzel and colleagues found that simple price-versus-average
+rules predicted Bitcoin's daily returns through 2018. Sullivan, Timmermann and White showed in 1999 what
+happens when you correct for picking the best rule. This chapter runs the whole universe on 2020–2025
+crypto, with the correction.
+
+## The universe
+
+Thirty-three rules per asset, declared in full before the run: price above a simple moving average of 5,
+10, 20, 50, 100 or 200 days (Detzel's hold-or-cash set); eleven moving-average crossovers (the BLL
+variable set — 1/50, 1/150, 5/150, 1/200, 2/200, 5/200 — plus 5/20, 4/18, 10/50, 20/100 and the golden
+cross 50/200); two crossovers with a 1% band; six trading-range breakouts (long above the N-day high, flat
+below the N-day low, N = 20, 50, 55, 100, 150, 200 — the BLL and Turtle rules); four percentage filters;
+Kaufman's adaptive moving average; two rules gated by Kaufman's efficiency ratio (his measure of noise);
+and the project's own 200-day-EMA-plus-slope regime rule as a benchmark. Long or cash on spot, a signal
+on today's close acted on at tomorrow's close, 0.0855% per switch. Bitcoin, Ether, Solana, XRP and an
+equal-weight basket of 24 coins. White's Reality Check across the 33: a stationary bootstrap of the daily
+excess returns, statistic the best rule's mean excess over buy-and-hold.
+
+## The result the literature predicts
+
+| | buy-and-hold Sharpe / max drawdown | rules beating B&H on Sharpe | with a smaller drawdown | best rule | best Sharpe / drawdown |
+|---|---|---|---|---|---|
+| BTC | 0.66 / −77% | **28 of 33** | **33 of 33** | 50-day with 1% band | 1.17 / −59% |
+| ETH | 0.62 / −79% | 19 | 33 | 20-day breakout | 0.95 / −59% |
+| SOL | 0.60 / −96% | 25 | 33 | 50-day gated by noise | 1.48 / −42% |
+| XRP | 0.35 / −83% | 10 | 21 | 50-day gated by noise | 0.89 / −49% |
+| basket of 24 | 0.26 / −87% | 27 | 29 | 50-day gated by noise | 1.27 / −44% |
+
+Every paper's claim is in that table. Most rules beat buy-and-hold on Sharpe. Every rule has a smaller
+drawdown on three of the four coins, because a 50-day rule was flat for 2022. On Bitcoin the best rule
+turned a −77% drawdown into −59% at a *higher* return (63.9% a year against 51.8%). A trend-following
+book would print this and stop.
+
+## The result the correction gives
+
+| | Reality Check p across the 33 rules |
+|---|---|
+| BTC | **0.72** |
+| ETH | 0.82 |
+| SOL | 0.66 |
+| XRP | 0.78 |
+| basket | 0.43 |
+
+On one six-year price path, the best of 33 correlated rules is what the best of 33 looks like by luck.
+Nothing survives. Hudson and Urquhart's 2021 finding — "no predictability for Bitcoin out of sample" —
+is this statement in a different vocabulary. The pre-declared verdict is *not supported* on all four
+coins and inconclusive on the basket, and the holdout was not opened.
+
+Two honest caveats cut in opposite directions. The drawdown reduction is nearly mechanical: a rule that
+is flat part of the time can hardly have a larger drawdown than one that is never flat, so "all 33 have a
+smaller drawdown" is weaker evidence than it sounds. And the Reality Check with 33 highly correlated rules
+on six years is conservative; a real but modest edge would fail it. Both are reasons the verdict is a
+statement about what six years can establish, not about what is true in the limit.
+
+## The named rules
+
+| Sharpe (Δ vs buy-and-hold), max drawdown | BTC | ETH | SOL | XRP | basket |
+|---|---|---|---|---|---|
+| price above the 50-day | 1.09 (+0.43) −60% | 0.76 (+0.15) −57% | 1.08 (+0.49) −71% | 0.31 (−0.04) −72% | 0.80 (+0.55) −69% |
+| **the 50-day, only when the noise ratio is high** | 0.99 (+0.33) −44% | 0.57 (−0.05) −49% | **1.48 (+0.88) −42%** | **0.89 (+0.54) −49%** | **1.27 (+1.01) −44%** |
+| the golden cross, 50/200 | 0.66 (0.00) −56% | 0.56 (−0.05) −65% | 0.45 (−0.15) −77% | 0.05 (−0.30) −92% | 0.14 (−0.12) −88% |
+| price above the 200-day | 0.77 (+0.11) −55% | 0.81 (+0.19) −60% | 0.64 (+0.04) −71% | **−0.02 (−0.37) −94%** | 0.47 (+0.21) −66% |
+| 55-day breakout (Turtle) | 0.88 (+0.22) −48% | 0.68 (+0.07) −68% | 0.78 (+0.18) −80% | 0.35 (0.00) −79% | 0.29 (+0.03) −84% |
+| the 200-day EMA + slope regime rule | 0.62 (−0.04) −56% | 0.57 (−0.05) −63% | 1.08 (+0.48) −60% | 0.04 (−0.31) −89% | 0.35 (+0.10) −67% |
+
+The golden cross is the worst named rule on every asset, at or below buy-and-hold. The 200-day rule on XRP
+has a *negative* return over six years with a 94% drawdown: on a coin that spends years below its 200-day
+average and rallies through it in weeks, the slow rules buy every top. A long/short version of the best
+rule, gross of funding, is below the long/cash version on every coin before funding is even charged.
+
+## Kaufman's noise gate
+
+The one consistent thing in the table: Perry Kaufman's efficiency ratio — the net move over ten days
+divided by the sum of the ten daily moves, a measure of how much of the path was noise — used to switch
+the 50-day rule off when the ratio is below its trailing-year median. It is the top rule on Solana, XRP
+and the basket, at half the volatility (39–57% against 85–119%) and the smallest drawdowns in the table,
+by being in the market about 40% of the time. It is one rule of 33 under a correction that says the best
+of 33 proves nothing, and the three assets it tops are not independent paths. It is the only lead this
+test produced and it is on the list in Chapter 28.
+
+## What the chapter settles
+
+Trend-following holding rules reduce drawdowns on crypto and the papers were right to say so. Whether any
+rule's return advantage is real cannot be established on six years of one market, and the universe-wide
+test says no. The golden cross is the worst of the family. And none of it bears on the user's actual
+question, because these rules are long when the trailing return is positive — a statement about variance
+and persistence, not a forecast of direction, and Chapter 5 already said that the two are different
+things.
+# Chapter 18 — Volume
+
+"Volume confirms the trend." Dow said it, Wyckoff built a method on it, Murphy's chapter 7 restates it,
+and every breakout tutorial says to wait for volume. Volume is also the one input in the canon that is
+not a transform of price, so if anything in the books carries independent information it should be this.
+
+## Confirmation
+
+The project's swing-high breakout — a 4H close at least half an ATR above the 20-bar high — split by
+whether the breakout bar's volume was at least 1.5 times its 20-bar average, through the trade simulator
+against the matched bar:
+
+| swing breakout | with volume ≥ 1.5× | without | difference |
+|---|---|---|---|
+| upward | +0.14R (n 4,519) | +0.08R (n 1,299) | **+0.06R** [−0.06, +0.18] |
+| downward | +0.08R (n 3,662) | +0.08R (n 668) | **0.00R** [−0.17, +0.18] |
+
+Dow's rule leans the right way on upside breaks by six hundredths of a unit of risk with an interval that
+spans zero, and does nothing at all on downside breaks. Not nothing, not something.
+
+## Volume as a level property
+
+Two of the nine level-ranking metrics in Chapter 8 were volume: the volume on the bar that formed a
+swing, and the volume traded at the level's price (the volume-profile node). Neither predicted whether
+the level would hold, within ±1–2 points, non-monotone, inconsistent in sign across coins and stocks. The
+"high-volume node is strong support" thesis has no support. The point of control — the single
+highest-volume price of the session — is the one level in the whole family that held +1.4 points above a
+random price in every half-year (Chapter 10), and it is a point and a half.
+
+## On-balance volume and the volume-spread school
+
+OBV crossing its 20-bar average: 48.9% and 51.0% right, +0.01 and +0.02R. The volume-spread "effort
+without result" bar — volume at least twice its average on a bar whose range is half its average, read as
+a sign the move is failing and faded — was too rare at those thresholds to judge on 4H bars. The
+money-flow index, which weights RSI by volume, was the one indicator in the leftovers battery with a
+cell that *loses*: a short on MFI falling back through 80 is −0.08R, not supported.
+
+## Where volume's information actually is
+
+Two results from outside the technical canon explain why the volume rules are flat. Large-trade "whale"
+prints (futures trades over $100,000, two years, five coins) were genuinely informative on their own —
+AUC 0.57 against a target of a 1.5-ATR move — and added nothing to a model that already had volume ratio,
+ATR percentile, ADX and the derivatives features. Daily liquidation totals were the same: real, and
+redundant; the model spent 4.6% of its tree splits on them, more than on the entire derivatives group,
+and gained nothing. Volume, whale prints, liquidations, volatility and range are five views of one
+quantity — activity — and activity predicts the *size* of what comes next, which is Chapter 24, and
+nothing about its direction, which is this chapter.
+
+## The honest reading of "volume confirms"
+
+Volume confirms that a move is happening. On a market where the size of moves is predictable and the
+direction is not, confirmation that a move is under way is useful for exactly one thing — knowing that the
+next few bars will be large — and that information is already in the bar's own range. As a direction
+rule, "wait for volume" adds six hundredths of a unit of risk on one side and nothing on the other.
+# Chapter 19 — "Alts follow BTC"
+
+Dow's first principle for the averages was confirmation: the industrials and the rails must agree. The
+crypto version is said weekly: Bitcoin moves first and the alts follow with a lag, so a Bitcoin move is a
+signal to buy the alts that haven't moved yet. It is a directly tradeable claim and it had never been
+measured here.
+
+## The correlation table
+
+Hourly log returns, Bitcoin and 23 alts, 2020 through 2025, standardized within each coin-month so that
+volatility regimes do not drive the pooled number. The forward correlation is between the alt's return
+at hour *t + k* and Bitcoin's at hour *t*; the shuffled control permutes Bitcoin's returns within each
+week, which keeps weekly volatility and destroys timing.
+
+| lag k (hours) | corr(alt at t+k, BTC at t) | 95% interval | liquid half | illiquid half | reverse: corr(BTC at t+k, alt at t) | shuffled |
+|---|---|---|---|---|---|---|
+| 0 | **+0.679** | [0.642, 0.719] | 0.699 | 0.657 | 0.679 | 0.003 |
+| 1 | **−0.019** | [−0.029, −0.009] | −0.022 | −0.016 | −0.001 | 0.004 |
+| 2 | −0.013 | [−0.022, −0.004] | −0.013 | −0.013 | −0.006 | 0.000 |
+| 3 | −0.010 | [−0.018, −0.003] | | | | |
+| 6 / 12 | +0.003 / −0.003 | | | | | |
+| 24 | −0.031 | [−0.040, −0.022] | −0.030 | −0.032 | −0.018 | 0.003 |
+
+Two thirds of an alt's hourly variance is Bitcoin's hour. The next hour is very slightly *anti*-correlated:
+−0.019, interval clear of zero, and no single alt is positive at lag one (the highest is UNI at −0.004). The
+illiquid half, where a lag would most plausibly hide, is no different. The lag-24 value is a daily-cycle
+anti-correlation with an R² of a tenth of a percent.
+
+## The catch-up trade
+
+The folklore's trade: after a big Bitcoin hour, buy (or sell) the alt in Bitcoin's direction. Event:
+Bitcoin's hourly return at least two standard deviations (2,784 development hours). Two versions — all
+such hours, and the "laggard" version where the alt's own same-hour move was under half its own sigma,
+i.e. it "hasn't moved yet". Compared with the base rate and with a matched control: hours with a *small*
+Bitcoin move (a quarter to one sigma) and the same alt own-move.
+
+| after a BTC 2σ hour, alt goes BTC's way | n | 1h | 4h | 24h |
+|---|---|---|---|---|
+| all shocks | 57,679 | **45.3%** [44.0, 46.6] | 46.8% | 47.4% |
+| vs base rate | | −4.2pp (Holm 0.000) | −2.9pp | −2.5pp |
+| vs matched small-move hours | | +0.6pp [−0.7, +1.9] | +0.2pp | −1.3pp |
+| laggard only ("hasn't moved yet") | 6,123 | 47.0% | 48.1% | 45.7% |
+| net return in BTC's direction, after fees | | −0.19% | −0.26% | −0.37% |
+
+The alt goes *against* Bitcoin's shock 53–55% of the time over the next day — and so does an alt after a
+*small* Bitcoin move once its own move is matched (+0.6 points, interval across zero). The reversal is the
+alt's own hourly mean reversion, not a Bitcoin effect. The laggard filter, the version a trader would
+actually use, is no better. The reverse — an alt-index shock predicting Bitcoin — is 45–47% at every
+horizon. Net of fees, everything is negative. Not supported, and in the opposite direction from the
+folklore.
+
+## Breadth, dominance and the venue premia
+
+The cross-sectional cousins of the same claim, 118 state-by-horizon cells, none past 55%:
+
+| state | → | probability of up | vs base |
+|---|---|---|---|
+| fewest alts above their 50-day average (bottom quintile, 490 days) | BTC next day / 3 days / week | 55.5% [51.8, 59.3] / 57.3% / 56.9% | +4 to +5pp |
+| same | alt index next day / 3d / week | 58.2% / 59.8% [53.9, 65.6] / 58.8% | +4 to +7pp |
+| most alts fell today (bottom quintile) / most rose | BTC next day | 57.3% / **44.8%** | +6.3 / −6.3pp |
+| ETH/BTC falling over 20 days / rising | alt index next week | 56.9% / 48.8% | +4.7 / −6.0pp |
+| Coinbase premium, top decile of its 30-day z-score / bottom | BTC next 24h | 55.0% / 50.0% | +2.4 / −2.5pp |
+| Kimchi premium, top / bottom decile (2024-06 → 2025-12 only) | BTC next 4h | 54.0% / 48.1% | +3.0 / −3.1pp |
+| breadth thrust (under 30% to over 50% above the 50-day within 10 days), 34 events | alt index next week | 53%; mean −0.9%, median +0.9% | reported only |
+
+Breadth at a day to a week is a mean-reversion descriptor: when few alts are above their average, or
+most fell today, tomorrow leans up by four to seven points — the same own-move reversal, seen
+cross-sectionally — and nothing reaches 55% or clears the fee as a mean. The venue premia (Coinbase over
+Binance averaged +2.9 basis points over 52,000 hours; the Korean premium +0.04% in the nineteen months
+a Korean USDT market has existed) carry two to three points at their extremes, monotone across deciles,
+under the fee.
+
+## What the chapter establishes
+
+Alts and Bitcoin move together in the same hour. They do not move in sequence. The thing that looks like
+a lag on a chart — the alt "catching up" over the following day — is the alt reverting its own excess
+move, and it happens after small Bitcoin moves as much as after large ones. Dow's confirmation principle
+is a statement about contemporaneous co-movement, and that part is true at a correlation of 0.68.
+# Chapter 20 — Calendar
+
+Options expire on the last Friday of the month. Futures expire. Months end. New York closes for holidays.
+Each has a folklore: price "pins" to the strike with most open interest into expiry, the day after is
+volatile, the first of the month brings inflows. Six years of data give 72 months, which is enough to
+measure a size effect of 20% and a direction effect of five points, and not enough for a monthly
+seasonality (six observations of "October").
+
+## Expiry and the pin
+
+| event, Bitcoin, vs the same weekday on other weeks | |return| ratio [interval] | P(up) [interval] / base |
+|---|---|---|
+| expiry Friday (Deribit 08:00 and CME, 72 of them) | 0.88 [0.68, 1.12] | 0.43 [0.32, 0.54] / 0.53 |
+| quarterly expiry (24) | 0.86 [0.50, 1.30] | 0.42 / 0.53 |
+| **the Thursday before expiry (the "pin")** | **0.73 [0.56, 0.92]** | 0.58 [0.47, 0.69] / 0.42 |
+| the 24 hours from the Deribit expiry hour | 0.93 [0.68, 1.20]; the 24h before 0.83 [0.59, 1.16] | 0.56 [0.44, 0.67] |
+| the 24 hours from the CME expiry hour | 1.00 [0.76, 1.29]; the 24h before 1.00 | 0.57 [0.46, 0.68] |
+
+Ether is the same shape (expiry day 0.81, the day before 0.74 [0.56, 0.94]). Expiry day itself and the
+hours after it are ordinary. The day before is about a quarter quieter than other Thursdays on both coins
+with intervals clear of 1 — a pin-like calm — and under the pre-declared bar of a 20% shift with the
+interval clear of it. Nothing directional: every P(up) interval includes 50%.
+
+## Holidays and the turn of the month
+
+| | |return| ratio | direction |
+|---|---|---|
+| NYSE holiday falling on a weekday (58), BTC / ETH | **0.74 [0.56, 0.94] / 0.77 [0.58, 0.98]** | 0.52 / 0.55, at chance |
+| turn of month (last day + first two), 24 coins pooled, 4,565 coin-days | 0.93 [0.84, 1.02] | 0.50 [0.45, 0.55]; mean +0.46% vs +0.17% (difference +0.30 [−0.26, +0.86]) |
+| the last calendar day | | P(up) 0.43 |
+| **the first day of the month** | | **P(up) 0.57, mean +0.93%** |
+| the second | | 0.50 |
+
+Crypto is a quarter quieter when New York is closed, which is a fact about where the volume comes from.
+The turn of the month is not significant pooled, but hides a flip: the last day of the month is up 43% of
+the time and the first day 57% across 24 coins, a month-boundary reversal with a mean of nearly a percent
+on day one. Seventy-two clusters; under the bar; on the forward-look list.
+
+## The weekday effect that manufactures findings
+
+Day of week was tested as a direction state in Chapter 7 and sat within three points of 50%. But as a
+*size* state it is enormous, and it is the trap behind most crypto event studies. The probability of a
+1.5-ATR move in 24 hours on Bitcoin runs 57.9% on Monday, 34.8% on Friday, 24.6% on Saturday and 59.1% on
+Sunday — a 34-point swing across the week. Fed releases, earnings, regulatory news and every other
+calendar cluster on weekdays, and a conservative end-of-day timestamp pushes the measurement window onto
+Friday or Saturday. The project's first look at Fed catalysts said they *suppressed* volatility by 10.8
+points with a z-score of ten; stratified by weekday the effect was −0.6 points. Chapter 21 has the rest.
+Any event study on a 24-hour market must stratify by day of week before believing anything.
+
+## What the chapter settles
+
+The calendar moves the *size* of the day's range — quieter before expiry, quieter on US holidays, wildly
+different by weekday — and nothing about its direction. The folklore's pin exists as a calm the day before,
+not as a magnet on the day; expiry's aftermath is unremarkable; and the first of the month is the one
+calendar cell with a directional lean worth a forward look.
 # Chapter 21 — News and the Fed
 
 "Interest rate decisions must have a huge impact." They do, and the chapter is about why that is not a

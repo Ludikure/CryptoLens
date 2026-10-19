@@ -646,7 +646,7 @@ Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-arch
 ### 2026-10-18g — A book draft from the vault: *Nothing on the Chart*
 
 User: *"I think it would be useful to publish a book that demystifies all those myths"*, then *"I bet you can
-write it up in a day."* First complete draft in `docs/book/` (28 chapters + 4 appendices, ~32,000 words,
+write it up in a day."* First complete draft in `docs/book/` (28 chapters + 4 appendices, ~27,600 words,
 `MANUSCRIPT.md` is the concatenation): Part I the method (controls, pre-registration, the six failure modes),
 Parts II–VI the myths with their numbers (direction, levels, lines, gaps, liquidations, candlesticks,
 patterns, oscillators, trend systems, volume, lead-lag, calendar, news, flows, cycle indicators), Part VII
