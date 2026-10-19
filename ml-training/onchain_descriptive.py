@@ -1,17 +1,26 @@
 #!/usr/bin/env python3
-"""G10 - hash ribbons and MVRV, descriptive only (Coin Metrics community data). Pre-declared in
-docs/research/canon-remainder.md (ba10911)."""
+"""G10 - hash ribbons and MVRV, descriptive only. Pre-declared in docs/research/canon-remainder.md (ba10911).
+
+  --source cm   Coin Metrics community data (flow_data/ext/cm_btc_daily.csv; CC BY-NC 4.0 - the original run)
+  --source own  our own series from public chain data (flow_data/ext/chain/own_btc_daily.csv, built by
+                onchain_own_series.py: mempool.space hash rate, Bitstamp prices, realized cap from BigQuery's public
+                bitcoin dataset) - the one the book uses
+"""
+import sys
 import numpy as np
 import pandas as pd
 
-d = pd.read_csv('flow_data/ext/cm_btc_daily.csv'); d['time'] = pd.to_datetime(d.time, utc=True).dt.tz_localize(None)
+SRC = sys.argv[sys.argv.index('--source') + 1] if '--source' in sys.argv else 'own'
+d = pd.read_csv({'cm': 'flow_data/ext/cm_btc_daily.csv', 'own': 'flow_data/ext/chain/own_btc_daily.csv'}[SRC])
+d['time'] = pd.to_datetime(d.time, utc=True).dt.tz_localize(None)
+for c in ('HashRate', 'CapMVRVCur', 'PriceUSD'): d[c] = pd.to_numeric(d[c], errors='coerce')
 d = d.dropna(subset=['PriceUSD']).reset_index(drop=True)
 d['hr30'] = d.HashRate.rolling(30).mean(); d['hr60'] = d.HashRate.rolling(60).mean()
 below = d.hr30 < d.hr60
 d['ribbon_buy'] = (~below) & below.shift(1).fillna(False) & (below.rolling(60).sum() >= 5)   # 30D recrosses above 60D after a capitulation of >= 5 days
 for k in (30, 90, 180, 365):
     d[f'f{k}'] = (d.PriceUSD.shift(-k) / d.PriceUSD - 1) * 100
-print('G10 - ON-CHAIN CYCLE INDICATORS (descriptive; counted, not judged). Coin Metrics community daily, BTC')
+print(f"G10 - ON-CHAIN CYCLE INDICATORS (descriptive; counted, not judged). BTC daily, source = {SRC} ({'Coin Metrics community' if SRC == 'cm' else 'own series from public chain data'})")
 print(f"  data {d.time.min().date()} -> {d.time.max().date()}, {len(d):,} days")
 sig = d[d.ribbon_buy & (d.time >= '2017-01-01')]
 print(f"\n  HASH RIBBONS buy (30D hash-rate SMA recrosses above 60D after >= 5 days below): {len(sig)} signals since 2017")
