@@ -373,6 +373,38 @@ is the one positive result and it is on 1992–96 S&P daily data.
 
 **Net effect on the queue:** no new family; G5 fully specified; one claim folded into G1.
 
+## Kaufman, *Trading Systems and Methods*, 6th ed. (2019) — contents read from the publisher preview, 2026-10-18
+
+The systems encyclopedia: 24 chapters, ~1,100 pages, every indicator and system in the field with
+code. Chapters 1–21 read from the contents pages (pp. vii–xii); 22–24 (practical considerations, risk
+control, diversification and allocation) are omitted from the preview and known.
+
+| ch. | content | vault status |
+|---|---|---|
+| 1–2 | trading styles, random walk, **measuring noise** (his efficiency ratio), probability, supply/demand | noise is his organising idea: trend systems work where noise is low. Crypto noise is high and every per-bar trend test here is at chance; **the efficiency ratio as a FILTER on G3's trend systems is the one Kaufman-specific variant worth carrying** |
+| 3–4 | Dow charting, formations, trendlines, one-day patterns, continuation patterns, accumulation/distribution, episodic patterns, price objectives, candlestick strategies; Dunnigan thrust, Nofri congestion-phase (fade N consecutive closes), outside/inside days, **pivot points**, action/reaction, channel breakout, moving channels, CCI, Wyckoff, complex patterns, **computer recognition of chart patterns** | lines, levels, breakouts TESTED; Nofri = the streak state (four up bars → down 54%); inside-day break → G5; pivots, CCI → G8; pattern recognition → G4 (LMW) |
+| 5 | swing trading, point-and-figure, **the N-day breakout** | → G3 (Donchian / TRB as systems); swing filters = the swing-structure tests at chance |
+| 6 | regression: linear regression slope and channels, ARIMA, measuring market strength | regression channels lose to horizontal ([[level-trend-channels]]); slope-as-trend = trend regime, at chance per bar |
+| 7–8 | MA family (median, geometric, accumulative, exponential smoothing, lags and leads); trend systems: why they work, bands and channels, calculation period, **comparison of single-trend systems**, two-trendline techniques, three trends, MA sequences, early exits, projected crossovers | 50/200 TESTED; the system family → **G3** (run as holding systems with a snooping correction); his own comparative studies are the external prior: trend systems earn their keep over years by missing the long declines |
+| 9 | momentum, volume-weighted momentum, divergence index, oscillators, double-smoothed momentum (TRIX/TSI), velocity/acceleration, hybrid momentum, momentum divergence | RSI/Stoch/MACD TESTED; the rest are re-encodings → G8; divergence partially tested |
+| 10 | seasonality: seasonal index methods, weather, "seasonality never disappears", stock-market seasonality | month-of-year untestable on 6 years; G7 covers the calendar effects with real n |
+| 11 | cycles: Fourier / maximum entropy, short-cycle indicator, phasing | spectral check → G8, low; literature finds none |
+| 12 | volume, OI, breadth: 24-hour trading, volume indicators (OBV, A/D, Chaikin, MFI, VWMA…), breadth indicators, an integrated probability model, intraday volume patterns, filtering low volume, Market Facilitation Index | volume indicators → G8; breadth → G9; the OI rules TESTED (rule 1 inverted on perps); the intraday volume U-shape is descriptive |
+| 13 | spreads and arbitrage: carrying charges, **the carry trade**, implied vs historic volatility, intermarket spreads | **the carry trade is the vault's one survivor** ([[funding-carry]], ~8% net covered); implied-vs-realised vol: selling volatility tested and failed on a mis-specified criterion ([[five-hypotheses]] H5) — the variance-risk-premium measurement itself is still open (map, sentiment row) |
+| 14 | behavioural: measuring the news, event trading, COT, contrary opinion, Fibonacci, Elliott, Gann, astrology | news TESTED (clean null); FOMC TESTED (contemporaneous); contrary opinion = Fear & Greed, at chance; the rest artifact / not operationalizable |
+| 15 | short-term patterns: projecting daily highs/lows, time of day, opening gaps, weekday / weekend / reversal patterns, computer pattern recognition, AI methods | sessions and weekday TESTED; projected H/L → G8; gaps → G1; reversal days → G5 |
+| 16 | day trading: costs, slippage and liquidity, intraday breakout systems, HFT, intraday volume, price shocks | the fee-in-R rule ([[intraday-geometry-grid]]); the paper trader measures the slippage |
+| 17 | adaptive techniques: **KAMA**, VIDYA, adaptive momentum, adaptive intraday breakout | adaptive MAs = MA variants whose speed follows noise → fold into G3 with the efficiency-ratio filter; prior ≈ the plain MA's |
+| 18 | price distribution systems: distribution shape anticipating moves, Market Profile, inventory models | shape → size: the vault's volatility-clustering result ([[rally-precursors]]); POC TESTED |
+| 19 | multiple time frames: Elder's triple screen, Krausz, Pring's KST | MTF alignment is the app's core, at chance per bar; KST → G8 |
+| 20 | advanced: volatility, price-volatility relationship, trading volatility, liquidity, **trends and noise**, interest-rate carry, fuzzy logic, expert systems, game theory, **fractals, chaos, entropy (Hurst)**, genetic algorithms, neural nets, ML, hedge-fund replication | squeeze → size TESTED; ML is the shipped model; **a Hurst exponent / variance-ratio table per horizon would put one number on "size predictable, side not" — descriptive, one script → G8** |
+| 21 | system testing: expectations, data, integrity, parameters, "too large to test everything", costs, valid results, retesting, **profiting from the worst results**, testing across markets, price shocks, optimisation, robustness | [[edge-methodology]]; both sides are always tested (his inverse rules) |
+| 22–24 | execution, risk control (stops, sizing, Kelly, drawdown), diversification and allocation | TESTED: stops/targets/sizing; multi-asset trend portfolio FAIL ([[untested-four]] T1); rotation ties random ([[regime-rotation]]); a random allocation beat the mechanism portfolio ([[mechanism-portfolio]]) |
+
+**Net effect on the queue:** no new family. Three refinements: the efficiency-ratio (noise) filter and
+the adaptive MAs join G3 as variants; a Hurst / variance-ratio descriptive table joins G8; the
+variance-risk-premium measurement is noted as still open behind the failed H5.
+
 ## The one-line answer
 
 The canon's bar-level rules are tested here in every family that can be stated objectively, and
