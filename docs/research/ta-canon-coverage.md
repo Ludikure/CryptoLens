@@ -290,6 +290,32 @@ pullback and "busted pattern" statistics on US stocks, 1991–2019. Mapped to th
 
 Net effect on the queue: no new family; G4 is now specified well enough to pre-declare.
 
+## Grimes, *The Art and Science of Technical Analysis* (2012) — contents read from the publisher preview, 2026-10-18
+
+The one canonical author who tests his own patterns against a baseline (random entry at the same
+time, "excess return"), which is this vault's method. His book is organised around four trades, not
+seventy-six patterns.
+
+| part / chapter | content | vault status |
+|---|---|---|
+| 1 The Trader's Edge | defining and finding an edge; **the two forces: momentum vs mean reversion**; price action and market structure; indicators as derivatives of price | the two-forces claim is the vault's central finding seen from his side: SIZE is predictable, side is not; big single bars revert slightly (3-ATR bar → down 57%, not tradeable); per-bar trend continuation at chance |
+| 2 Market Cycle and the Four Trades | Wyckoff's accumulation / markup / distribution / markdown; the four trades: trend continuation, trend termination, support/resistance holding, support/resistance failing | schematics not operationalizable; the four trades are each tested below |
+| 3 On Trends | the fundamental pattern (impulse → retracement → impulse); trend structure; **pullbacks, "the quintessential trend trading pattern"**; trend analysis | pullback ENTRIES tested (direction-dependent, both LONG arms negative in absolute R, no rule in force — decision 2026-08-26); the flip-retest limit 0 ([[cryptocred-battery]]). **The full template — impulse of N ATR to a new high, pullback to the 20 EMA with weaker momentum, entry on the lower-timeframe resumption — has not been tested as a composite object → G4** |
+| 4 On Trading Ranges | S/R; ranges as functional structures (accumulation vs distribution) | levels TESTED (no better than random); buying range lows / selling highs LOSES |
+| 5 Interfaces between trends and ranges | breakout (range → trend); trend → range; trend reversal; failure of reversal | breakouts ≈ 0 ([[channel-breakout]]); structure shifts at chance ([[edge-direction-primitive]], CDC 0) |
+| 6 Practical Trading Templates | **failure test** (spring / upthrust); pullback buying support; pullback entering a lower-TF breakout; complex pullbacks; **the Anti**; breakouts entered in the preceding base; breakouts entered on the first pullback; failed breakouts | failure test = SFP, TESTED (an equally strong bar). Base entry = buying the range low, loses. First-pullback-after-break = flip retest, 0. Failed breakout = SFP / shake-out. **The Anti (Raschke: after a momentum divergence on the 3/10 oscillator, trade the first pullback in the new direction) is untested → a composite for G4** |
+| 7 Tools for Confirmation | the moving average as "the still center" (20 EMA); **Keltner channels as emotional extremes** (2.25 ATR); the 3/10 MACD oscillator; multiple-timeframe analysis | band extremes TESTED on Bollinger (fading loses −0.052R, continuation wins); Keltner / 3-10 variants → G8; multi-timeframe alignment is the app's core, at chance per bar |
+| 8–9 Trade and Risk Management | initial stop, targets, active management (partials at 1R, trailing), portfolio, sizing | TESTED: stop width, joint stop × target, break-even / half-off immaterial, pyramiding +0.216R, trailing exits the surviving structure |
+| 10 Trade Examples | trend continuation, termination, failure-test failures, **parabolic climaxes**, the Anti, trading at S/R | climaxes = blow-off state 54.7% down + post-flush recovery lead, under the bar |
+| 11–12, appendices | psychology, process, **statistical analysis of trading results**; MA and MACD appendix | methodology; agrees with [[edge-methodology]] |
+
+**Net effect on the queue:** no new family. Two composites join G4 — the full impulse-pullback-
+resumption template and the Anti — with Grimes' own baseline (random entry at the same time, i.e. the
+momentum-matched control) as the comparison. His published excess returns for pullbacks on US stocks
+are small and positive at 5–20 days, the closest external prior the vault has for that template:
+real but modest, and the one object in these three books where the author's own numbers are
+baseline-corrected.
+
 ## The one-line answer
 
 The canon's bar-level rules are tested here in every family that can be stated objectively, and
