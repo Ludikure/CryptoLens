@@ -340,6 +340,39 @@ Reality Check and Monte Carlo permutation: not one survives the data-mining corr
 each should declare a universe-wide correction (Reality Check or SPA) alongside Holm, as G3 already
 does — Aronson's standard, and the one thing in four books the vault did not already do.
 
+## Nison, *Japanese Candlestick Charting Techniques*, 2nd ed. (2001) — contents read from the publisher preview, 2026-10-18
+
+The candlestick canon in full (pp. xiii–xvi). Three things stand out before the mapping: Nison's own
+rule is that a candle signal needs CONFIRMATION and CONTEXT (trend, support/resistance, a Western
+indicator) — Part 2 of the book is nothing else; a third of his patterns are built on **gaps
+("windows")**, which do not exist on a 24/7 spot tape; and his "windows become support and
+resistance" is the fair-value-gap claim twenty years early.
+
+| chapter | patterns | vault status |
+|---|---|---|
+| 4 Reversal patterns | hammer, hanging man (umbrella lines); engulfing; dark-cloud cover; piercing | engulfing + hammer AFTER a 3-ATR move: 0 (S11, [[cryptocred-battery]]). Unconditional and at a level: **G5** |
+| 5 Stars | morning / evening star, doji stars, shooting star, inverted hammer | star after a 3-ATR move: 0 (S11). Rest → **G5** |
+| 6 More reversals | harami, harami cross; tweezers tops/bottoms; belt-hold; upside-gap two crows; three black crows; three advancing white soldiers; three mountains / three rivers; counterattack lines; dumpling tops / frypan bottoms; tower tops/bottoms | three soldiers / crows = a 3-bar streak: the four-up-bars state leans DOWN 54% ([[conditional-direction-search]] S30); three mountains / rivers = triple tops/bottoms → G4; dumpling / tower = rounding → G4; harami, tweezers, belt-hold, counterattack → **G5**; upside-gap two crows needs a gap |
+| 7 Continuation | windows (gaps as S/R); tasuki; high- / low-price gapping plays; side-by-side white lines; rising / falling three methods; separating lines | **windows = the FVG claim → G1**; tasuki, gapping plays, side-by-side lines are gap patterns with no object on a gapless tape; three methods = a flag → G4/G5; separating lines → G5 |
+| 8 The doji | northern doji, long-legged (rickshaw man), gravestone, dragonfly, tri-star | **G5** |
+| 10–11 Convergence: clusters; candles with trend lines; **springs and upthrusts**; change of polarity | spring / upthrust = SFP, TESTED (an equally strong bar); polarity flip = flipped levels, TESTED (flat) |
+| 12–14 Candles with retracements, moving averages, oscillators (RSI, MA oscillator, Stochastics, MACD) | the "filtered candle" design — S11 is one instance; retracements and oscillator extremes TESTED separately (artifact; fading loses) |
+| 15–16 Candles with volume; measured moves: breakouts from boxes, swing targets, flags, pennants | box breakout = TRB ≈ 0; measured targets → G4; volume confirmation → G8 |
+| 17 East and West: the power of convergence | the confluence claim — untested as such ([[cryptocred-rules-map]] noted the same gap); its parts are each at chance |
+
+**What this sets for G5:** the full named set, unconditionally on daily and 4H — hammer, hanging man,
+inverted hammer, shooting star, engulfing, dark-cloud / piercing, morning / evening star (and doji
+variants), harami (and cross), tweezers, belt-hold, counterattack, three soldiers / crows, rising /
+falling three methods, separating lines, the four doji forms and tri-star — each with two arms per
+Nison's own rule: **raw**, and **in context** (after a trend leg of ≥ N ATR and within 1 ATR of a
+swing level). Both against the momentum-matched control, Holm plus a universe-wide correction
+(Aronson). Expected n: thousands per pattern across 77 coins; power is not the problem. Gap patterns
+are excluded as objects that cannot occur; their one live descendant, the window as support, is G1.
+Prior: at chance, per Marshall, Young & Rose (2006) and the vault's S11; Caginalp & Laurent (1998)
+is the one positive result and it is on 1992–96 S&P daily data.
+
+**Net effect on the queue:** no new family; G5 fully specified; one claim folded into G1.
+
 ## The one-line answer
 
 The canon's bar-level rules are tested here in every family that can be stated objectively, and
