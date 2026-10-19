@@ -258,6 +258,38 @@ reversal days (G5); the 5/20, 4-9-18 and 4-week systems (G3/G8); TD Sequential a
 (G8) — and one small management test (streak-conditioned sizing). Its one claim the vault already
 contradicts is OI rule 1: on perpetuals, aggressive OI build-up with rising price leans down, not up.
 
+## Bulkowski, *Encyclopedia of Chart Patterns*, 3rd ed. (2021) — contents read from the publisher preview, 2026-10-18
+
+76 pattern chapters (pp. xxi–xxiii), each with his frequency, failure-rate, average-move, throwback/
+pullback and "busted pattern" statistics on US stocks, 1991–2019. Mapped to the vault:
+
+| his patterns | count | vault status |
+|---|---:|---|
+| Harmonics: AB=CD, Bat, Butterfly, Crab, Gartley (bull + bear), Wolfe Wave | 12 | **untested; predicted null** — Fibonacci-ratio geometry (the location artifact of [[strategy-levels]] F5) and 5-point channel geometry (the line class that lost to its horizontal) |
+| Double tops/bottoms (Adam & Adam, Adam & Eve, Eve & Adam, Eve & Eve), Big M / Big W, Triple tops/bottoms, Three Falling Peaks / Three Rising Valleys | 14 | **G4** — equal highs/lows as liquidity (tested: a strong bar), the pattern-as-object never |
+| Head-and-shoulders tops/bottoms, simple and complex | 4 | **G4** |
+| Triangles (asc/desc/sym), Wedges (rising/falling), Broadening (tops, bottoms, right-angled ×2, wedges ×2), Diamonds ×2 | 13 | **G4**; converging/diverging lines ≈ the channel tests (break ≈ 0, slope worse than flat) |
+| Flags, High-and-Tight Flags, Pennants, Rectangles ×2, Measured Move up/down | 7 | **G4**; rectangle break = TRB ≈ 0; measured-move TARGET is a target-placement claim ([[stop-target-joint]] found farther targets monotonically better, so a fixed projection is testable against the R:R gradient) |
+| Cup with Handle (+ inverted), Rounding tops/bottoms, Scallops ×4, Bump-and-Run Reversal ×2, Cloudbanks, Diving Board, Roof ×2, Three Peaks and Domed House | 14 | **G4** for the curved/flat-top family; Bump-and-Run is a trendline-acceleration object (line class); Three Peaks and Domed House (Lindsay's 23-step model) is not operationalizable |
+| Horn tops/bottoms, Pipe tops/bottoms, V-tops/bottoms (+ extended) | 8 | spike reversals — the 3-ATR bar is the tested cousin (direction 57%, NOT tradeable); the two-bar spike never |
+| Gaps, Island Reversals | 2 | **G1** — crypto spot has no gaps; CME weekend gap and FVG are the forms |
+| Ch. 1 How to Trade Chart Patterns; Statistics Summary | — | his method: breakout entry, throwback/pullback retest, "busted" patterns (fade the failed breakout), measured targets, performance ranking — **no control group anywhere**: a pattern's "average rise" is never compared with a same-size breakout from no pattern, which is exactly the comparison that retracted the vault's +4.3pp level claim ([[level-chart-lines]]) |
+
+**What Bulkowski changes in G4's design (and nothing else):**
+1. **Use his own ranking to pick the subset.** Pre-declare his top five patterns by average move and
+   failure rate from the Statistics Summary as the test set. If his best performers do not beat a
+   same-pivot horizontal breakout on crypto, the other 71 need not be run; power is spent where he
+   says the edge is largest.
+2. **Grade three trades per pattern, not one:** the breakout; the throwback/pullback retest entry
+   (his preferred entry — the vault's "flip retest" limit scored 0 on plain levels); and the busted
+   pattern (fade the failed break — the vault's SFP scored as an equally strong bar). Each against the
+   same-pivot horizontal control that killed channels, through `_payoff`.
+3. **Keep the Adam/Eve distinction** as a labelled split (narrow vs wide tops), since it is the one
+   sub-classification he reports as changing performance; expect it to be noise here.
+4. **The harmonics stay out.** They are fib geometry; running them would re-test a known artifact.
+
+Net effect on the queue: no new family; G4 is now specified well enough to pre-declare.
+
 ## The one-line answer
 
 The canon's bar-level rules are tested here in every family that can be stated objectively, and
