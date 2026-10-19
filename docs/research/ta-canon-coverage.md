@@ -225,6 +225,39 @@ survivors across 12 coins, and Coin Metrics' free tier carries hash rate.
 **Not runnable as stated:** Elliott wave, Gann geometry, Wyckoff schematics beyond the spring,
 harmonic patterns (fib-defined: a predicted null), month-of-year and the four-year cycle (n ≤ 6).
 
+## Murphy (1999), chapter by chapter — read from the publisher preview in the user's browser, 2026-10-18
+
+The user opened the Penguin preview of *Technical Analysis of the Financial Markets*; the full
+contents (pp. vii–xix) were read page by page. Every section is mapped below. New items it adds to
+the gap list are marked **NEW**; everything else was already in the map above.
+
+| ch. | sections | status |
+|---|---|---|
+| 1 Philosophy | discounting, trends, history repeats; random walk | principles, not rules |
+| 2 Dow Theory | basic tenets, closing prices, "lines", confirmation | TESTED (regime at chance; lines = TRB ≈ 0); confirmation of averages → G2/G9 |
+| 3 Chart construction | bar/candle/P&F, log scale, volume, OI, weekly/monthly | no claims |
+| 4 Trend | three directions / classifications; S/R; trendlines; **fan principle; number three; 45° steepness**; channel line; percentage retracements; **speed resistance lines; Gann & Fibonacci fan lines**; internal trendlines; **reversal days**; price gaps | S/R, trendlines, channels, retracements TESTED (artifact / worse than flat). Fan and speed lines are fib-ratio geometry — same class as harmonics, predicted null. **NEW: key-reversal and two-day-reversal days → add to the G5 battery** (the 3-ATR bar is the only cousin tested). Gaps → G1 |
+| 5 Reversal patterns | H&S (+ volume, objective, inverse, complex), triple/double tops, saucers, spikes | G4; spikes ≈ 3-ATR bar (tested, not tradeable) |
+| 6 Continuation patterns | triangles ×3, broadening, flags/pennants, wedge, rectangle, measured move, continuation H&S, confirmation/divergence | G4; rectangle = TRB (≈ 0) |
+| 7 Volume & OI | volume confirms; **the four OI rules** (price↑ OI↑ strong, price↑ OI↓ weak, price↓ OI↑ weak, price↓ OI↓ bottoming); blowoffs / selling climaxes; COT; put/call; option OI | Volume confirmation → G8. **OI rules TESTED on perps: rule 1 leans the OTHER way** — OI surge with price up → down 55% at 4h ([[conditional-direction-search]] S11), under the tradeable bar; OI/positioning as direction REJECTED ([[flow-positioning-direction]]). Blowoff state 54.7% down; climax = post-flush recovery, INCONCLUSIVE. COT has no crypto analogue beyond top-trader positioning (tested as crowding, at chance). Put/call → untested on Deribit (map, sentiment) |
+| 8 Long-term charts | weekly/monthly reversals, inflation adjustment, not for timing | monthly extremes TESTED as levels (worse than random); [[regime-hold]] |
+| 9 Moving averages (preview omits the page) | SMA/EMA/weighted; single, **double (5/20) and triple (4-9-18) crossovers**; envelopes; Bollinger; **weekly rule (4-week Donchian)**; optimization | 50/200 TESTED today; **NEW: the 5/20 and 4-9-18 systems and the 4-week rule → G3 as holding systems, G8 as entries**; envelopes → G8 |
+| 10 Oscillators & contrary opinion (omitted page) | momentum, ROC, CCI, RSI, Stoch, %R, MACD + histogram, weekly-daily combination, Bullish Consensus | RSI/Stoch/MACD TESTED; CCI/%R/ROC → G8; contrary opinion = Fear & Greed, at chance |
+| 11 Point & figure | 3-box reversal, counts, P&F indicators | re-encoding |
+| 12 Candlesticks | basic candles, pattern analysis, **filtered candle patterns** | G5; filtering by another indicator is the S11 design (after a 3-ATR move), 0 |
+| 13 Elliott Wave | tenets, corrective waves, alternation, channeling, wave 4 support, Fibonacci ratios and **time targets** | not operationalizable; time targets → fib artifact class |
+| 14 Time cycles | dominant cycles, **left/right translation**, seasonal, January barometer, presidential, MESA | month-of-year untestable (n = 6); translation untested, low; expiry / turn-of-month → G7 |
+| 15 Computers & systems | Parabolic SAR, DMI/ADX; system pros and cons | SAR, DI cross → G8 |
+| 16 Money management & tactics | reward:risk, trending vs trading units, **what to do after success and adversity**, order types, intraday **pivot points**, Market Profile | stops/targets/pyramiding TESTED; pivots → G8; POC TESTED. **NEW: streak-conditioned sizing (cut size after losses, raise after wins) — untested; testable on the backtest's trade sequence; prior ≈ 0 (trades are near-independent at 72h)** |
+| 17 Intermarket | bonds/stocks/commodities/dollar, sector rotation, relative strength, top-down, deflation | features only; **SPX/DXY → BTC lead-lag → G2**; relative strength across coins = cross-sectional momentum, FAIL decisively ([[five-hypotheses]] H2) |
+| 18 Stock market indicators (omitted page) | A/D line and divergence, McClellan oscillator / summation, new highs–lows, up/down volume, Arms index, TRIN/TICK, fund cash, put/call | crypto breadth → G9 |
+| 19 + appendices | checklist; **DeMark TD Sequential**, Demand Index, Herrick Payoff, **STARC / Keltner**, Market Profile, system building | **NEW: TD Sequential (the 9/13 counts, a crypto-Twitter staple) → G8**; STARC/Keltner → G8; Demand Index / Herrick Payoff are volume-and-OI composites whose inputs are already features |
+
+**Net effect on the queue:** Murphy adds no new family. It adds four items to existing batteries —
+reversal days (G5); the 5/20, 4-9-18 and 4-week systems (G3/G8); TD Sequential and STARC/Keltner
+(G8) — and one small management test (streak-conditioned sizing). Its one claim the vault already
+contradicts is OI rule 1: on perpetuals, aggressive OI build-up with rising price leans down, not up.
+
 ## The one-line answer
 
 The canon's bar-level rules are tested here in every family that can be stated objectively, and
