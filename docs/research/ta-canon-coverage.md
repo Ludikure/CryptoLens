@@ -316,6 +316,30 @@ are small and positive at 5–20 days, the closest external prior the vault has 
 real but modest, and the one object in these three books where the author's own numbers are
 baseline-corrected.
 
+## Aronson, *Evidence-Based Technical Analysis* (2007) — contents read from the publisher preview, 2026-10-18
+
+Not a rule book: the methodology text the field never adopted, and the closest published ancestor of
+[[edge-methodology]]. Two parts: foundations (objective vs subjective rules, cognitive biases, the
+scientific method, statistics, hypothesis tests, **data-mining bias**, theories of non-random price
+motion) and a case study — **6,402 objective rules on the S&P 500, 1980–2005, judged with White's
+Reality Check and Monte Carlo permutation: not one survives the data-mining correction.**
+
+| his content | vault status |
+|---|---|
+| Objective vs subjective TA; a rule must be mechanical to be evaluable; traditional rules AND their inverses; benchmarks; look-ahead bias; costs | the vault's working rules: pre-declared, mechanical, both sides, momentum-matched control, leak audits ([[edge-leak-daily-candle]]), net of fees |
+| Illusory validity of subjective TA: pattern-finding mind, confirmation bias, illusory correlation, representativeness | the reason the chart's own lines and every "visited price" claim were retracted ([[level-chart-lines]]) |
+| Scientific method; hypothetico-deductive; "if TA adopted the scientific method"; objectifying a subjective rule | matches the pre-declare → commit → run → score-predictions loop |
+| Statistical inference; sampling distribution by resampling; hypothesis tests; confidence intervals | week-cluster bootstrap CIs, seed-median p, Holm |
+| **Data-mining bias**: the best of many rules looks good by selection; cures: WRC / Monte Carlo permutation across the WHOLE universe, out-of-sample data, theory first | **the one place his standard is stricter than the vault's.** Holm here is applied WITHIN a battery (10–308 cells); across the ~40 batteries run since May there is no global correction — the protection is pre-declaration, the frozen holdout opened once, and the standing rule that every result repeats on an unseen period before anything ships. G3 is already specified with WRC/SPA across its rule universe; the same should be stated for G4, G5 and G8 before they run |
+| Theories of non-random price motion: EMH and its challengers, behavioural finance, "theory first" | the conditional-direction search was built mechanism-first ([[conditional-direction-search]]); the vault's remaining positive results (vol clustering, carry) are the ones with a mechanism |
+| Case study: 40 input series (indices, NYSE breadth: advance/decline, up/down volume, new highs/lows; rate spreads; volume), three themes — **trends** (MA and channel operators), **extremes and transitions** (channel-normalised oscillators), **divergences** (price vs breadth / rates / volume) — average return as the statistic, no complex rules | **trends → G3**; **extremes → TESTED** (RSI/Stoch/BB extremes: fading loses, continuation wins); **divergences → G8 (price vs volume/OI) and G9 (price vs crypto breadth)** — his breadth-divergence rules are the only family here the vault has not touched, and his result on them was null |
+| Results: zero of 6,402 significant after correction; the best rule's return is consistent with luck; critique and extensions; "the future of TA" | the strongest external prior for G3, G8 and G9: expect zero survivors |
+| Appendix: detrending ≡ benchmarking on position bias | the base-rate correction used in [[ma-cross-direction]] (death cross 64% against a 60% base) is this result applied |
+
+**Net effect on the queue:** no new family; one methodological addition. Before G4, G5 and G8 run,
+each should declare a universe-wide correction (Reality Check or SPA) alongside Holm, as G3 already
+does — Aronson's standard, and the one thing in four books the vault did not already do.
+
 ## The one-line answer
 
 The canon's bar-level rules are tested here in every family that can be stated objectively, and
