@@ -405,6 +405,26 @@ control, diversification and allocation) are omitted from the preview and known.
 the adaptive MAs join G3 as variants; a Hurst / variance-ratio descriptive table joins G8; the
 variance-risk-premium measurement is noted as still open behind the failed H5.
 
+## Douglas, *Trading in the Zone* (2000) — contents read from the publisher preview, 2026-10-18
+
+A psychology book, not a rule book: eleven chapters on attitude, responsibility, consistency,
+perception, the market's uncertainty, thinking in probabilities, beliefs, and "thinking like a trader"
+(the twenty-trade exercise). It contains no technical rule to test. What it does contain is a set of
+claims about the TRADER that the vault has, unusually, measured:
+
+| his claim | vault measurement |
+|---|---|
+| An edge is nothing more than a higher probability of one outcome over another; anything can happen; you don't need to know what will happen next to make money | the whole vault: direction at chance, size predictable, the only returns from structures that do not forecast (carry, convexity, trailing exits) |
+| Consistency comes from executing a defined edge mechanically over a sample of at least twenty trades, without judging each trade | the paper trader runs the system's signal mechanically ([[live-validation]]); the LLM take/skip test showed judgment layers subtract ([[llm-selection-test]]); the journal's abstention vs selection attribution is built to measure exactly the per-trade judgment he says to remove ([[journal-attribution]]) |
+| Random reinforcement: the market rewards errors often enough to teach them | the live record — 7 real stops in 2 clusters, then one bogus stop from a stale print — is a worked example of why n must be counted in clusters before anything is believed ([[edge-methodology]]) |
+| The unwillingness to create rules; failure to take responsibility | the pre-declare-and-commit discipline, and the standing rule that a grade must be reproducible from the archive |
+| Thinking in probabilities: five fundamental truths; the twenty-trade sample | the vault counts power in weeks, not trades; twenty trades of a 1-ATR / 5R structure cannot distinguish +0.22R from zero (se ≈ ±0.35R at ~10 trades a month — the November caveat in `forward-log-decision-2026-11`) |
+
+**Net effect on the queue:** none. Worth one line in the map because the book's central prescription —
+remove per-trade judgment and run the edge mechanically over a sample — is the one piece of the retail
+canon the vault's own measurements support without qualification, and the sample size he names is an
+order of magnitude too small for a convex structure.
+
 ## The one-line answer
 
 The canon's bar-level rules are tested here in every family that can be stated objectively, and
