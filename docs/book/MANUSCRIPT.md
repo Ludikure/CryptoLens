@@ -1,0 +1,1772 @@
+# Nothing on the Chart
+
+## Every technical-analysis myth, measured on six years of crypto
+
+*First draft, 2026-10-18.*
+
+---
+
+### What this book is
+
+Between 2020 and 2026 the cryptocurrency market produced a complete record of itself: every trade, every
+hour, on dozens of coins, free to download. Over the same years the technical-analysis canon — Dow theory,
+support and resistance, trendlines, candlesticks, chart patterns, moving averages, oscillators, gaps,
+Fibonacci, volume rules — was taught to a new generation of traders as if it had been verified.
+
+It had not. The standard of evidence in the field has never required a control group. A book will tell you
+that price bounced at a level 85% of the time and never ask how often price bounces at a price that is not a
+level. This book asks. For every claim the canon makes that can be stated as a rule, it reports what the rule
+did on the real market against the right comparison, with the comparison chosen and written down before the
+number was computed.
+
+The answer, in one line: nothing on the chart tells you which way price goes next. What the chart does
+tell you — how big the next move is likely to be, where other people's stops are, what the fee does to a
+thin edge — is in Part VII, and it is less than the books promise and more than nothing.
+
+### What this book is not
+
+It is not a claim that markets are efficient, that trading is impossible, or that the authors it tests were
+dishonest. Several of them did careful work by the standards of their time, and one of them (Aronson) wrote
+the method this book uses. It is a measurement, and measurements have edges.
+
+### Scope, stated once
+
+- **Market:** cryptocurrency spot and perpetual futures, mainly Binance prices, 24 to 77 coins depending on
+  the test, Bitcoin through the mid-cap alts of 2020.
+- **Period:** January 2020 through June 2026 for most tests, with the last six months held back and opened
+  once. Six years is one bull market, two bear markets and a lot of chop. It is not a century.
+- **Survivors only:** the coins in the dataset are the ones that were still trading in 2026. A coin that
+  went to zero is not in the sample. This flatters every long-biased result and the book says so where it
+  matters.
+- **Costs:** 0.171% per round trip unless stated, which is roughly a retail perpetual-futures fee. Several
+  edges that exist at 0.05% do not exist at 0.17%, and the book treats that as a fact about the trader, not
+  about the market.
+- **Where stocks appear**, the data is 159 US equities over the same period, and the chapter says so.
+
+### How to read a number here
+
+Every result is reported the same way: the claim, the rule as tested, the control it was compared against,
+the number, a confidence interval that counts weeks rather than trades (because coins move together and a
+thousand events in the same fortnight are not a thousand pieces of evidence), and a verdict against a bar
+written down in advance. "Inconclusive" means the test could not tell; it does not mean "maybe it works".
+"Not supported" means the data excludes an effect of the size the claim implies.
+
+*R* is a unit of risk: a trade that risks one dollar and makes two made +2R. *ATR* is the average true range,
+a measure of how far price typically moves in a bar; distances and stops are quoted in it so that Bitcoin
+and a 20-cent alt can be compared. The glossary has the rest.
+
+### The record
+
+Each chapter's numbers trace to a research note and a script in a public repository, and each test's
+design was committed to a version-control log before the test ran. The hashes are in Appendix A. A reader
+who distrusts a number can re-run it. That is the only credential the book claims.
+# Chapter 1 — What would a random price do?
+
+Every technical-analysis book contains sentences of this form: *price respected the level*, *the trendline
+held*, *the pattern completed and price fell*. Each is a true description of a chart. None is evidence of
+anything, and the reason is the same every time: the sentence has no second half. Respected the level
+compared with what? Held compared with how often any line holds? Fell compared with how often price falls
+after any five bars that look like something?
+
+This chapter is about the second half, because once you have it the rest of the book is arithmetic.
+
+## A claim the author of this book made, and retracted
+
+In the spring of 2026 the system this book draws on measured something that looked like a real result.
+Across 58,000 retests on both crypto and stocks, price "held" at a swing high or low — reversed before
+closing through it — 4.3 percentage points more often than at a randomly placed line. The levels were
+real, the write-up said; only the ways of ranking them were decoration. The finding stayed in the record
+for three months and shaped how the trading prompt described levels.
+
+It was a control artifact. The random lines had been drawn at a distance of half to three ATR from
+price, and then — this is the part that matters — any random line that landed within about 0.6% of a
+price the market had ever swung at was discarded, so that the "random" set would not accidentally contain
+levels. On a crypto chart, where price has swung at almost every price, that filter threw away 98.4% of
+the candidates. What survived were the prices the market had only ever passed through without pausing.
+The comparison was therefore "a price the market lingered at" versus "a price the market never lingered
+at", and of course price returns to the first more often. The hypothesis — that a *swing* is special —
+had nothing to do with it.
+
+Re-run against a random price at the same distance with no filter, the same events gave **−1.27
+percentage points** on crypto and **−0.73** on stocks. Swing levels hold slightly *less* often than an
+arbitrary price the same distance away. Every line the chart drew was then put through the corrected test:
+
+| the chart's own lines (crypto, 391,000 events) | hold rate minus a same-distance random price | half-years positive |
+|---|---|---|
+| support/resistance clusters | −0.67pp | 2 of 14 |
+| swing highs and lows | −0.80pp | 2 of 14 |
+| value-area high / low | −1.16pp / +0.15pp | 2 / 9 of 14 |
+| session VWAP | +1.10pp | 12 of 14 |
+| volume point of control | +1.44pp | 14 of 14 |
+
+The two positives are real and under two points, which is below the bar any of them would need to be
+worth drawing. And the number that explains all of them: price "rejects" — bounces half an ATR before
+closing half an ATR through — **about nine times in ten at any horizontal line**. That is what a volatile
+24-hour market does to a line. A chartist watching a level hold is watching the base rate.
+
+## The same mistake, three more times
+
+**Trendlines.** A trendline fitted through two pivots and projected forward beats a random line by about
+four points on both crypto (+4.09pp) and stocks (+4.23pp). Measured against nothing — which is how chart
+technique is normally "verified" — that is a large, consistent, real-looking effect. Measured against the
+right control, a *horizontal* line through the same anchor pivot, the sloped line loses: −1.12pp on crypto,
+−1.75pp on stocks, worse in 19 of 20 half-year periods. And against a line through the same anchor with a
+*random* slope, the fitted slope is indistinguishable (−0.21pp crypto, +0.03pp stocks). The anchor does
+all the work. The skill the technique is sold on — drawing the line correctly — measures at zero.
+
+**Fibonacci.** Retracement levels at 0.382, 0.5 and 0.618 of a swing hold 6.7 points better than a random
+line far from price. Against random *ratios* in the same swing — 0.41, 0.57, whatever — they win by 0.1
+points on 450,000 samples. A Fibonacci level is a line in the middle of a recent range, and lines in the
+middle of recent ranges are where price is. The ratio is pareidolia.
+
+**Liquidation heatmaps.** A forward map of where leveraged positions would be liquidated, built the way the
+commercial heatmaps build it (open-interest changes attributed to the prevailing price, spread across
+leverage tiers), scored 2.23 times more actual liquidation dollars per hour in its "hot" zones than its
+"cold" ones over four weeks and ten coins — 39 of 40 symbol-weeks. Then the same map was pasted onto a
+different coin. It scored 2.05 times. Where the two maps disagreed, the coin's own map was right 16 times
+in 38. The map knows that positions are liquidated at a distance of one-over-leverage from recent price,
+which is true of every coin; it knows nothing about where *this* coin's positions sit. A one-line rule —
+"the last seven days' high and low" — scored 2.75 times and beat the whole model.
+
+## The rule
+
+A chart claim is a claim about a *difference*: this price, pattern or moment behaves differently from
+others. To test it you need the others, and they have to differ from the claim in only the one respect the
+claim is about. A level versus a random price *the same distance away*. A sloped line versus a flat line
+*through the same pivot*. A pattern's breakout versus an *equally strong bar* with no pattern behind it. A
+coin's heatmap versus *another coin's heatmap*.
+
+When the control is chosen this way, almost everything in the canon that this book tested returns the
+base rate. When the control is chosen loosely — a random line far away, a quiet bar, no control at all —
+almost everything in the canon "works", which is the condition under which the canon was written.
+
+## How the rest of this book uses it
+
+Each chapter names its control before its number. Three controls recur so often they deserve names here:
+
+- **The same-distance random price**, for anything that claims to be a level.
+- **The momentum-matched bar**: for anything that claims a *bar* is special (a candlestick, a breakout, a
+  squeeze), the comparison is other bars in the same coin, the same half-year, with the same one-bar and
+  six-bar return in ATR units. A big green candle is compared with other big green candles that do not
+  happen to complete a pattern. This control alone retired most of Part IV.
+- **The shuffled or mismatched version of the signal itself**: the heatmap on the wrong coin, Bitcoin's
+  returns permuted within the week, a random slope through the real pivot. If the signal with its
+  information destroyed scores as well as the real one, the information was not doing the work.
+
+One more, which is less a control than a habit: whenever a result is large, positive and holds on both
+sides of a symmetric test — the bullish version and the bearish version both pay — assume a look-ahead until
+shown otherwise. Chapter 13 has the example from this project, caught within an hour because every daily
+candlestick pattern, bullish or bearish, suddenly made a full unit of risk.
+# Chapter 2 — Write the bar down first
+
+The control answers "compared with what". The second question is "how big would it have to be", and the
+only honest time to answer it is before you know the result.
+
+## Pre-registration, in a version-control log
+
+Every test in this book followed the same sequence. A note was written stating the data, the exact rule,
+the control, the statistic, the threshold for "supported" and for "not supported", a power estimate, and
+the author's own predictions. The note was committed to a git repository, which stamps it with a hash and
+a time. Then the script ran. Then the results were written under the pre-declaration, the predictions
+were scored, and any change to the design made after seeing output was recorded as a labelled amendment,
+with the original left in place.
+
+This sounds like bureaucracy. It is the whole game. Here is what it bought in this project:
+
+- A defensive-flat rule (hold Bitcoin above a rising 200-day average, hold cash otherwise) removed the
+  2025–26 crash almost entirely (−2.6% against buy-and-hold's −66.5%) at the cost of 29% of total return.
+  The pre-declared bar allowed a 25% cost. It is recorded as a failure, and the note says the 25% was an
+  arbitrary round number. Without the pre-declaration the tolerance would have become 30% and nobody
+  would have known.
+- A straddle-selling test required positive returns in five of seven calendar years. The data covered six.
+  The bar was unachievable as written; it was recorded as malformed rather than quietly corrected, and the
+  result (four of six) stands as a miss.
+- The one-sided cascade test assumed long and short flushes would agree in sign. They did not (0.90× and
+  1.29× baseline volatility). The design flaw is recorded; the bar was not re-interpreted to rescue it.
+
+A reader of a traditional technical-analysis book has no way to know how many rules were tried before the
+one on the page. A reader of a pre-registered test knows exactly one thing was tried, and what it was.
+
+## Multiple comparisons: the problem the field pretends not to have
+
+Test twenty rules at the 5% level and one will pass by chance. Test 7,846 and the best will look
+spectacular. Sullivan, Timmermann and White showed in 1999 that the entire body of moving-average and
+breakout results on the Dow was consistent with that: pick the best rule from a large universe and it
+always looks good, in-sample. Nobody in the trading-book trade adopted the correction, and the books
+kept publishing the best rule.
+
+This book uses two corrections, at two levels:
+
+**Within a test**, Holm's step-down adjustment on the cells of a battery. Test 91 candlestick cells and
+a raw p-value of 0.005 is adjusted to 0.45. The smallest adjusted p-value in the whole candlestick battery
+was 0.27. In the 46-state conditional-direction search ten cells survived Holm, all of them the same
+phenomenon.
+
+**Across a universe**, White's Reality Check: resample the data, recompute every rule, record the best
+rule's excess in each resample, and ask how often that best-of-the-universe beats the real best. Chapter 17
+is the clearest case. Thirty-three trend rules were run as holding systems on Bitcoin. Twenty-eight beat
+buy-and-hold on Sharpe ratio and all thirty-three had a smaller drawdown. Every trend-following book would
+publish that table. The Reality Check p-value across the 33 was 0.72: on one six-year price path, the best
+of 33 correlated rules is what the best of 33 looks like by luck. The claim is exactly reproduced and
+exactly as weak as it was in 1999.
+
+## Counting power in weeks, not events
+
+Crypto coins move together. On a given week, when Bitcoin falls 10%, most of the 77 coins in the dataset
+fall with it, and a signal that fires on all of them has fired once, not 77 times. A confidence interval
+built from event counts will be two to three times too narrow.
+
+Every interval in this book is a cluster bootstrap over calendar weeks (and, where it is wider, over
+coins). The project learned this the expensive way: a regime test pre-declared a ±0.07R detectable effect
+from 4,000 events and realised ±0.18R from the week count. It could never have returned its own
+"not supported" verdict. The standing rule is now that the power statement is computed from the cluster
+count the headline interval will use.
+
+The consequence is sobering. A golden-cross test with 756 crosses has 119 and 123 independent weeks per
+side. That is enough to exclude a 60% hit rate and not enough to exclude 53%. The pre-declaration says
+so, and "inconclusive" is the honest verdict for a coin flip at that sample size. Chapter 6 reports it that
+way.
+
+## The frozen holdout, opened once
+
+The most recent six months of data were set aside before any test was designed and are opened only for a
+result that passed on the development period, once, to report a single number. A result that fails on
+development never touches the holdout. In the hundred-odd cells reported in this book, the holdout was
+opened for exactly one: a conditional-direction state that passed development (57% down after a 3-ATR up
+bar), passed the holdout (69%), and turned out to lose money anyway, which brings us to the next rule.
+
+## Mean and median
+
+A direction claim says price goes one way more often than the other. A trading claim says you make money.
+On a fat-tailed variable these can disagree. After a 4H bar that closes three ATR up, the next 24 hours are
+down 57% of the time — and up on average by 1.1%, because the 14% of squeezes that keep running are
+enormous. A short that is right 57% of the time lost 1.3% per trade naked and 0.10R with a stop. Every
+direction result in this book is reported with the hit rate, the mean, the median and the tail share, and
+the economic bar (net of fees, positive) is applied on the development period, not only on the holdout,
+because a holdout period that happens to lack the tail will pass a losing trade.
+
+## The fingerprint of a look-ahead
+
+Chapter 3 tells the story of the leak that produced a 94.7%-accurate direction model. The cheaper version
+happened on the last day of this project's testing, in the candlestick battery: the hourly data had been
+grouped into days from 01:00 to 01:00 instead of midnight to midnight, so that each daily pattern's
+closing hour fell *after* the moment the simulated trade entered. Every daily cell — bullish patterns and
+bearish patterns alike — read +0.5 to +1.6R against its control. A real signal does not pay both sides of a
+symmetric test. Fixed, the daily cells read −0.02R and +0.02R.
+
+The rule: a result that is large and positive on both sides of a symmetric test is a look-ahead until shown
+otherwise. It is cheap to check and it has caught two of the three leaks this project ever had.
+
+## What a battery-level rejection means
+
+One more rule, learned on the final battery. Thirty-eight chart-pattern cells were tested; none reached
+the per-cell bar (a 55% hit rate with the interval clear). The Reality Check across the battery
+nonetheless rejected "all noise" at p = 0.014, carried by two cells of 80 and 150 events. Both statements
+are true. The universe test says there is something in the battery; the cell rule says nothing in it is
+established. The resolution is not to split the difference: the cells that carry a battery maximum are,
+by construction, selected, and the holdout is for cells that passed on their own. They go on a lead list
+for a forward look on new data, and Chapter 28 is that list.
+# Chapter 3 — Six ways a hypothesis dies
+
+Around fifty hypotheses were tested for this book. Grouped by date they are a diary. Grouped by *how they
+failed* they are a diagnostic: the six modes recur, and once you can name the mode a new idea belongs to,
+you can usually predict its result before spending the compute.
+
+## Mode 1 — The information is public, so it is already in the price
+
+This is the dominant mode and it killed everything directional. A price is the summary of what every
+participant concluded from the data they share. Anything computable from free candles has been computed
+by millions of people and traded until it stopped paying. It would be *surprising* if a public indicator
+predicted direction; that would mean the market had failed to notice freely available information.
+
+What died here: all twelve direction primitives, both dedicated direction models, direction after a level
+rejection, the golden cross, every candlestick, every chart pattern, cross-sectional momentum, trend
+continuation per bar, and all nine ways of ranking a level.
+
+The diagnostic: if the signal is computable by anyone with a charting package, expect 50%.
+
+## Mode 2 — Real signal, redundant with what you already have
+
+Novel-feeling data is not novel information. Large trades, liquidations, volume and the average true
+range are four views of the same thing: activity. A model that already carries volatility has already
+priced it.
+
+| tested as a new input | on its own | added to a model that already has volatility |
+|---|---|---|
+| whale-sized futures prints, two years, five coins | AUC 0.57, genuinely informative | no variant improved the model |
+| daily liquidation totals and asymmetry | real | redundant; the model spent 4.6% of its splits on them and gained nothing |
+| liquidation "fuel" near price → big moves | AUC 0.56 alone | volatility alone 0.82; adding fuel made it 0.81 |
+
+The diagnostic: always measure the *incremental* value over what you already have. Standalone accuracy is
+how enthusiasm gets manufactured.
+
+## Mode 3 — Real effect, smaller than the fee
+
+A round trip is a constant negative drift. A hundred trades a year at 0.25% costs a quarter of the account
+before the market moves at all.
+
+| tested | gross edge | at the trader's fee |
+|---|---|---|
+| tail-gated convex trade (1R stop, 5R target, 72h), 20,053 trades | +0.151R | −0.008R at 0.25% round trip |
+| level-rejection continuation | +0.005 to +0.059% per trade | needs a round trip under 0.06% |
+| the catch-up trade after a Bitcoin shock (Chapter 19) | gross ≈ 0 | −0.19% to −0.37% |
+
+The arithmetic that decides most intraday ideas: a stop of a quarter of an ATR on hourly bars is about
+0.18% of price, so a 0.18% round trip is 0.78R per trade. No signal survives that. A 3-ATR stop on 4H bars
+makes the same fee 0.03R. The fee does not change the odds; it changes what share of your risk unit is
+spent before the trade starts. Any intraday idea must show a *gross* edge above its fee in R before
+anything else is worth computing.
+
+The diagnostic: compute the break-even cost first. Within about 20% of your actual fee, stop.
+
+## Mode 4 — The result was never there
+
+The dangerous mode, because artifacts produce the most exciting numbers.
+
+| artifact | apparent result | corrected |
+|---|---|---|
+| the in-progress daily candle in the feature window | crypto direction **94.7%** correct at high confidence | **~50%** |
+| event windows landing on weekends | Fed releases suppress volatility by **−10.8pp**, z = −10.4 | **−0.57pp** |
+| a control that excluded bars *before* events | channel breakouts beat matched bars by **+0.14 to +0.20R** | **−0.02 / +0.02R** |
+| a 01:00 day boundary in candlestick patterns | every daily pattern, both sides, **+0.5 to +1.6R** | **−0.02 / +0.02R** |
+
+**The leak deserves the full story**, because it passed every test that was supposed to catch it. A
+direction model trained on the project's features reported 80% accuracy at normal confidence and 94.7%
+at high confidence, held through the 2022 bear market, and passed a leakage audit: the strongest
+feature-to-label correlation was 0.27, accuracy decayed smoothly as the label was shifted later in time
+(79.6 → 70.3 → 62.7 → 52.6 → 50.8%), and a shuffled-label control returned 50.1%. Three kill tests, all
+clean. The result shaped the live system for weeks.
+
+The backtest sliced the daily candles "up to the evaluation time", which at a 4-hour bar in the middle of
+the day *included the current, unfinished daily candle*. Daily RSI, daily stochastic, daily Bollinger
+position — all computed on a close that was still hours in the future and overlapped the 24-hour label
+they were predicting. The live system never had this data, because it dropped the in-progress bar. The
+audit had examined the features' relationship to the label without asking how the feature slice itself was
+constructed.
+
+Three things gave it away. The live forward test of the "94.7%" model resolved 3 of 7 correct. The
+identical recipe applied to stocks returned chance (62.4% in selection, 53.0% on the holdout), which had
+been explained away as a structural market difference — "crypto is momentum-driven, stocks are not" — when
+it was the signature of the bug: a 24-hour market's leaked daily close *is* the forward price, while an
+overnight gap decorrelates the two for equities. And the edge appeared in every non-overlapping window
+with no variation at all, which real edges never do. One line fixed it (slice to the *previous* day's
+close) and the top feature-to-label correlation fell from 0.33 to zero.
+
+The diagnostic: a too-good number is a bug until proven otherwise. Then audit the data slice, not the
+features.
+
+## Mode 5 — A clean null
+
+Sometimes the effect is simply not there, and a well-designed test says so with no artifact to blame.
+
+| tested | pre-declared bar | result |
+|---|---|---|
+| being within 24h of one of 986 Fed releases raises the chance of a 1.5-ATR move | +3.0pp in 5 of 7 years | −0.8pp, 4 of 7 |
+| longer horizons are more predictable than 24h | AUC +0.02 at 7d and 30d | −0.057 and −0.067, worse in every fold |
+| position size proportional to model confidence beats a binary gate | better return per unit of capital and Sharpe | lost in 0 of 3 folds |
+
+The horizon result is the most important negative in the book and gets its own chapter (5). Everything
+else in this mode is cheap: the test said no, and nothing about the test was wrong.
+
+## Mode 6 — Right edge, wrong venue
+
+An edge priced at a venue you cannot reach is not an edge.
+
+| tested | works | but |
+|---|---|---|
+| cash-and-carry funding harvest, 12 coins, 2020–26 | 15.2% a year, −3% max drawdown | measured on Binance funding, which the trader is geoblocked from |
+| the same at Coinbase, textbook form | 12.5% basis | retail spot fees of 0.4–0.6% per side consumed it; at the trader's actual 0.125% maker tier, ~9% net |
+| the same, covered (sell a dated future against coins already held) | **~10–12% net** | caps the upside above the future's price |
+| selling 30-day volatility with defined risk | +1.37% per trade on BTC, 4 of 6 years positive | no retail options access at the time |
+
+This mode struck twice in one summer, and both times the fix was to check the venue and the fee tier
+before measuring anything.
+
+## Using the taxonomy
+
+Given a new idea, the first question is which mode it belongs to. A new indicator built from price and
+volume is Mode 1 with near certainty, and if it somehow is not, Mode 2 is waiting. A short-horizon pattern
+is Mode 3 before it is anything else. A result that is too good is Mode 4. A result that is exactly as
+good as the fee is Mode 3 again. The categories closed by Modes 1 through 3 account for essentially the
+whole technical-analysis canon, which is why the remaining chapters of this book are mostly the
+measurement of things that were, by the time they were run, expected to fail — and the few places they
+did not.
+# Chapter 4 — Direction is a coin flip
+
+The central promise of technical analysis is that the chart tells you which way price goes next. This
+chapter is the record of that promise being tested six different ways on the same six years of crypto
+data and returning the same answer each time.
+
+## Twelve primitives
+
+The first sweep tested twelve indicator-derived direction signals the way a trading system would use them:
+at each 4-hour bar, the signal says long, short or nothing, and the question is how often the next 24
+hours agree. Daily and 4-hour trend alignment ("bias"), daily and 4-hour stochastic crossovers, 4-hour MACD
+crossovers, the daily EMA stack (20 over 50 over 200), RSI divergence, the agreement of bias and
+stochastic, their union, and variants.
+
+Per-bar directional accuracy sat at chance for every one of them. The union of two signals "won" the
+sweep on total return captured — but by firing more often at the same per-trade expectancy, not by being
+more often right. You can increase exposure. You cannot increase the hit rate.
+
+## Two models
+
+The second approach was to stop hand-picking and let a gradient-boosted model find direction in 110
+features. The crypto version reported 94.7% accuracy at high confidence; Chapter 3 told that story and it
+was a leak. Cleaned, the same model returned about 50% even at its most confident, and a first-passage
+test — does price reach +1.5 ATR before −1 ATR more often when the model is confident? — stayed pinned at
+the random-walk value (40% for that asymmetric barrier, by gambler's ruin) regardless of the score.
+
+The stock version, same recipe on 159 equities, was 62.4% accurate on the data it was tuned on and 53.0%
+on the holdout, flat across every regime and actively wrong at its highest confidence. It never shipped,
+and in hindsight it was the control that should have exposed the crypto result months earlier.
+
+A third model, built late in the project with the leak fixed and the explicit job of predicting direction
+by confidence decile, scored an AUC of 0.50 to 0.55 across three walk-forward folds. Its top-confidence
+decile was right 42% to 60% of the time depending on the fold. No decile cleared 55% in all three.
+
+## Reactions at levels
+
+Perhaps direction is unpredictable in general but predictable at a *location*: price pokes through a
+major level and closes back, and the rejection is a visible event rather than a forecast. 740,000 such
+events on crypto and 207,000 on stocks, with a strict-wick subset of 300,000 and 80,000.
+
+| continuation after a confirmed rejection | hit rate |
+|---|---|
+| crypto, 3–4 bars ahead | 50.1% to 50.4% |
+| stocks | 50.2% |
+| crypto support → long | +1.8 points over the base rate, which is the market's upward drift |
+| crypto resistance → short | −1.0 to −1.7 points, worse than the base rate |
+
+Gross expectancy was +0.005% to +0.059% per trade, which breaks even at a 0.06% round trip. Walk-forward,
+0 to 2 of 6 years were positive. "It's an observed event, not a prediction" did not rescue it.
+
+## Analogs
+
+The user's framing was that history must repeat: find the fifty most similar past moments across 77
+coins and 30 features and see which way they went. At the highest agreement (at least 70% of the fifty
+neighbours going the same way) the analogs were right 52.4% of the time at 24 hours and 53.4% at 72,
+against 48% for shuffled labels. Never 55% in any block. And the agreement band covered 16–27% of all
+rows, because the features are shared across coins on the same day: when the analogs agree, it is mostly
+because every coin is in the same state that day.
+
+## Why a 54% decline is invisible to all of this
+
+From 6 October 2025 to 25 June 2026 Bitcoin fell from 125,986 to 58,248, a 53.8% decline over 261 days.
+Anyone who shorted and held made a fortune. Every direction test above would have called it a coin flip,
+and been right to.
+
+| the 2025–26 decline, measured per 4-hour bar | |
+|---|---|
+| average drift per bar | −0.0098% |
+| typical noise per bar (standard deviation) | 0.701% |
+| drift ÷ noise | 0.014 |
+| share of bars that closed down | **50.6%** |
+
+The move existed as a tiny bias compounded over 6,284 bars, not as a tendency of any bar to go down. A
+direction test asks about the bar. The bear market lived in the sum.
+
+This reconciles two facts that look contradictory and are both true: direction is a coin flip, *and* the
+bear market was capturable. It was captured, in this project, by a rule that held cash below a falling
+200-day average — a rule that made no per-bar prediction and was right about none of them. Chapter 5 is
+about that distinction, because it is the only thing in the whole "direction" literature that survives.
+
+## What the chapter establishes
+
+Six methods, from a stochastic crossover to a 110-feature model to a nearest-neighbour search, on data
+that spans a bull market, two bears and years of chop. The hit rate on the next bar's direction, at 4
+hours, 24 hours or 72, from any public indicator: 50%, to within the width of a confidence interval that
+counts weeks. The one exception the entire search produced — a state where direction is 57% predictable —
+is Chapter 7, and it loses money.
+# Chapter 5 — Trends exist and still don't help
+
+"The trend is your friend" is the oldest sentence in the canon and it is not false. Crypto has trends:
+Bitcoin rose 561% over the test period and fell 54% inside it. The claim this chapter tests is the one the
+books actually make — that *knowing you are in a trend tells you which way the next bar goes* — and the
+distinction it draws is the one that matters most in the whole book.
+
+## Being in a trend is 50/50 per bar
+
+Three different definitions of "in an uptrend", tested three times across the project:
+
+| trend definition | next-bar / 24h / 72h direction |
+|---|---|
+| daily EMA20 above EMA50 above EMA200 (the stack) | at chance |
+| price above / below the 200-day average | at chance |
+| the app's own trend regime (bullish / bearish, from the 200-day EMA and its slope) | 49.3% – 50.4% up, within 2 points of the half-year base rate |
+
+The last line is from a 46-state search on 870,000 bars and 77 coins. Regime continuation at 24 hours
+was 0.493 to 0.504 across the four regime states, with an effective sample near 150 weeks. A downtrend
+does not make the next bar a down bar. It makes the *sum* of the next thousand bars negative, which is a
+different claim, and Chapter 4 showed the two coexist: the 2025–26 bear was 50.6% down bars.
+
+## Longer horizons are less predictable, not more
+
+If the next bar is a coin flip, perhaps the information lives further out. The project's volatility model
+predicts whether a 1.5-ATR move happens within 24 hours with a walk-forward AUC of 0.74. The same model
+was retrained to predict the equivalent move at 7 and 30 days, with the threshold scaled by the square
+root of time so the base rates stay comparable.
+
+| horizon | threshold | base rate | AUC by fold | mean |
+|---|---|---|---|---|
+| 24h | 1.50 ATR | 39.7% | 0.734 / 0.743 / 0.749 | **0.742** |
+| 7 days | 3.97 ATR | 52.1% | 0.677 / 0.689 / 0.685 | 0.684 |
+| 30 days | 8.22 ATR | 59.4% | 0.616 / 0.713 / 0.690 | 0.673 |
+
+Predictability falls with horizon, −0.06 at a week and −0.07 at a month, negative in every fold. The
+intuition that "big moves are easier to see coming" is backwards. This is the most important negative
+result in the book because of what it implies for the one trend result that *does* work.
+
+## The rule that captured the bear without predicting it
+
+Hold cash below a falling 200-day EMA, hold Bitcoin above a rising one, act on yesterday's close. The rule
+was inherited from the app's existing regime flag, not tuned.
+
+| 2020 → 2026, long and short | total return | CAGR | max drawdown | Sharpe |
+|---|---|---|---|---|
+| the regime rule, with funding costs | 325% | 27.9% | −81.8% | 0.70 |
+| the regime rule, no funding | 497% | 35.4% | −78.0% | 0.78 |
+| buy and hold | **561%** | 37.8% | −82.5% | **0.80** |
+
+| bear markets | regime rule | buy and hold |
+|---|---|---|
+| 2025–26 (Oct → Jun) | **+74.7%** | −67.8% |
+| 2022 | −9.7% | −80.3% |
+
+The rule did exactly what trend-following promises in the two bear markets, and gave it all back in the
+chop: from July 2022 to July 2024 it lost 37.9% while buy-and-hold made 102.2%. It never beat buy-and-hold
+over the full period. Twelve crypto coins correlate 0.7–0.9 with Bitcoin, so this is one bet held twelve
+times, which is why the drawdown is 82% and the variance between periods is enormous. Real trend-following
+runs dozens of uncorrelated markets to smooth exactly this, and that diversification does not exist inside
+crypto.
+
+One prediction the author made in advance and got wrong is worth keeping: that a held short would *earn*
+funding, since funding is usually positive and shorts receive it. Measured contribution of funding to the
+rule: −34.6 percentage points. Funding is highest in bull runs, when the rule is long and paying it.
+
+The defensive version — long or cash, never short — removed the crash: −2.6% in the 2025–26 bear against
+buy-and-hold's −66.5%, with a maximum drawdown of −59.9% against −87.8%. It cost 29% of total return. The
+pre-declared bar allowed 25%. It is the nearest miss in the book and the one result that deserves a re-run
+with a tolerance someone can justify.
+
+## Trend capture and trend prediction are different mechanisms
+
+Put the three results together. Per-bar direction in a trend: 50%. Predictability at longer horizons:
+falling. A 200-day holding rule in a bear: +142 points over buy-and-hold. The rule did not predict the
+decline. It *cut losers and held winners*, a payoff structure that needs no forecast and is paid by the
+existence of long moves, not by seeing them coming. Chapter 17 runs 33 such rules and shows that even this
+is indistinguishable from luck once you correct for picking the best one; Chapter 25 is about the
+structures that harvest trends without forecasting them. But the distinction stands and it is the
+answer to the oldest sentence in the canon: the trend is your friend if you are *in* it, and tells you
+nothing about *tomorrow*.
+# Chapter 6 — The golden cross and the death cross
+
+The 50-day average crossing above the 200-day is the most-reported technical event in financial media.
+It had never been tested in this project as an *event* — the regime it defines had (Chapter 5), and a
+price-versus-EMA count had — so it was run on 77 coins, 2020 through 2025, with the last six months held
+back. 360 golden crosses and 396 death crosses on development, in 119 and 123 independent weeks.
+
+## The first bars lean against the cross
+
+The question most traders ask is the short one: what does price do in the hours and days after the cross?
+
+| after a cross (SMA50 / SMA200, daily close) | golden: P(up) | death: P(down) | base rate |
+|---|---|---|---|
+| 4 hours | **43.9%** [38.7, 49.7] | 46.0% | ~50% |
+| 24 hours | 51.9% | 45.7% | ~50% |
+| 72 hours | 48.1% | 50.0% | 49–52% |
+| 7 days | **41.7%** [33.2, 49.8] | 53.8% | 51 / 54% |
+| 30 days | **40.3%** [30.9, 50.2] | 63.8% | 47 / **60%** |
+
+At four hours, the market goes the *other* way more often than not after a golden cross: 44% up. The
+difference from the base rate is 5.7 points with a raw p of 0.045 and a Holm-adjusted 0.41 across the ten
+cells; nothing to trade, and the wrong sign for the folklore. The week after a golden cross is down 58% of
+the time, median −2.6%, mean +1.5% — a few continuations carry the average, the usual fat-tail split.
+
+## At a month, the cross carries the market's drift
+
+The 30-day row is where the folklore lives, and the base rate explains it. Over 2020–2025 this universe of
+77 coins was up in only 43% of 30-day windows (33% in 2022, 32% in 2025). A death cross's "64% down over
+the next month" sits four points above a 60% base rate. A golden cross's 40% up sits seven points *below*
+a 47% base. The cross adds the market's own bleed to one side and subtracts from the other, and neither
+is significant.
+
+## A control that measured the wrong thing
+
+The pre-declared second control was "bars in the same regime more than 30 days after the latest cross",
+to separate the moment of the cross from the regime it begins. It read +17 points in the cross's favour at
+30 days, on both sides, which looked like "the cross beats the regime".
+
+It was regime age. By days since the cross, the probability that the next 30 days go the regime's way:
+
+| days into the regime | bull regime, P(up 30d) | bear regime, P(down 30d) |
+|---|---|---|
+| day 0 (the cross) | 0.403 | 0.638 |
+| days 1–30 | 0.412 | 0.614 |
+| days 31–90 | 0.356 | 0.569 |
+| days 91–180 | 0.331 | **0.458** (mean 30d return **+9.0%**) |
+| days 180+ | 0.420 | 0.596 |
+
+The cross day is indistinguishable from the first month of its own regime. The "+17" came from months two
+to six, when a trend regime decays — a three-to-six-month-old bear regime rallies 9% on average over the
+following month. This is Chapter 2's rule in action: a control drawn from "the same state, later" measures
+the state's lifecycle unless it is matched on age.
+
+Note the inversion the table reveals. At a month, being *above* the 50/200 cross gives a 33–42% chance of
+a rise at every age; being below gives 39–54%. In probability the daily 50/200 regime is anti-predictive on
+this universe. In means it is not (the bull regime's mean 30-day return is +1 to +4%, the right tail), and
+that disagreement between probability and mean is the signature of a fat-tailed market that this book
+keeps finding.
+
+## The user's four coins
+
+Thirty days after each cross in the whole sample, descriptive only:
+
+- **Bitcoin**, 11 crosses: golden crosses were followed by a positive month 3 times in 5 (+28%, −12%,
+  +10%, +37%, −9%); death crosses by a negative month 4 times in 6.
+- **Ether**, 11 crosses: death crosses were followed by an *up* month 4 times in 6 (+47% in August 2021).
+- **Solana**, 11 crosses: death crosses were followed by an up month 5 times in 6 (+63%, +56%).
+- **XRP**, 18 crosses: **every one of its 9 golden crosses was followed by a down month** (−1% to −31%),
+  and 6 of its 9 death crosses by an up one (+87% in July 2021).
+
+One coin, post hoc, eighteen events. Recorded because it is the exact opposite of the signal's reputation,
+not because it is a finding.
+
+## Verdicts
+
+Five cells not supported, five inconclusive, none supported. The EMA version of the same test tells the
+same story. The golden cross is a lagging description of a trend that has already happened; the bars after
+it lean slightly against it; a month after it, you get whatever the market was going to give you anyway.
+# Chapter 7 — "There must be some circumstance where it's predictable"
+
+After six unconditional failures the natural objection is the one the user made: *the market cannot be
+so unique; there must be times when things repeat.* Weather is predictable. Why not this?
+
+So the question was asked conditionally: not "is direction predictable" but "in which *states*, if any,
+does the probability of up sit far enough from 50% to pay the fee?" Forty-six states were pre-declared,
+built around situations where someone is *forced* to act — liquidation cascades, funding extremes, open
+interest surges, squeezes, crowding, basis, fear and greed, volatility regimes, Bollinger extremes,
+divergences, streaks, sessions, the hours after a Fed decision — with the shipped indicator signals
+included as controls expected at 50%. Three horizons (4h, 24h, 72h), 77 coins, 870,000 bars, Holm
+across 138 cells, a frozen six-month holdout.
+
+## What survived selection
+
+Ten cells cleared the Holm correction, and all ten were the same phenomenon: **after aggressive buying,
+the next bars lean down.**
+
+| state | P(down) | horizon |
+|---|---|---|
+| a 4H bar closing ≥ 3 ATR up (a "squeeze") | **57.5% / 58.0%** | 24h / 72h |
+| an open-interest surge with price up | 55.0% | 4h |
+| four consecutive up bars | 54.1% | 4h |
+| a blow-off bar (large range, close near the high) | 54.7% | 4h |
+| aggressive taker buying | 51% | 4h |
+
+Eight of the ten are under 55%. Everything else — fear and greed, funding, basis, crowding, regimes,
+sessions, weekends, the post-FOMC window, and the shipped trend and stochastic signals — sat within three
+points of 50%. One lead went the other way and failed Holm for the fourth time in the project's history:
+after a liquidation cascade the next four hours are up 67–81% on 52 to 931 events, depending on how the
+cascade is defined. Too few events, every time.
+
+## The one that passed everything and lost money
+
+The 3-ATR squeeze passed development and was the only cell in the book to open the holdout. On the six
+unseen months it was down **68.8%** of the time (interval 62–79%, 173 events). By the pre-declared rule it
+is PREDICTABLE. By any trading rule it is not:
+
+| after a ≥ 3-ATR up bar, next 24 hours | |
+|---|---|
+| probability of down | 57.5% |
+| **median** return | **−1.22%** |
+| **mean** return | **+1.10%** |
+| share of events that rise more than 10% | 13.8% |
+| a naked short, per trade | −1.27% |
+| a short with a 2-ATR stop, through the trade simulator | −0.10R [−0.26, +0.06], 3 of 8 half-years positive, 40% win rate |
+
+Fourteen percent of squeezes keep running, and the ones that do are enormous. They dwarf the 57% that give
+back a percent. Being right 57% of the time on a fat-tailed variable is not expectancy. The artifact
+checks were clean (76 symbols, every year, normal volatility); the holdout's positive net was the first
+half of 2026, a bear with half the usual runaway pumps.
+
+The design had a hole, recorded rather than reworded: the economic bar (net of fees, positive) was to be
+applied on the holdout only. On development both forms of the short lose. The standing rule since: a
+direction claim carries its mean and its median, and the economic bar applies on development too.
+
+## Analogs and a clean model
+
+Two other arms took the user's framing literally. A nearest-neighbour search — the fifty most similar past
+rows across all coins on 30 features, with a 14-day embargo — was right 52–53% of the time at its highest
+agreement, four to five points above a shuffled control and never 55% in any period. A clean gradient-
+boosted direction model, read by confidence decile, scored AUC 0.50–0.55 with a top decile between 42%
+and 60% depending on the fold.
+
+## What preceded big rallies
+
+A related question: what conditions precede a 15% move in 72 hours? The answer was "the same conditions
+that precede a 15% crash". Volatility, Bollinger width, volume, ADX and time since the last big move are
+identical before rallies and before crashes. A model trained to detect rallies (AUC 0.66–0.73, and timely
+— lagging its inputs 30 bars cost 0.15–0.20 of AUC) ranked crashes at 0.55–0.63 with the same score. The
+one clear directional difference ran the other way: crashes follow *larger* run-ups and *larger* open-
+interest build-ups than rallies. Through the trade simulator, buying the detector's top decile earned
++0.009R [−0.07, +0.09]. Size is predictable. Side is not. That sentence is Chapter 24.
+
+## What the search establishes
+
+The states where direction leans are the states after aggressive buying, the lean is small, and the one
+case where it is large enough to pass a statistical bar is a case where the minority outcome is so much
+bigger than the majority that the "predictable" trade loses. The weather analogy fails at exactly this
+point: a 57% chance of rain is useful because rain is rain. A 57% chance of a one-percent dip, against a
+14% chance of a thirty-percent pump, is not a forecast you can act on.
+# Chapter 8 — Support and resistance versus a random price
+
+Chapter 1 told the story of the retraction. This chapter is the full record of what was tested about
+levels before and after it, because levels are the load-bearing concept of every book in the canon: Dow's
+"lines", Schabacker's support points, Murphy's chapter 4, Nison's windows, the ICT order block. If levels
+do nothing, most of the rest follows.
+
+## Nine ways to rank a level, none of which works
+
+Before the retraction the project had already shown that *which* level you pick does not matter. Six
+strength metrics from the books, measured on 58,000 retests:
+
+| the book's rule | measured | verdict |
+|---|---|---|
+| more tests make a level stronger (or weaker — the books disagree) | 3+-tested levels hold 88.7% vs fresh 89.1% | flat |
+| a level that flipped from support to resistance is the strongest kind | flat or slightly backwards | flat |
+| higher-timeframe levels are stronger (weekly > daily > 4H) | weekly highs +0.3pp over random on crypto | flat |
+| Fibonacci ratios mark special levels | +0.1pp vs random ratios in the same swing | artifact |
+| high volume at formation makes a level strong | ±1–2pp, non-monotone, inconsistent sign | flat |
+| a high-volume price node is strong support | same | flat |
+
+Then three more, each with a control matched on everything except the hypothesis:
+
+**Daily closes.** The strongest level class in the original table, and the "one genuinely actionable
+find", sat unimplemented for three months. Evaluating *every* 4H close as a level and splitting on whether
+its bar was the last of the day matches visited-price, distance and time at once: daily closes 91.36%,
+other 4H closes **91.62%**. An arbitrary 4H close beat the random control by more than the daily close did.
+On stocks the day boundary showed +1.66pp in 10 of 10 periods — and it was the afternoon bar versus the
+morning bar (+1.70pp by position in the session), an intraday effect with no analogue on a 24-hour tape.
+
+**Monthly extremes.** Against the trailing-30-day high or low anchored on a *non*-month-end day — the same
+object, differing only in whether the window ends on a calendar boundary — crypto monthly highs +1.68pp
+[−0.03, +3.53], crypto monthly **lows −2.19pp [−3.67, −0.64]**, monthly closes −0.68. The monthly low holds
+significantly *worse* than a matched non-calendar low. On a 24/7 tape a widely watched extreme is where
+the stops are.
+
+**Slope** (Chapter 9): a sloped line through a pivot holds worse than a flat one through the same pivot.
+
+Nine ranking metrics, nine nulls or inversions. Level strength is unrankable.
+
+## Then the level itself
+
+The retraction (Chapter 1): against a random price the same distance away, swing levels hold −1.27pp on
+crypto and −0.73pp on stocks; the chart's own lines range from −1.16 (value-area high) to +1.44 (point of
+control), none above two points; price rejects at any horizontal line nine times in ten.
+
+The CryptoCred battery added seven more level-quality claims from the modern retail canon, each against a
+same-distance random price: the first retest holds best; rounded numbers beat "micro" levels; older levels
+are stronger; a level born at a market-structure break is stronger; Fibonacci extensions; prior-day highs
+and lows; weekly opens. Zero of seven cleared the +2pp bar. The one lead: levels whose pre-break touches
+were rejected *violently* hold +1.6pp [+0.7, +2.4] better, 12 of 14 half-years, Holm 0.001 — under the bar
+and disclosed as corrected after a miscoded first run. And one inversion: **prior-day highs and lows and
+the weekly open hold −0.5pp [−1.0, −0.1] worse than random**, positive in 1 of 14 half-years.
+
+Facts that fell out of the same test, useful without being tradeable: a 1-hour close beyond a level is
+undone by the 4-hour close 31% of the time and by the daily close 37%; 93% of breaks retest the level; a
+break that lingers near the level fails 79% of the time against 53% for one that leaves.
+
+## What trading at a level does
+
+Chapter 9 has the full trade results, but the summary belongs here: resting a limit order at a level and
+fading it loses 0.09–0.13R per trade before the fee, in every half-year, at every scale; entering on the
+break nets zero; entering on the retest after the break nets zero. The three ways the books say to trade
+a level are, respectively, negative, zero and zero.
+
+## What a level is
+
+A price the market recently traded at. Price returns to prices it recently traded at — about seven points
+more often than to prices it has never traded at — because that is what "recently traded at" means on a
+chart with memory of where it has been. Which recently traded price you choose has never mattered in any
+test here, and the visible ones (prior-day extremes, monthly lows, weekly opens, pivots) are where other
+people's stops are, which is the one way a level is special and the wrong way.
+# Chapter 9 — Trendlines and channels
+
+The sloping line is the most-used piece of chart technique after the horizontal level, and until August
+2026 this project had never measured it: zero hits in fifty research notes, the graveyard, the code or
+the 110 features. It was tested three ways in three weeks — as a level, as a breakout entry, as a fade —
+prompted by a hindsight-drawn Bitcoin falling channel and the sentence *"riding these channels could have
+made thousands."*
+
+## As a level: worse than a flat line
+
+Does price respect a projected trendline? The decisive control is a horizontal line at the same anchor
+pivot — the incumbent the app already drew.
+
+| crypto and stocks, 2020–26 | crypto | stocks |
+|---|---|---|
+| sloped line vs horizontal through the same pivot | **−1.12pp** [−1.36, −0.86] | **−1.75pp** [−2.17, −1.33] |
+| half-year periods in which the sloped line won | **0 of 10** | 1 of 10 |
+| sloped line vs a *random* slope through the same pivot | −0.21pp [−0.48, +0.07] | +0.03pp [−0.40, +0.45] |
+| sloped line vs a random line (how the books measure it) | **+4.09pp** | **+4.23pp** |
+
+The last row is the trap in its purest form: measured against nothing, the trendline is a large,
+consistent effect, which is presumably why the technique is universally believed. Against the right
+control it loses, in 19 of 20 periods on two markets. The fitted slope carries no information at all —
+it is indistinguishable from a slope drawn at random through the same two points — and a projected line
+is also 21–24% less often *reached* than the horizontal from the same anchor, so it is less actionable as
+well as less reliable. Regression channels lose to horizontal too. The anchor pivot does all the work;
+the slope subtracts.
+
+## As a breakout: zero
+
+Twenty-four coins, about 9,400 channel breaks per side, entered at the 4H close with a 2-ATR stop and a
+3R target over 72 hours, net of a 0.171% round trip.
+
+| | long | short |
+|---|---|---|
+| channel breakout, net R | −0.026 [−0.095, +0.047], 7 of 13 periods | +0.055 [−0.026, +0.134], 6 of 13 |
+| minus a horizontal break at the same pivot | **−0.039** | −0.012 |
+| minus a momentum-matched bar (an equally strong bar, no line) | −0.022 | +0.018 |
+| the chart's case — a falling line broken upward | **−0.042**, the worst subset, 83% of all breaks | |
+
+Long breaks grossed +0.010R and the fee is three times that. The channel is below the horizontal and below
+a random slope in 12 of 12 side-by-geometry cells. Eighty-three percent of all breaks are the chart's
+kind — a falling line broken upward — because a falling line is crossed by price going *sideways*. Time
+breaks it, not strength.
+
+This test also contained the project's own control error, worth recording because it is so easy to make:
+the pre-declared matched control excluded bars within four bars on *either side* of an event. Excluding
+bars *before* an event selects on the future (their forward window contains the breakout), which stripped
+the control of its best outcomes and made the channel read +0.14 to +0.20R, "PASS". The tell was the
+control's own mean: −0.20R against a take-everything mean of −0.04R. A control whose mean sits far from
+the unconditional is a defect until shown otherwise.
+
+## As a fade: it loses before fees
+
+The user's instinct looking at the same chart — *"doesn't it make sense to long at the bottoms and short
+at the tops?"* — is the other half. Resting limit at the rail once the second touch has defined it, first
+fill per line, 2-ATR stop, 6-ATR target, 72 hours, 24 coins.
+
+| | 10-pivot lines | 3-pivot lines |
+|---|---|---|
+| pooled rail fade, net R per filled trade | **−0.126** [−0.163, −0.090] | −0.086 [−0.110, −0.064] |
+| half-years positive | **0 of 13** | 0 of 13 |
+| gross, before fees | −0.088 | −0.049 |
+| rail minus a depth-matched random limit (same distance, same momentum state) | **−0.082** [−0.125, −0.041] | −0.053 |
+| long the bottom rail of a falling channel (the marked bottoms) | **−0.177**, the worst cell | −0.147 |
+
+Not "no edge" — a negative one. A limit *on* a rail loses 0.05–0.08R more than a limit the same distance
+away in the same momentum state, and the loss is monotone in how visible the level is: random slope
+−0.053, matched price −0.044, horizontal pivot −0.104, fitted rail −0.126. Price returning to a level
+everyone can see tends to go through it.
+
+## The bracket
+
+Taken together: the break nets about zero, the bounce loses, and the line itself holds worse than a flat
+line through the same point. The app builds horizontal swing levels and has no channel concept, so
+nothing changed; the value was preventive — a channel overlay is an obvious feature request, and this is
+the measurement saying it would make the chart worse. The only version not tested is a stop-entry at the
+rail in the break direction, which is not the mirror of the fade (the geometry is asymmetric and both
+sides pay fees).
+# Chapter 10 — Pivots, prior-day extremes, round numbers, VWAP and the point of control
+
+After swings, trendlines and Fibonacci, the canon has a second tier of levels that are computed rather
+than drawn: the floor trader's pivot points, the prior day's high and low, the weekly open, round
+numbers, the session VWAP, and the volume profile's point of control and value area. These are the
+levels of the day-trading books and the ICT school. They share one property that makes them easy to test:
+they are defined without judgment, so the control — a price the same distance away on an arbitrary bar —
+is exact.
+
+## The ones that measure *below* random
+
+| level class | hold or touch rate vs a same-distance random price | periods |
+|---|---|---|
+| prior-day high and low, weekly open | **−0.5pp** [−1.0, −0.1] | 1 of 14 half-years positive |
+| monthly low (vs a matched non-calendar 30-day low) | **−2.2pp** [−3.7, −0.6] | 3 of 9 |
+| floor pivot R1 (touched within 24h, 198,000 bar-level pairs) | **−3.1pp** [−4.4, −1.8] | |
+| floor pivot S1 | **−2.9pp** [−4.3, −1.5] | |
+| central pivot range, bottom (BC) | −2.0pp [−3.1, −0.9] | |
+| pivot point (PP), top of the CPR (TC) | −1.0 / −0.4pp | |
+| swing highs and lows (Chapter 8) | −0.8pp | 2 of 14 |
+| fitted trendline vs horizontal (Chapter 9) | −1.1pp | 0 of 10 |
+
+Six level classes now measure *worse* than a random price at the same distance, with intervals clear of
+zero. They have one thing in common: they are the most visible levels on a retail chart. The pivot test
+above was run with 200,000 to 227,000 bar-level pairs per level, so the width of those intervals is not
+the limitation. Price is pulled *away* from these levels slightly more often than it is pulled to them,
+which is what you would expect if the orders resting there are stops rather than bids.
+
+## The ones that measure slightly above
+
+| level class | vs same-distance random | periods |
+|---|---|---|
+| volume point of control | **+1.44pp** [+0.89, +1.96] | 14 of 14 |
+| session VWAP | **+1.10pp** [+0.63, +1.55] | 12 of 14 |
+| value-area low | +0.15pp | 9 of 14 |
+| round numbers vs "micro" levels | nothing | |
+| levels whose prior touches were rejected violently | +1.6pp [+0.7, +2.4] | 12 of 14 |
+
+The point of control and VWAP are real and consistent at a point and a half. The pre-declared bar for a
+level class to be worth drawing was two points, chosen because the fee on a limit-at-level trade needs
+roughly that to break even. Neither clears it. They are the only two members of the whole level family
+that are on the right side of zero with any consistency, and the explanation is not mysterious: both are
+*averages* of where the day's volume traded, so they sit in the middle of the day's range by construction,
+and the middle of a range is where price spends its time.
+
+## What a trade at these levels does
+
+The direct trade tests are in Chapter 9 (rails) and Chapter 11 (the fair-value gap limit). The pattern
+holds across them: a resting limit at a visible level loses to a resting limit at an arbitrary price the
+same distance away in the same momentum state, by 0.05–0.08R. The single exception found in the whole
+project is in the next chapter.
+
+## The chapter's argument in one sentence
+
+Among the computed levels, the ones everybody watches are touched *less* than a random price, the ones
+that are volume-weighted averages are touched a point more, and no class in either group reaches the
+two points that would make a limit order at it break even.
+# Chapter 11 — "Gaps get filled"
+
+Three generations have said it. Schabacker named the gap types in 1930; Nison wrote in 2001 that
+"windows become support and resistance"; the ICT school's fair-value gap is the same claim with a
+three-candle definition; and crypto traders repeat that "95% of CME gaps fill" without anyone having
+sourced the study, because there is none. Both crypto forms were tested with the same question: does
+price return to the gap more often than it returns to a level of the same size that nobody is watching?
+
+## The CME weekend gap
+
+Bitcoin futures on the CME stop trading on Friday afternoon and reopen Sunday evening (Chicago time).
+Spot trades through the weekend, so the futures chart opens Monday with a gap. The test used spot
+prices at the CME close and reopen hours as the proxy (the futures gap is this plus a change in basis,
+a few basis points), on BTC and ETH, 2020 through 2025, 213 and 245 weekends with a gap of at least
+half a percent. The control: weekday moves over the same 49 hours (Monday 16:00 to Wednesday 17:00
+Chicago, and so on), graded identically, matched to the weekend gaps by size.
+
+| BTC, |gap| ≥ 0.5% | weekend gap revisited | same-size weekday move revisited | difference |
+|---|---|---|---|---|
+| within 24h | 48.8% | 26.6% | **+9.5pp** [+2.9, +15.9] |
+| within 72h | 66.2% | 42.6% | **+10.3pp** [+4.3, +16.2] |
+| **within 7 days** | 74.6% | 61.8% | **+1.7pp** [−4.1, +7.5] |
+| within 30 days | 86.4% | 77.7% | +1.7pp |
+| median time to the revisit | 17 hours | 39 hours | |
+
+ETH is the same shape (+10.4 and +10.5 points at 24 and 72 hours, +7.1 at a week, +3.1 at a month). The
+raw "95%" is not reached at 30 days on either coin; 86% is.
+
+So the folklore has a true half and a useless half. True: the first days of the week revisit the Friday
+close about ten points more often than a weekday move of the same size — a thin weekend move has a
+reverting component in its *path*. Useless: by a week the difference is two points on BTC and seven on
+ETH, under the ten-point bar either would need; the close-to-close return over 72 hours is no different
+from a weekday's (the mean actually runs *with* the gap, the median against it — the fat-tail split
+again); and fading the gap at the reopen, with the fill as the target and a stop one gap-width beyond,
+**loses −0.34R on BTC and −0.19R on ETH, with a median outcome of −1R**, because the stop is hit before
+the fill in most of the cases that eventually do fill. The gap fills, and you are stopped out before it
+does.
+
+## The fair-value gap
+
+A bullish fair-value gap is three 4-hour candles where the third's low is above the first's high — a
+"displacement" bar in the middle has left an untraded zone. The ICT claim is that price returns to the
+zone (to its midpoint, the "consequent encroachment") and that the zone acts as support. 39,551 such gaps
+of at least a tenth of an ATR on 24 coins, 20,116 bullish and 19,435 bearish, 313 weeks. The control: a
+level at the same relative distance from the close, on a bar with the same one- and six-bar displacement
+and no gap in it.
+
+| | bullish FVG midpoint touched | matched level touched | difference |
+|---|---|---|---|
+| within 24h | 63.7% | 63.2% | +0.4pp [−1.5, +2.3] |
+| **within 72h** | 78.1% | 78.2% | **−0.0pp** [−1.8, +1.7] |
+| within 7 days | 85.8% | 85.9% | 0.0 |
+| within 30 days | 93.1% | 92.9% | +0.1 |
+
+Bearish gaps: 75.3% vs 74.3% at 72 hours, +1.0pp [−1.0, +3.0]. "FVGs get filled" is numerically true —
+three in four are revisited within three days, nine in ten within a month — and it is exactly as true of
+a price the same distance from a bar with the same displacement that has no gap in it. The fair-value gap
+is not a level. Bullish: not supported; bearish: inconclusive at a one-point excess.
+
+## The one trade in the level family that did not lose to its control
+
+The ICT entry is a resting limit at the gap's midpoint. Tested through the simulator — wait up to 72
+hours for the fill, hold 72 hours, 2-ATR stop, 6-ATR target, net of fees, scored per *opportunity* so an
+unfilled order counts as zero — against the same limit at the same depth on a matched bar:
+
+| limit at the FVG midpoint | n | filled | net R per opportunity | half-years positive | vs matched random limit |
+|---|---|---|---|---|---|
+| **bullish, long** | 20,072 | 76% | **+0.038R** [−0.018, +0.094] | **8 of 12** | **+0.036R** [+0.006, +0.067] |
+| bearish, short | 19,374 | 74% | −0.010R | 3 of 12 | +0.010R [−0.020, +0.041] |
+
+Every other visible-level limit in this book lost to its control by 0.05–0.08R. This one beats it, on
+the long side, with an interval clear of zero, in eight of twelve half-years. Its absolute return still
+includes zero and its bearish mirror is flat, so it is a lead under the bar, not a result. The reading
+that makes sense of it is not about gaps: the midpoint of a bullish FVG is the middle of a strong up bar's
+range, so a limit there is a mechanical pullback-into-an-impulse entry — the pattern Adam Grimes calls
+the quintessential trend trade — and Chapter 15 tests it under that name.
+
+## What the chapter settles
+
+Weekend gaps are revisited sooner, not more, and not profitably. Fair-value gaps are revisited as often
+as any price the same distance away. Nison's windows, twenty-five years later, are the same claim, and
+it would have had the same answer.
+# Chapter 12 — Liquidation levels
+
+Crypto added one genuinely new object to the canon: the liquidation heatmap. Perpetual futures are
+traded on leverage, leveraged positions are force-closed at known distances from their entry, and
+services sell maps of where those forced closes would cluster. The claims are that price is *drawn* to
+the clusters (they are magnets), that the maps predict where cascades will happen, and that a cascade,
+once started, continues. This project had something the map vendors do not: a feed of the actual forced
+liquidations on ten coins, so the maps could be graded against reality.
+
+## Magnets: no
+
+Does price reach a liquidation cluster more often than a comparable price it is not attracted to? 1,070
+cluster events against 25,974 candidate price buckets.
+
+| price reaches the cluster, vs a visited price… | gap | symbol-weeks positive |
+|---|---|---|
+| …unmatched | **+12.1pp** [+5.1, +18.7] | 33 of 40 — the illusion |
+| …matched on distance and on how long price had dwelt there | **−0.16pp** [−3.7, +2.8] | 22 of 40 — the answer |
+| shuffled labels, matched | −3.5pp | |
+
+Clusters form where price lingers, and price returns to where it lingers. "Hot" clusters sat a median 2.25%
+from price against 3.75% for "cold" ones and had been dwelt at for 4.4 hours against 1.4. Match those two
+things and the magnet is gone. Projected clusters — the version with a mechanism, positions that would
+liquidate ahead of price — were also tested: 71% of them sat at prices that never traded, and matched
+they read +3.7pp [−5.4, +11.1]. Nothing.
+
+## The forward heatmap: scores as well on the wrong coin
+
+Chapter 1 told this one: a Coinglass-style forward map built from open-interest changes scored 2.23 times
+more liquidation dollars per hour in its hot zones than its cold zones — and 2.05 times when pasted onto a
+different coin. The model knows positions liquidate at one-over-leverage from recent price. It knows
+nothing about this coin. A one-line rule, the prior seven days' high and low, scored 2.75 times and beat it.
+
+## Cascades predict big moves: no — they *are* the move
+
+Do liquidation clusters predict a big move either way, regardless of direction? On 25 coins over six
+months, predicting a top-decile raw move (≥ 6.8% in 24 hours) on a frozen holdout: volatility alone, AUC
+0.824; volatility plus liquidation fuel, 0.812 — *worse*; liquidation alone, 0.558. Controlling for
+volatility, more fuel near price meant *fewer* big moves in both regimes. Liquidations are the effect
+(the cascade *is* the move), not a leading indicator, and whatever positioning information exists is
+already in open interest, funding and volatility.
+
+Does a cascade continue? An extreme one-sided hour (99th percentile, at least 70% one side) was followed
+by 0.90× baseline volatility after a long flush and 1.29× after a short squeeze — opposite directions,
+neither reaching the ±20% bar. The post-cascade *direction* lead — up 67–81% in the next four hours —
+appeared four separate times in the project on 9 to 931 events and never had enough of them to survive a
+correction. It is on the lead list.
+
+## The one real thing: where the stops are
+
+The same feed produced the project's single clearest structural result about levels. Forced liquidations
+are not spread evenly around price. They concentrate **30 to 40 times** more densely just beyond the
+previous seven days' high and low than elsewhere, replicated across 32 coins and every year. Leveraged
+traders put their stops where the books say to — beyond the recent extreme — and the forced closes pile
+up there.
+
+Pair that with Chapters 8 and 10: prior-day extremes, monthly lows, pivots and the visible levels are
+touched *less* often than a random price. These are two views of the same fact. The crowd's stops cluster
+beyond the obvious levels; price reaching those levels converts stops into market orders, which is why
+the "level" does not hold and why the liquidations are there. The second result also shipped as a
+warning in the trading prompt: on the short side, days with a −18-point drop in long-liquidation share
+across 25 distinct episodes marked the whale-trap pattern well enough to keep.
+
+## What to do with a heatmap
+
+Nothing predictive. The *observed* map — where liquidations actually occurred — is data and stays
+useful as a picture of where leverage sits. The forward map draws confident bands that carry no
+information about the coin under them, and the magnet claim dissolves under a two-variable match. The
+heatmap's honest use is the one the stop-clustering result implies: do not put your stop where
+everyone else's is.
+# Chapter 21 — News and the Fed
+
+"Interest rate decisions must have a huge impact." They do, and the chapter is about why that is not a
+trading signal, and about the trap that produced a spectacular false one on the way.
+
+## Catalysts: a clean null, after the trap
+
+The first question was the general one: does being near a policy release change the chance of a
+meaningful move? 986 Federal Reserve press releases from 2020 to 2026 were reconstructed from the Fed's
+yearly archives (177 of them monetary), and the probability of a 1.5-ATR Bitcoin move in the 24 hours
+after each was compared with the probability on days far from any release. The pre-declared bar was a
+three-point lift in at least five of seven years.
+
+The naive comparison said releases *suppressed* volatility: −10.8 points, z = −10.4, the kind of number
+that gets written up as a discovery. It was entirely a day-of-week artifact. Releases are dated on
+weekdays; a conservative end-of-day timestamp pushed the measurement window onto Friday or Saturday, the
+two quietest days in a week whose move probability swings 34 points (Chapter 20); and the "far from any
+release" baseline systematically excluded weekends. Event window and baseline sat at opposite ends of a
+seasonal gradient. Stratified by weekday, the monetary releases read **−0.57 points** and all releases
+−1.68, with +1.20 at 48 hours. Nothing near the bar in either direction, and the forward up and down
+excursions were symmetric (+2.71% against +2.50%), consistent with direction being a coin flip around
+news as everywhere else.
+
+## Surprises: real, large, and over before you can act
+
+The second question was sharper and needed better data. The San Francisco Fed publishes, for every FOMC
+meeting, a *surprise* measured from how interest-rate futures moved in the hundred minutes around the
+announcement. Fifty-three scheduled meetings, 2020 through September 2026, against Bitcoin's hourly
+path.
+
+| Bitcoin in the two hours from the statement | |
+|---|---|
+| range, relative to a normal day at the same hours | **2.77×** [2.45, 3.15] |
+| bigger surprise → bigger range | correlation +0.44, p < 0.001 |
+| hawkish surprise → Bitcoin down | **correlation −0.41, p 0.002** (−0.52 at four hours) |
+| surprises over 2 basis points, hawkish (n 18) | −1.34% in 2h, −2.43% in 24h |
+| dovish (n 12) | +0.70% / +1.29% |
+| the S&P 500, as a positive control | −0.73 |
+| Ether | −0.52 |
+
+Every prediction the author made about the size of this effect was too timid; direction was expected to
+be inconclusive at 53 events and it was not. This is the one place in the book where a macro variable
+moves crypto in a measurable direction.
+
+And it is not a signal, for a structural reason: the surprise is known only when the statement lands, and
+the move is mostly complete within about four hours. Bitcoin's own first two-hour move predicts nothing
+about what follows. What the result does is justify, for the first time with data, a rule the trading
+system had kept on principle alone: stand aside through the announcement, because holding through FOMC
+is a coin flip at 2.8 times the usual volatility. The week the result was computed, the third-largest
+hawkish surprise since 2020 was followed by a rally.
+
+## The hours after
+
+Were the hours after a Fed decision predictable in direction, once the surprise was known? They were two
+of the 46 states in Chapter 7's search and sat within three points of 50%, after a unit bug in the
+timestamps (microseconds read as nanoseconds, every statement landing in 1970) had put them all in the
+wrong year on the first run. Fixed and re-run; nothing moved.
+
+## What the chapter settles
+
+News does not change the odds of a move unless you are counting weekdays. A Fed surprise changes both
+the size and the direction of the next few hours, by a lot, and tells you so only once it has happened.
+The honest use of the macro calendar is the one the system makes of it: a reason to be flat for a few
+hours, never a reason to be long or short.
+# Chapter 22 — Flows, whales, funding and open interest
+
+Crypto exposes data the equity canon never had: every aggressive trade tagged by side, open interest in
+the perpetuals, funding rates every eight hours, forced liquidations, coins moving on and off exchanges.
+The intuition that this must predict something is strong — "if we knew the inflows and outflows we could
+predict what Bitcoin will do" — and it was the one category the project's own synthesis listed as
+untested until the autumn of 2026. This chapter is the record of it being tested and the one thing in it
+that pays.
+
+## Spot flow and positioning: nothing
+
+A full specification, pre-registered with development verdicts committed before the holdout was opened:
+five-minute aggressive buy and sell volume from Binance, Bybit and OKX spot (72%, 16% and 12% of the
+pooled volume), Binance perpetual flow, open interest in coins, per-eight-hour funding. 31,584 hourly
+predictions, fixed models, four purged folds, a year of holdout.
+
+| | |
+|---|---|
+| flow and open interest, added to a price-and-volatility model | ±0.002 of out-of-sample log-loss — nothing |
+| funding, added | made forecasts **worse** |
+| "a rally supported by spot buying continues" | wrong sign in development (0 of 4 folds), flat in the holdout |
+| "a leverage-driven rally is fragile" | untestable: the conjunction occurred 0 times in development, once in the holdout |
+| "a persistent seller keeps selling" | untestable at any strict threshold (3 events) |
+| the one predefined trading rule, after costs | −45% a year in the holdout (the baseline −59%); negative *before* costs |
+
+The structural reason the positioning hypotheses could not be tested is the finding: price going up and
+aggressive buying are nearly the same event. "A rally without buying" barely exists, so there is nothing
+to condition on.
+
+The one lead, which has now appeared four times in the project on 9 to 931 events and never had enough
+of them: after a liquidation cascade, the next 4 to 72 hours lean up, in three disjoint periods including
+unseen 2020–22 data (72h +0.51σ on 12 events, 49 events in all). Inconclusive after a Monte Carlo
+correction every time. It is on the list.
+
+## Exchange flows: zero
+
+Coin Metrics publishes daily Bitcoin flows onto and off exchanges, free, since 2017. The claim is that
+outflows mean accumulation and a rise. An exploratory look (disclosed in the pre-registration) showed the
+biggest-outflow decile followed by +2.2% over a week. Tested properly — entry the morning after the value
+publishes, 2-ATR stop, 3R target, a week, against the momentum-matched control:
+
+| | excess R vs matched | interval | half-years positive |
+|---|---|---|---|
+| outflow → long (the claim) | **−0.009R** | [−0.26, +0.25] | 6 of 13 |
+| inflow → short | +0.310R | [−0.001, +0.63] | 8 of 11 |
+| inflow → long (the mirror) | −0.397R | [−0.62, −0.17] | 1 of 12 |
+
+The claimed side does exactly what any long in the same state does. The other side looked like a lead:
+large-inflow days follow 24-hour declines, and those declines fail to bounce. A follow-up the same day
+tested the mechanism across *all* decline days — more inflow, less bounce? — and found it flat on Bitcoin
+(ρ −0.05) and Ether (−0.02), and the tail trade on Ether at +0.07R, inside the shuffle band. Closed.
+
+## Whales, liquidations, funding, open interest as states
+
+- **Whale prints** (futures trades over $100,000, two years, five coins): AUC 0.57 standing alone, nothing
+  added to a model with volume and volatility. Direction-flavoured whale features — buy share, imbalance
+  — at or below 0.50 on their own. Whales do not predict direction either.
+- **Daily liquidation totals and asymmetry** as model features: real, redundant (Chapter 18).
+- **Funding extremes, basis extremes, crowding** (long/short ratio), fear and greed: direction states in
+  Chapter 7's search, all within three points of 50%. The one derivatives state that leaned: an open-
+  interest surge with price up is followed by *down* 55% of the time at four hours — the opposite of
+  Murphy's rule that rising price on rising open interest is "technically strong".
+
+## The one thing that pays: the carry
+
+Every strategy in this book so far takes a direction at a short horizon with high turnover, and fails for
+the same two reasons each time. The cash-and-carry does neither: long spot, short the perpetual (or a
+dated future), and collect the funding or the basis. Delta-neutral, so the coin flip is irrelevant by
+construction; held for months, so turnover is near zero.
+
+| Binance funding, 12 coins, 2020-08 → 2026-06 | |
+|---|---|
+| annualized return on notional | **15.2%** |
+| maximum drawdown | **−3.0%** |
+| Sharpe | 6.0 |
+| by year | 2020 +8.0, 2021 **+46.3**, 2022 **−2.1**, 2023 +6.3, 2024 +12.5, 2025 +3.3, 2026 +20.6 |
+
+The Sharpe of 6 excludes the risks funding exists to pay for: the venue (FTX is the reference case; the
+funding series shows nothing and the position went to zero), liquidation of the short leg if the two legs
+are not cross-margined (a 29% rally at Coinbase's margin rate converts a hedged position into a realized
+loss), and the fact that it earns least in bears, when longs stop paying up. Measured at the venue this
+trader can actually use: Coinbase lists dated nano futures whose basis was 12.5% annualized on the day of
+measurement; selling one against coins already held nets about 12%; buying the spot leg at the trader's
+actual maker tier nets about 9%. Below roughly $50,000 of capital the operational burden is not worth
+it. It is monitored, read-only, in the system.
+
+## What the chapter settles
+
+The order flow, the positioning and the on-chain flows carry no direction. Where they carry information
+(activity), the volatility features already had it. The one thing in the derivatives market that pays
+is the thing that requires no forecast: being paid to hold the hedge someone else wants. It is
+underwriting, not trading, and it is the only strategy in the book with a positive sign after costs that
+is not a lead.
+# Chapter 23 — Cycle indicators
+
+MVRV, SOPR, NUPL, the Puell multiple, hash ribbons, the Pi-cycle top, stock-to-flow, the rainbow chart.
+Crypto's on-chain data produced a generation of "cycle indicators" that call market tops and bottoms on a
+multi-year scale. This chapter is short and descriptive by design, because the honest statement about
+all of them is in the sample size.
+
+## Hash ribbons
+
+Charles Edwards's indicator: when the 30-day average of Bitcoin's hash rate falls below the 60-day
+average, miners are capitulating; when it recrosses above, the capitulation is over and it is time to
+buy. Coin Metrics' free daily hash rate since 2016 gives 25 such "buy" signals since 2017.
+
+| Bitcoin after a hash-ribbon buy | +30d | +90d | +180d | +365d |
+|---|---|---|---|---|
+| mean after a signal (n 25, fewer at long horizons) | +0.2% | +12.1% | +37.7% | +82.1% |
+| mean on *all* days since 2017 | +6.3% | +21.9% | +50.8% | +107.7% |
+| probability of a positive 180 days | 0.60 | | | all days: 0.58 |
+
+The signal days are ordinary days. Five of the last eight signals (2025–26) were followed by declines of
+15–45% over the following year.
+
+## MVRV
+
+Market value divided by realized value — the price relative to the average price at which coins last
+moved. Below 1, the average holder is underwater; above 3, euphoric.
+
+| since 2017 | days | episodes | +90d | +180d | P(+180d > 0) | +365d |
+|---|---|---|---|---|---|---|
+| **MVRV < 1** | 319 | **8** | +36.3% | **+91.6%** | **0.89** | +111% |
+| MVRV > 3 | 200 | 15 | +17.1% | +52.5% | 0.45 | +14.5% |
+
+MVRV below 1 has marked the bottom of every cycle in the sample. Eight episodes is a description of
+three bear markets. It is a holding-scale signal that fires for weeks every three or four years, and
+nobody can run a test on three observations of anything. The same is true of every top indicator: the
+Pi-cycle has called three tops; stock-to-flow has had one full cycle to be right and one to be wrong.
+
+## Why this chapter is one page
+
+Everything else in this book was testable because the events were numerous: tens of thousands of
+candles, hundreds of crosses, dozens of expiries. The cycle indicators have between three and twenty-five
+events each in the entire history of the asset. The methods of Chapter 2 cannot be applied; a confidence
+interval around eight episodes is the width of the market. The indicators may well be right — MVRV below
+1 *should* mark capitulation, for a mechanism everyone understands — and the book can say only that the
+record so far is consistent with that and cannot distinguish it from three lucky bottoms. A reader who
+acts on them is acting on a mechanism and a story, not a measurement, and should know which.
+# Chapter 24 — Size is predictable
+
+After twenty chapters of nulls, this is the first of five about what the data does contain. It is the
+single positive regularity the project found, and it is the one that every indicator in the canon
+was accidentally measuring while claiming to measure direction.
+
+## Volatility clusters
+
+Large moves follow large moves. This is the oldest stylized fact in finance (Mandelbrot, 1963) and on
+crypto it is strong enough to model. The production system's model predicts whether a move of at least
+1.5 ATR in the trade's favour occurs within the next 24 hours — a question about *size*, with the side
+chosen separately — from 110 features. Out of sample:
+
+| crypto, 145,045 daily bars, 77 coins | |
+|---|---|
+| walk-forward AUC | **0.674** (folds 0.672 / 0.670 / 0.678) |
+| precision in the top decile | 76.6% against a 50.5% base |
+| stocks, 252,215 bars, 159 symbols | AUC 0.686, top decile 78.3% |
+
+| model says | crypto, realized | stocks, realized |
+|---|---|---|
+| 30–50% | 39.4% | 38.9% |
+| 50–60% | 55.9% | 55.0% |
+| 60–70% | 64.1% | 66.5% |
+| **70–85%** | **75.9%** | **73.8%** |
+
+The calibration is monotone and survives live forward grading. This is a real, exploitable regularity.
+
+## And it says nothing about the side
+
+The first-passage test: when the model is confident, does price reach +1.5 ATR *before* −1 ATR more often?
+
+| model score | P(reaches 1.5 ATR at all) | P(+1.5 before −1) | random-walk value |
+|---|---|---|---|
+| 0.0–0.5 | 51% | 38% | 40% |
+| 0.7–1.0 | **64%** | 39% | 40% |
+
+The probability of a meaningful move climbs 13 points with the score. Which barrier comes first stays
+pinned at the random-walk value and does not move with the score — even when a directional filter (the
+daily stochastic) picks the side. The move gets more likely. The way stays a coin flip.
+
+The same thing appeared, independently, three times in the autumn of 2026. A model trained to detect
+the start of a 15% *rally* within 72 hours (AUC 0.66–0.73, and timely: lagging its inputs by 30 bars
+cost 0.15–0.20 of AUC) ranked 15% *crashes* at 0.55–0.63 with the same score — it is a volatility detector
+with a longer horizon. The features that precede rallies — ATR, Bollinger width, volume, ADX, time since
+the last big move — precede crashes identically; the one clear difference ran the wrong way (crashes
+follow larger run-ups and larger open-interest build-ups). And the Bollinger squeeze, the canon's own
+"big move coming" signal, predicts a big move in either direction equally.
+
+## What a squeeze actually gives you
+
+The 3-ATR up bar of Chapter 7 is the cleanest example of size without side. Over the 72 hours after one,
+on 77 coins:
+
+| after a ≥ 3-ATR up bar, 72h | |
+|---|---|
+| probability of a move of at least +30% | 5.0% |
+| probability of at least −30% | 1.1% |
+| mean of the up tail | +29.6% (maximum +161%) |
+| mean of the down tail | −17.5% |
+| mean of all outcomes | +0.27% |
+| probability of down | 57% |
+
+The frequencies of big moves are not symmetric — the right tail is five times as common and nearly twice
+as large — and the *average* outcome is a quarter of a percent, because most squeezes are followed by a
+small giveback. You can know that a large move is coming. You cannot know its sign, and the sign is where
+all the money is.
+
+## How often, on the coins that matter
+
+For a trader who holds Bitcoin, Ether, Solana and XRP, episodes per year of a 7-day move (a run of
+qualifying bars counted once), 2020 to mid-2026:
+
+| 7-day move | BTC | ETH | SOL | XRP |
+|---|---|---|---|---|
+| ≥ +10% | 28 | 40 | 48 | 36 |
+| ≥ +20% | 8 | 17 | 28 | 14 |
+| ≥ +30% | **1.4** | 6 | 13 | 8 |
+| ≥ +50% | **never** | 0.6 | 5 | 3 |
+| ≤ −30%, for scale | 1.1 | 2 | 3 | 3 |
+
+A 30% week is a once-or-twice-a-year event on Bitcoin and roughly monthly on Solana and XRP, which carry
+two to three times the ATR. A 50% three-day move has happened zero times on Bitcoin and Ether in six and a
+half years, four times on Solana, sixteen on XRP. The right tail that pays a convex structure barely
+exists on Bitcoin.
+
+## What this chapter is for
+
+Everything in Part VII rests on it. If size is predictable and side is not, then the structures that make
+money are the ones that profit from size without betting on side — and Chapter 25 is about those. And
+the indicators of Part V turn out to have been doing something after all: an RSI at 90 or a Bollinger
+squeeze does tell you the next bars will be large. It was the arrow the books painted on it that was
+never there.
+# Chapter 25 — Structures that don't forecast
+
+If the size of the next move is predictable and its direction is not, the question becomes: is there a
+way to be paid for a move whose direction you do not know? There are three, and this chapter measures
+them, with the fee as the hinge in every case.
+
+## The convex trade
+
+Enter in either direction when the volatility model says a large move is likely; risk one unit; let the
+winner run to five; give up after 72 hours. The arithmetic depends on fat tails: a random walk reaches a
+5R target before a 1R stop 17% of the time, and on crypto with a tail-gated entry it happens **29%** of
+the time, because big moves are more common than a Gaussian says. On 20,053 such trades:
+
+| tail-gated convex trade, 1R stop / 5R target / 72h | |
+|---|---|
+| gross expectancy | **+0.151R per trade** |
+| 5R win rate | 11.8% (most trades lose their 1R) |
+| break-even round-trip cost | **0.238%** |
+| at a retail perpetuals fee of ~0.25% | **−0.008R** |
+| at Binance regular fees (~0.07–0.13%) | +0.07 to +0.11R |
+
+The edge is real and a retail fee eats exactly all of it. Any venue below about 0.20% round trip is
+solidly positive. Nothing in this chapter changes the fact that the trader this book was written for
+could not run it at their venue when it was measured.
+
+Two refinements that are *not* forecasts beat the single-shot version:
+
+| structure | net R per signal (Binance fees) |
+|---|---|
+| single trade, 1-ATR stop, 2-ATR trailing stop | +0.060 |
+| **pyramiding into confirmed winners** (add every 1.5 ATR, max two adds) | **+0.216** |
+| re-entering after a breakout resets | +0.157 |
+| re-entering blindly after a stop | −0.03 to −0.06 — hurts |
+
+Pyramiding is capital-efficient, not just leverage: normalized per unit of capital it earns 2.3 times the
+single shot at an average of 1.6 units, and it beats a flat triple-size position. The difference between
+pyramiding (works) and blind re-entry (fails) is start versus continuation: re-entry re-bets the random
+*start* of a move; pyramiding presses an *established* one. A shuffle test confirms the edge lives in the
+path and not in the fat tails alone — shuffling the order of each trade's bars, which preserves the
+magnitudes and the endpoints, drives both versions negative.
+
+Conditional drift explains which path structure: after a first half-ATR move up, price continues 53% of
+the time and the drift fades; after a first half-ATR move down, it continues 57% and the drift *grows*
+(+0.27% at 24h, +0.37% at 48h in ATR units). Up-moves chop and you earn convexity; down-moves cascade and
+you earn drift. Most of the expectancy is the short leg pyramiding into downside cascades, which carries
+its own unmodelled risks (borrow spikes, squeezes, exchanges actively dampening cascades) and is more
+decay-prone than a structural edge.
+
+Two more honest numbers. The trailing-exit version wins 31% of its trades with a median outcome of −1R;
+the expectancy comes entirely from the third that trail out at +2.3R on average. It is behaviourally
+brutal, and the live paper-trading record (Chapter 27) shows what eight straight stops feel like. And the
+widest "take-profit" levels in the sweeps — 8 or 12 ATR, 23% to 34% moves — were reached 7% and 2% of the
+time; a wide target is a cap that almost never binds, not a level price goes to.
+
+## The carry
+
+Chapter 22 measured it: 15.2% a year on Binance funding with a 3% drawdown; about 12% net selling a dated
+Coinbase future against coins already held, about 9% buying the spot leg at the trader's actual fee tier.
+It is in this chapter because it is the purest case of the principle: a long spot position and a short
+future *cannot* be hurt by direction, and the return is the price other people pay to be leveraged. It
+earns least in bear markets, needs cross-margining or a cash cushion against a rally liquidating the
+short leg, and is not worth running below about $50,000. It is the only strategy in the book with a
+positive sign after costs that is not a lead.
+
+## Stop width and the reward-to-risk lever
+
+Two execution results that are structures, not forecasts. A wider stop on long trades — 4 ATR against the
+canonical 2 — earned **+0.036R per trade**, positive in **10 of 10** half-year periods including both bear
+markets, the single best-validated result in the project. It works because crypto's noise at a 2-ATR
+distance stops out trades that would have paid, and it has nothing to do with knowing the direction.
+
+And the reward-to-risk ratio turned out to be the *larger* lever: at a fixed 2-ATR long stop, moving the
+target from 0.75R to 5R was worth +0.056R, more than the entire stop-width effect, monotone across every
+cell of the grid. The shipped short geometry (2 ATR at 1.5R) sat in the worst region of its own grid;
+moving it to 1 ATR at 5R gained +0.034R with the interval clear — and failed the pre-declared period test
+at 5 of 10 half-years, so nothing shipped. Real in aggregate, not stable within the window: a regime
+finding, not a geometry finding.
+
+## The principle
+
+A trade that needs to know which way price goes has, in this book, zero expectancy before fees. The
+three things that made money — the convex trailing trade, pyramiding, the carry — share one property:
+they are paid by the *existence* of large moves (or of leverage demand), not by foreseeing them. That is
+not technical analysis. It is the arithmetic of fat tails, and it is the only arithmetic in the book that
+came out positive.
+# Chapter 26 — Management rules the books argue about
+
+Entry signals are only half of a trading book. The other half is management: where to put the stop, when
+to move it to break-even, whether to take partial profits, how to trail. These rules are easier to test
+than entries because they can be measured *paired* — the same trades, with and without the rule — and this
+chapter is what came back.
+
+## Break-even stops
+
+The most-argued rule in the retail canon. Move the stop to entry once the trade is +1R, so a winner cannot
+become a loser. Critics say it creates a "graveyard" of trades stopped at break-even that then hit their
+targets. The system this book comes from did exactly this — took half off and moved the stop to entry at
++1R on every trade — and had never measured it. Paired on 81,000 tradable bars at the system's own
+geometry:
+
+| | long | short |
+|---|---|---|
+| break-even stop minus holding the original stop | −0.001R [−0.004, +0.002] | +0.006R [−0.004, +0.015] |
+| the live rule (half off + break-even) minus holding | −0.005R | +0.004R |
+
+All 40 cells within ±0.02R. The critics' graveyard — stopped at break-even, then the target prints — is
+3% to 13% of break-even exits; being saved from a full stop is two to ten times as common; the two cancel.
+What the rule does is raise the win rate by one to seven points and cut the variance of outcomes by
+6–20% at unchanged expectancy. It costs about 0.017R only at 3R targets, where half the position is
+capped at 1R. The rule stays, and the win count it produces flatters the edge.
+
+## Tight stops
+
+"Risk 0.25 ATR to make 0.75." Tested on 300 cells across hourly, two-hour and four-hour scales, stops
+from a quarter to three ATR, reward-to-risk from one to five, momentum and fade rules, on five coins'
+five-minute paths. Net R was approximately minus the fee in R in every cell; gross within ±0.04R of
+zero; the win rate was the zero-edge rate for the ratio. A quarter-ATR stop on hourly bars is 0.18% of
+price, so a 0.18% round trip is 0.78R per trade. A tight stop never changes the odds. It changes what
+share of your risk unit is spent before the trade starts.
+
+## Trailing, time stops, close-only stops, the tighten rule
+
+From the management battery, paired against holding the stop at the system's geometry:
+
+| rule | long | short |
+|---|---|---|
+| trail the stop under swing lows, no target | **+0.030R**, 12 of 13 half-years (Holm 0.060) | |
+| stop triggered only on a 4H close, not a wick | +0.019R (under the 0.02 bar) | −0.012R |
+| time stop | immaterial | |
+| take profit at 90% of the target | immaterial | |
+| the system's own 6-hour stop-tighten rule | −0.004R | +0.001R |
+
+Zero of twelve material. The trailing stop is the one management idea with a lean, and it is the same
+idea that drove Chapter 25's convex trade: let the winner run with no cap.
+
+## Targets snapped to levels
+
+The target-selection system snapped take-profit levels to nearby support and resistance. Measured
+against a fixed ATR multiple, snapping *lowered* expectancy — a win-rate illusion, because the nearer
+target is hit more often and pays less. Combined with Chapter 25's reward-to-risk result (farther is
+monotonically better) and Chapter 8's (levels are not special), the three agree: put the target where the
+arithmetic says, not where the chart does.
+
+## Pyramiding and streaks
+
+Pyramiding into established winners (+0.216R per signal against +0.060 single-shot) is Chapter 25's
+result and the one management rule from the canon — Murphy's chapter 16, Livermore — that the data
+strongly supports. Its cousin, "cut size after a losing streak, raise it after a winning one", was never
+tested here; at 72-hour horizons trades are nearly independent and the prior is zero.
+
+## What the chapter settles
+
+Of the management rules the books argue about, one matters (let winners run; pyramid into them), one is
+pure arithmetic (a tight stop only changes the fee's share), and the rest — break-even, partials, time
+stops, close-only, snapping to levels — move the win rate and the variance without moving the
+expectancy. The argument between the books about break-even stops has an answer, and the answer is that
+both sides were describing the same zero from different ends.
+# Chapter 27 — Buy and hold beat everything
+
+In every head-to-head comparison this project ran, the best-performing strategy was buying and holding.
+
+| strategy, 2020 → 2026 where comparable | result | what killed it |
+|---|---|---|
+| directional setups (the original design) | direction ~50% | already in the price |
+| tail-gated convex perpetuals | +0.151R gross, **−0.008R** at retail fees | the fee |
+| buying volatility (straddles) | −0.1 to −1.4% per trade at zero friction | the premium is positive |
+| selling volatility, defined risk | +1.37% per trade on BTC, 4 of 6 years | no retail options access |
+| the 200-day regime rule, long and short | 325%, −82% max drawdown | gave the bear gains back in the chop |
+| defensive flat (long or cash) | 218%, **−60%** max drawdown | missed its return bar by 4 points |
+| cross-sectional momentum (buy the strongest alts) | **−28%** net, Sharpe −0.06 | negative even gross |
+| 33 trend-following holding rules | most beat B&H on Sharpe | indistinguishable from the best of 33 by luck |
+| cash-and-carry, covered | ~8–12% net | needs ~$50k+ to be worth running |
+| **buy and hold** | **561%** | **—** |
+
+## What the live record says
+
+The system's own paper trader — the scanner's signal run mechanically against the real Coinbase order
+book, fills walked through the live asks, fees and slippage included — ran from late August 2026. Over
+301 signal runs it opened nine positions, all short, none on Bitcoin, which never passed its entry gate.
+Eight closed, all by stop, for −5.7% of a $25,000 paper account. One of the eight was a software defect
+(a 26-hour-old print from the thin XRP contract triggered a stop six minutes after entry, at a price spot
+never approached); the other seven were two bets, not seven — a cluster on 11 September and a cluster
+around the 16 September Fed meeting, opened two hours after the statement, inside a window the system has
+blocked since. Seven straight stops at that structure's hit rate is a one-in-two to one-in-three outcome
+under the backtest's own numbers. The record cannot yet distinguish the claimed +0.22R per trade from
+zero, and at ten trades a month it will not be able to in November either: the standard error at that
+pace is ±0.35R. What it has already settled is that execution costs are not the problem — fees ran at
+0.11R per trade and stop slippage at 0.03R, matching the model.
+
+## By coin
+
+For a trader who holds Bitcoin, Ether, Solana and XRP:
+
+- **Bitcoin** is the worst of the four to trade actively and the best to hold. Its ATR is 1.55% against
+  2.1–2.8% on the others, so a 0.171% round trip costs about 0.055R at a 2-ATR stop — more than the
+  system's best per-trade edges, which are +0.02 to +0.04R pooled across 24 coins. It has had one 30% week
+  a year, never a 50% one, and never a 30% three-day move. The right tail that pays a convex structure
+  does not exist on it. What has paid on Bitcoin: holding it; the covered carry; and, as a near-miss worth
+  re-running, the defensive-flat rule that removed the 2025–26 crash at a 29% cost.
+- **Ether** sits between: 6 thirty-percent weeks a year, 0.6 fifty-percent ones.
+- **Solana and XRP** are the only two where tail events are frequent enough — roughly monthly at 30%,
+  three to five times a year at 50% — for a convex structure to see a dozen chances a year, at double
+  Bitcoin's volatility and stop distance. They are also where the trend-following rules were the most
+  misleading (the 200-day rule had a negative six-year return on XRP) and where the alt-bleed is worst
+  (the universe is up in 43% of 30-day windows).
+
+## What to actually do
+
+Stated as the measurements support it, not as advice:
+
+1. **Own the asset whose drift you believe in, and stop trying to time it.** Every timing rule in this
+   book is at chance or under its fee, and the one holding rule that beat buy-and-hold's drawdown cost
+   29% of its return.
+2. **If you want yield on coins you hold, the carry is the one measured positive.** Covered, at a venue
+   with cross-margining or a cash cushion, above the capital floor where the operations are worth it.
+3. **If you want to trade, trade a structure that does not need a direction, mechanically, on a venue
+   under 0.2% round trip, on the coins with tails.** The convex trailing trade with pyramiding. Accept a
+   31% win rate and a median trade of −1R. Do not skip signals; the project's own test of an AI judge
+   choosing which signals to take found that every judgment layer subtracts.
+4. **Stand aside through FOMC.** The one macro event with a measured direction effect, over before it can
+   be acted on, at 2.8 times the volatility.
+5. **Do not put your stop where the books say to.** Forced liquidations cluster 30–40 times more densely
+   just beyond the previous week's high and low, and the visible levels are touched less than random.
+6. **Treat everything else on the chart as decoration**, which is what the measurement says it is.
+
+## The cheapest thing in this project
+
+The expensive path would have been to trade the hypotheses. At 0.25% per round trip on a $28,000
+account, a hundred trades a year is about $7,000 in fees before the coin flip does its work, and months of
+it would have taught the same lesson far less clearly, because luck and strategy are indistinguishable
+without the measurement that produced this book.
+# Chapter 28 — The lead list
+
+A book that tests fifty claims against controls will produce a handful of results that are positive and
+not established, and the way it treats them is the test of whether it has learned anything from the
+field it criticizes. These are the leads, with the number, the size of the sample, and the bar they did
+not clear. None is a finding. Each is a candidate for a *forward* look — on data that did not exist when
+it was found — because another backtest on the same six years can only re-find it.
+
+| lead | where | number | sample | why it is under the bar |
+|---|---|---|---|---|
+| a resting long limit at the midpoint of a bullish fair-value gap | Ch. 11 | +0.038R per opportunity; **+0.036R [+0.006, +0.067] over a matched random limit**; 8 of 12 half-years | 20,072 | absolute interval includes zero; bearish mirror flat; the first visible-level limit not to lose to its control |
+| five consecutive strong same-colour 4H bars continue | Ch. 15 | up **+0.74R [+0.16, +1.27]**, down +0.30R | 80 / 83 | carries a battery-wide Reality Check (p 0.014) with no cell passing its own bar; conflicts in sign with the chase guard |
+| downside breaks of tight 4H rectangles continue | Ch. 14 | +0.47 [+0.14, +0.80] and +0.53R [+0.02, +1.06] | 150 / 99 | same battery; upside breaks ≈ 0 |
+| Kaufman's efficiency-ratio gate on the 50-day holding rule | Ch. 17 | top rule on SOL, XRP and the basket at half the volatility; Sharpe +0.5 to +1.0 over buy-and-hold | 3 of 5 assets | one of 33 rules under a Reality Check that says the best of 33 proves nothing; the three assets co-move |
+| next-day reversion after narrow breadth or a down day across alts | Ch. 19 | BTC up 55–57%, alts 58–60%, +4 to +7pp | 490 days | no interval past 55%; the own-move reversal seen cross-sectionally |
+| the quiet before expiry and on US holidays | Ch. 20 | |return| 0.73–0.77× with intervals clear of 1 | 58–72 | under the 20% size bar; a size effect, no direction |
+| three white soldiers continue; three black crows reverse | Ch. 13 | +0.44R [+0.17, +0.70]; 57% reversal | 170 / 186 | Holm 1.0; the five-bar version above is the sharper form |
+| the first day of the month | Ch. 20 | up 57%, +0.9% mean; the last day up 43% | 1,522 coin-days, 72 months | pooled interval [0.45, 0.55] |
+| post-liquidation-cascade recovery | Ch. 12, 22 | up 67–81% in the next 4h; right sign in three disjoint periods | 9 to 931 events, 49 in all | inconclusive after Monte Carlo correction four times |
+| RSI holding above 50 for three bars, long; the Ichimoku TK cross, long | Ch. 16 | +0.057R, 13 of 13 half-years; +0.108R | | p 0.07 and 0.055 before correction, 1.0 after |
+| daily bearish crosses short better in a falling BTC regime | Ch. 5 | +0.115R vs +0.019R, 21 of 24 symbols | | p 0.29; post hoc |
+| the defensive-flat holding rule | Ch. 5 | −2.6% in the 2025–26 bear vs −66.5%; 29% of return given up | one rule | missed a pre-declared 25% tolerance that was arbitrary |
+| ETH's Monday after monthly expiry | Ch. 20 | +1.36% [+0.12, +2.71] | 71 | not pre-declared |
+| the FOMC stand-aside | Ch. 21 | 2.8× volatility, direction set by the surprise | 53 | not a signal — a reason to be flat |
+
+## How to treat a lead
+
+1. **Pre-register the forward look before the data exists.** The rule, the horizon, the control, the bar,
+   in a committed note. A lead found by selection and re-tested on the data that selected it is the
+   definition of a backtest artifact.
+2. **Count the sample in weeks.** Most of these need a year or more of new data to reach a verdict; the
+   five-bar streak at 80 events over six years will need several.
+3. **Compute the fee first.** Several of these are 0.05R leads on structures whose fee is 0.03–0.06R.
+4. **Accept that most will evaporate.** That is what a lead list is for: the ones that survive a forward
+   look are the only kind of result this book would print as a finding, and it has printed none.
+
+## The honest summary
+
+Eight books mapped, ten gap families run, about six hundred thousand events in the final batteries alone,
+zero supported cells. Direction is not predictable from anything that can be stated as a rule. Size is.
+The returns that exist come from holding through drift, from carry, and from convex structures that do not
+forecast. The leads above are what remains, and the right next step for every one of them is a forward
+log, not another backtest.
+# Appendices
+
+## A. Data, code and the reproducibility record
+
+**Data.** Binance spot and USDⓈ-M perpetual klines (hourly for 24 symbols, 4-hour with 110 engineered
+features for 77 crypto symbols and 159 US stocks), 2020-01 → 2026-06/07; Binance Vision daily archives
+(aggregated trades, open interest, funding); Bybit and OKX spot trades (five-minute aggregates);
+Coinbase Exchange hourly BTC-USD (2020 → 2026); Upbit KRW-BTC and KRW-USDT hourly; Coin Metrics
+community daily series (exchange flows, hash rate, MVRV; non-commercial terms); the SF Fed's Monetary
+Policy Event-Study Database (FOMC surprises); the project's own forced-liquidation feed (ten symbols,
+from 2026-08-23) and paper-trading log. Development ends 2025-12-29; the holdout is 2025-12-29 →
+2026-07-31 and was opened once (Chapter 7).
+
+**Method.** Every test is a Python script in `ml-training/` reading those files, with a research note in
+`docs/research/` committed *before* the script ran. Shared machinery: `_payoff.py` (the trade simulator —
+market and resting-limit entries on hourly paths, ATR stops and targets, time exits, fees; versioned, with
+parity tests), `_canon_common.py` (bars, matched-cell controls, week-cluster bootstrap, Holm, White's
+Reality Check), `channel_breakout_test.py` and `level_validation.py` (the momentum bins and the ATR series
+every battery reuses).
+
+**The record.** Pre-declaration commit → results commit, by chapter:
+
+| chapter | note | pre-declared | results | script |
+|---|---|---|---|---|
+| 1, 8 | `level-chart-lines.md` | `2b1715f` | | `chart_levels_test.py`, `level_control_diagnostic.py` |
+| 5 | `regime-hold.md`, `five-hypotheses.md` | (frozen 2026-08-23) | | `regime_hold_test.py`, `h1_horizon_test.py` |
+| 6 | `ma-cross-direction.md` | `53eb627` | `5072e80` | `ma_cross_direction.py` |
+| 7 | `conditional-direction-search.md` | `bed7750` | `967dc03` | `cond_direction_*.py` |
+| 7 | `rally-precursors.md` | `78c2b23` | `1fd0cc3` | `rally_precursors.py`, `rally_model.py` |
+| 5 | `indicator-regime-sweep.md` | `028ab33` | `b8a0c65` | `indicator_regime_sweep.py` |
+| 9 | `channel-breakout.md`, `channel-rail-fade.md`, `level-trend-channels.md` | `93c69d8`, `540ea37` | | `channel_breakout_test.py`, `channel_fade_test.py`, `level_channel_test.py` |
+| 8, 10, 16, 26 | `cryptocred-battery.md` | `25a6137` | | `cred_signals.py`, `cred_management.py`, `cred_levels.py` |
+| 11 | `gap-fill-myths.md` | `5e40c4f` | `676433d` | `gap_fill_myths.py` |
+| 12 | `liquidation-magnet.md`, `liquidation-heatmap-forward.md` | `e75ecf8`, `1e0541a` | | `liq_heatmap.py` |
+| 13 | `candlestick-battery.md` | `3f63067` | `25c5225` | `candlestick_battery.py` |
+| 14, 15, 20, 16, 19, 23 | `canon-remainder.md` | `ba10911` | `1d2f090` | `chart_patterns_objects.py`, `calendar_effects.py`, `leftovers_battery.py`, `cross_section_states.py`, `onchain_descriptive.py` |
+| 17 | `trend-systems-holding.md` | `3f63067` | `25c5225` | `trend_systems_holding.py` |
+| 19 | `btc-alt-lead-lag.md` | `5e40c4f` | `676433d` | `btc_alt_lead_lag.py` |
+| 21 | `fomc-surprise-btc.md`, `news-catalyst-test.md` | `35ac4f9` | | `fomc_surprise_test.py`, `news_catalyst_test.py` |
+| 22 | `flow-positioning-direction.md`, `flow-presample-h3-h4.md`, `exchange-flow-direction.md`, `exchange-flow-mechanism.md`, `funding-carry.md` | `cc8ffaa`, `4966bf8`, `b8edc84`, `947d84f` | `0e36916` | `flow_direction_test.py`, `flow_presample_test.py`, `exchange_flow_test.py`, `exchange_flow_mechanism.py` |
+| 24, 25 | `strategy-variance-harvest.md`, `stop-width.md`, `stop-target-joint.md` | `e286e31` | | `barrier_ordering.py`, `strategy_pyramid.py`, `conditional_drift.py`, `phase3_stop_width_test.py` |
+| 26 | `break-even-stop.md`, `intraday-geometry-grid.md` | `263abbe`, `b60a332` | | `break_even_test.py`, `intraday_geometry_grid.py` |
+| 3 | `edge-leak-daily-candle.md`, `external-paper1-audit.md` | `c673967` | | `direction_leak_audit.py`, `paper1_placebo.py` |
+
+The synthesis the book is drawn from is `docs/research/what-we-tried.md`; the graveyard with every
+killing number is `rejected-hypotheses.md`; the methodology and its standing rules is
+`edge-methodology.md`; the eight-book coverage map is `ta-canon-coverage.md`.
+
+## B. The battery tables
+
+The full cell-level tables are in the notes above and in `ml-training/flow_data/` as CSV (`g1_*` through
+`g10_*`, `ma_cross_cells.csv`, `cond_direction_states_dev.csv`, `rally_precursors_cells.csv`). A summary of
+every verdict the book reports:
+
+| battery | cells | supported | not supported | inconclusive |
+|---|---|---|---|---|
+| indicator × regime (Ch. 5) | 24 | 0 | 0 | 24 |
+| conditional direction states (Ch. 7) | 138 | 1 (and not tradeable) | — | — |
+| rally-precursor cells (Ch. 7) | 308 | 0 | — | — |
+| golden / death cross (Ch. 6) | 10 | 0 | 5 | 5 |
+| CryptoCred entries / management / levels (Ch. 8, 16, 26) | 24 / 12 / 7 | 0 / 0 / 0 | 2 / — / — | — |
+| gap fill, CME and FVG (Ch. 11) | 2 coins + 2 sides | 0 | 1 | 3 |
+| BTC → alt lead-lag (Ch. 19) | 6 + correlations | 0 | all | — |
+| trend holding systems (Ch. 17) | 5 assets × 33 rules | 0 | 4 assets | 1 |
+| candlesticks (Ch. 13) | 91 | 0 | 1 | 90 |
+| chart patterns (Ch. 14, 15) | 38 breakout + 17 busted | 0 | 2 | 53 |
+| calendar (Ch. 20) | 14 | 0 size, 0 direction | — | — |
+| leftover indicators (Ch. 16) | 26 | 0 | 1 | 25 |
+| cross-sectional states (Ch. 19) | 118 | 0 | 44 | 74 |
+
+## C. Reading the eight books: a verdict each
+
+- **Murphy, *Technical Analysis of the Financial Markets* (1999).** The encyclopedia of the chart canon.
+  Every chapter maps to a tested result here and none of its signal chapters survives; its risk chapter is
+  fine; its open-interest rule 1 is contradicted on perpetuals. Read it to know what everyone else is
+  looking at.
+- **Bulkowski, *Encyclopedia of Chart Patterns* (3rd ed., 2021).** The most statistical book in the field
+  and it has no control group; its "average rise after a pattern" is the average rise after a strong bar.
+  Chapter 14.
+- **Nison, *Japanese Candlestick Charting Techniques* (2nd ed., 2001).** Twenty-two patterns at 50.06% on
+  111,314 events; his context rule adds nothing; a third of his patterns need gaps a 24-hour market does
+  not have. Chapter 13.
+- **Kaufman, *Trading Systems and Methods* (6th ed., 2019).** The systems encyclopedia, with code. Its
+  trend-system comparisons reproduce here and fail the correction; its efficiency-ratio noise gate is the
+  one lead the trend chapter produced. Its testing chapters are good.
+- **Grimes, *The Art and Science of Technical Analysis* (2012).** The one practitioner who tests against a
+  baseline; his "two forces" framing is this book's central finding stated in 2012; his pullback template
+  is at zero on crypto. Worth reading for the method, not the trades.
+- **Aronson, *Evidence-Based Technical Analysis* (2007).** The methodology the field ignored: objective
+  rules, controls, data-mining bias, White's Reality Check, 6,402 rules on the S&P with zero survivors. The
+  book this one is a crypto appendix to.
+- **Douglas, *Trading in the Zone* (2000).** No rules to test. One true prescription at length — run the
+  edge mechanically and stop judging trades — and a sample size (twenty trades) an order of magnitude too
+  small.
+- **López de Prado, *Advances in Financial Machine Learning* (2018).** Not technical analysis; the method
+  of the volatility model. Triple-barrier labels, meta-labeling and purged cross-validation are already
+  his; two concrete notes for the next retrain.
+
+## D. Glossary
+
+- **ATR** — average true range, the typical bar-to-bar movement of a coin, used as the unit for stops,
+  targets and distances so that coins of different prices and volatilities compare.
+- **R** — one unit of risk: the distance from entry to the initial stop. A trade that makes twice what it
+  risked is +2R. "Per opportunity" means an unfilled resting order counts as 0R.
+- **Base rate** — how often the outcome happens anyway, in the same coin over the same half-year. Every
+  hit rate in the book is reported against it, because a 64% "down" rate in a market that is down 60% of
+  the time is four points, not fourteen.
+- **Matched control** — the comparison that differs from the claim in only the one respect the claim is
+  about: a random price the same distance away; a bar with the same one- and six-bar return in ATR that
+  did not form the pattern; the same map on a different coin.
+- **Cluster** — the unit of independent evidence. Coins move together, so the book counts calendar weeks
+  (and, where wider, coins) rather than events when it builds a confidence interval.
+- **Holm** — a correction for testing many cells at once; the smallest p-value is multiplied by the number
+  of cells, the next by one fewer, and so on.
+- **White's Reality Check** — a correction for picking the best rule from a universe: resample the data,
+  recompute every rule, and ask how often the best of the resampled universe beats the real best.
+- **Holdout** — the last six months of data, set aside before any test was designed and opened once, for a
+  result that already passed on the earlier data.
+- **Supported / not supported / inconclusive** — the three verdicts, against bars written down before the
+  test ran. *Inconclusive* means the data could not tell at this sample size; it never means "maybe".
+- **Lead** — a positive result that did not clear its bar, listed for a forward look on new data and
+  never treated as a finding.

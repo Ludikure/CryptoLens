@@ -643,6 +643,18 @@ Reverse-chronological log of major architectural changes. New sessions should sc
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
 
+### 2026-10-18g — A book draft from the vault: *Nothing on the Chart*
+
+User: *"I think it would be useful to publish a book that demystifies all those myths"*, then *"I bet you can
+write it up in a day."* First complete draft in `docs/book/` (28 chapters + 4 appendices, ~32,000 words,
+`MANUSCRIPT.md` is the concatenation): Part I the method (controls, pre-registration, the six failure modes),
+Parts II–VI the myths with their numbers (direction, levels, lines, gaps, liquidations, candlesticks,
+patterns, oscillators, trend systems, volume, lead-lag, calendar, news, flows, cycle indicators), Part VII
+what survives (size, non-forecasting structures, management rules, buy-and-hold, the lead list). Every number
+is drawn from a vault note; Appendix A maps chapters to notes, scripts and pre-declaration / result commits.
+**Not yet done:** a second verification pass of every table against its note; figures; title; the Coin
+Metrics licence for the on-chain table. Research-layer only; no code change.
+
 ### 2026-10-18f — The rest of the canon queue run (G4, G7–G10): zero SUPPORTED; a battery-level rejection recorded as a lead list
 
 User: *"Proceed with the rest."* Pre-declared at `ba10911` (`docs/research/canon-remainder.md`); 24 symbols (77 for

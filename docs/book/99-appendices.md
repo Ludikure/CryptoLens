@@ -1,0 +1,122 @@
+# Appendices
+
+## A. Data, code and the reproducibility record
+
+**Data.** Binance spot and USDⓈ-M perpetual klines (hourly for 24 symbols, 4-hour with 110 engineered
+features for 77 crypto symbols and 159 US stocks), 2020-01 → 2026-06/07; Binance Vision daily archives
+(aggregated trades, open interest, funding); Bybit and OKX spot trades (five-minute aggregates);
+Coinbase Exchange hourly BTC-USD (2020 → 2026); Upbit KRW-BTC and KRW-USDT hourly; Coin Metrics
+community daily series (exchange flows, hash rate, MVRV; non-commercial terms); the SF Fed's Monetary
+Policy Event-Study Database (FOMC surprises); the project's own forced-liquidation feed (ten symbols,
+from 2026-08-23) and paper-trading log. Development ends 2025-12-29; the holdout is 2025-12-29 →
+2026-07-31 and was opened once (Chapter 7).
+
+**Method.** Every test is a Python script in `ml-training/` reading those files, with a research note in
+`docs/research/` committed *before* the script ran. Shared machinery: `_payoff.py` (the trade simulator —
+market and resting-limit entries on hourly paths, ATR stops and targets, time exits, fees; versioned, with
+parity tests), `_canon_common.py` (bars, matched-cell controls, week-cluster bootstrap, Holm, White's
+Reality Check), `channel_breakout_test.py` and `level_validation.py` (the momentum bins and the ATR series
+every battery reuses).
+
+**The record.** Pre-declaration commit → results commit, by chapter:
+
+| chapter | note | pre-declared | results | script |
+|---|---|---|---|---|
+| 1, 8 | `level-chart-lines.md` | `2b1715f` | | `chart_levels_test.py`, `level_control_diagnostic.py` |
+| 5 | `regime-hold.md`, `five-hypotheses.md` | (frozen 2026-08-23) | | `regime_hold_test.py`, `h1_horizon_test.py` |
+| 6 | `ma-cross-direction.md` | `53eb627` | `5072e80` | `ma_cross_direction.py` |
+| 7 | `conditional-direction-search.md` | `bed7750` | `967dc03` | `cond_direction_*.py` |
+| 7 | `rally-precursors.md` | `78c2b23` | `1fd0cc3` | `rally_precursors.py`, `rally_model.py` |
+| 5 | `indicator-regime-sweep.md` | `028ab33` | `b8a0c65` | `indicator_regime_sweep.py` |
+| 9 | `channel-breakout.md`, `channel-rail-fade.md`, `level-trend-channels.md` | `93c69d8`, `540ea37` | | `channel_breakout_test.py`, `channel_fade_test.py`, `level_channel_test.py` |
+| 8, 10, 16, 26 | `cryptocred-battery.md` | `25a6137` | | `cred_signals.py`, `cred_management.py`, `cred_levels.py` |
+| 11 | `gap-fill-myths.md` | `5e40c4f` | `676433d` | `gap_fill_myths.py` |
+| 12 | `liquidation-magnet.md`, `liquidation-heatmap-forward.md` | `e75ecf8`, `1e0541a` | | `liq_heatmap.py` |
+| 13 | `candlestick-battery.md` | `3f63067` | `25c5225` | `candlestick_battery.py` |
+| 14, 15, 20, 16, 19, 23 | `canon-remainder.md` | `ba10911` | `1d2f090` | `chart_patterns_objects.py`, `calendar_effects.py`, `leftovers_battery.py`, `cross_section_states.py`, `onchain_descriptive.py` |
+| 17 | `trend-systems-holding.md` | `3f63067` | `25c5225` | `trend_systems_holding.py` |
+| 19 | `btc-alt-lead-lag.md` | `5e40c4f` | `676433d` | `btc_alt_lead_lag.py` |
+| 21 | `fomc-surprise-btc.md`, `news-catalyst-test.md` | `35ac4f9` | | `fomc_surprise_test.py`, `news_catalyst_test.py` |
+| 22 | `flow-positioning-direction.md`, `flow-presample-h3-h4.md`, `exchange-flow-direction.md`, `exchange-flow-mechanism.md`, `funding-carry.md` | `cc8ffaa`, `4966bf8`, `b8edc84`, `947d84f` | `0e36916` | `flow_direction_test.py`, `flow_presample_test.py`, `exchange_flow_test.py`, `exchange_flow_mechanism.py` |
+| 24, 25 | `strategy-variance-harvest.md`, `stop-width.md`, `stop-target-joint.md` | `e286e31` | | `barrier_ordering.py`, `strategy_pyramid.py`, `conditional_drift.py`, `phase3_stop_width_test.py` |
+| 26 | `break-even-stop.md`, `intraday-geometry-grid.md` | `263abbe`, `b60a332` | | `break_even_test.py`, `intraday_geometry_grid.py` |
+| 3 | `edge-leak-daily-candle.md`, `external-paper1-audit.md` | `c673967` | | `direction_leak_audit.py`, `paper1_placebo.py` |
+
+The synthesis the book is drawn from is `docs/research/what-we-tried.md`; the graveyard with every
+killing number is `rejected-hypotheses.md`; the methodology and its standing rules is
+`edge-methodology.md`; the eight-book coverage map is `ta-canon-coverage.md`.
+
+## B. The battery tables
+
+The full cell-level tables are in the notes above and in `ml-training/flow_data/` as CSV (`g1_*` through
+`g10_*`, `ma_cross_cells.csv`, `cond_direction_states_dev.csv`, `rally_precursors_cells.csv`). A summary of
+every verdict the book reports:
+
+| battery | cells | supported | not supported | inconclusive |
+|---|---|---|---|---|
+| indicator × regime (Ch. 5) | 24 | 0 | 0 | 24 |
+| conditional direction states (Ch. 7) | 138 | 1 (and not tradeable) | — | — |
+| rally-precursor cells (Ch. 7) | 308 | 0 | — | — |
+| golden / death cross (Ch. 6) | 10 | 0 | 5 | 5 |
+| CryptoCred entries / management / levels (Ch. 8, 16, 26) | 24 / 12 / 7 | 0 / 0 / 0 | 2 / — / — | — |
+| gap fill, CME and FVG (Ch. 11) | 2 coins + 2 sides | 0 | 1 | 3 |
+| BTC → alt lead-lag (Ch. 19) | 6 + correlations | 0 | all | — |
+| trend holding systems (Ch. 17) | 5 assets × 33 rules | 0 | 4 assets | 1 |
+| candlesticks (Ch. 13) | 91 | 0 | 1 | 90 |
+| chart patterns (Ch. 14, 15) | 38 breakout + 17 busted | 0 | 2 | 53 |
+| calendar (Ch. 20) | 14 | 0 size, 0 direction | — | — |
+| leftover indicators (Ch. 16) | 26 | 0 | 1 | 25 |
+| cross-sectional states (Ch. 19) | 118 | 0 | 44 | 74 |
+
+## C. Reading the eight books: a verdict each
+
+- **Murphy, *Technical Analysis of the Financial Markets* (1999).** The encyclopedia of the chart canon.
+  Every chapter maps to a tested result here and none of its signal chapters survives; its risk chapter is
+  fine; its open-interest rule 1 is contradicted on perpetuals. Read it to know what everyone else is
+  looking at.
+- **Bulkowski, *Encyclopedia of Chart Patterns* (3rd ed., 2021).** The most statistical book in the field
+  and it has no control group; its "average rise after a pattern" is the average rise after a strong bar.
+  Chapter 14.
+- **Nison, *Japanese Candlestick Charting Techniques* (2nd ed., 2001).** Twenty-two patterns at 50.06% on
+  111,314 events; his context rule adds nothing; a third of his patterns need gaps a 24-hour market does
+  not have. Chapter 13.
+- **Kaufman, *Trading Systems and Methods* (6th ed., 2019).** The systems encyclopedia, with code. Its
+  trend-system comparisons reproduce here and fail the correction; its efficiency-ratio noise gate is the
+  one lead the trend chapter produced. Its testing chapters are good.
+- **Grimes, *The Art and Science of Technical Analysis* (2012).** The one practitioner who tests against a
+  baseline; his "two forces" framing is this book's central finding stated in 2012; his pullback template
+  is at zero on crypto. Worth reading for the method, not the trades.
+- **Aronson, *Evidence-Based Technical Analysis* (2007).** The methodology the field ignored: objective
+  rules, controls, data-mining bias, White's Reality Check, 6,402 rules on the S&P with zero survivors. The
+  book this one is a crypto appendix to.
+- **Douglas, *Trading in the Zone* (2000).** No rules to test. One true prescription at length — run the
+  edge mechanically and stop judging trades — and a sample size (twenty trades) an order of magnitude too
+  small.
+- **López de Prado, *Advances in Financial Machine Learning* (2018).** Not technical analysis; the method
+  of the volatility model. Triple-barrier labels, meta-labeling and purged cross-validation are already
+  his; two concrete notes for the next retrain.
+
+## D. Glossary
+
+- **ATR** — average true range, the typical bar-to-bar movement of a coin, used as the unit for stops,
+  targets and distances so that coins of different prices and volatilities compare.
+- **R** — one unit of risk: the distance from entry to the initial stop. A trade that makes twice what it
+  risked is +2R. "Per opportunity" means an unfilled resting order counts as 0R.
+- **Base rate** — how often the outcome happens anyway, in the same coin over the same half-year. Every
+  hit rate in the book is reported against it, because a 64% "down" rate in a market that is down 60% of
+  the time is four points, not fourteen.
+- **Matched control** — the comparison that differs from the claim in only the one respect the claim is
+  about: a random price the same distance away; a bar with the same one- and six-bar return in ATR that
+  did not form the pattern; the same map on a different coin.
+- **Cluster** — the unit of independent evidence. Coins move together, so the book counts calendar weeks
+  (and, where wider, coins) rather than events when it builds a confidence interval.
+- **Holm** — a correction for testing many cells at once; the smallest p-value is multiplied by the number
+  of cells, the next by one fewer, and so on.
+- **White's Reality Check** — a correction for picking the best rule from a universe: resample the data,
+  recompute every rule, and ask how often the best of the resampled universe beats the real best.
+- **Holdout** — the last six months of data, set aside before any test was designed and opened once, for a
+  result that already passed on the earlier data.
+- **Supported / not supported / inconclusive** — the three verdicts, against bars written down before the
+  test ran. *Inconclusive* means the data could not tell at this sample size; it never means "maybe".
+- **Lead** — a positive result that did not clear its bar, listed for a forward look on new data and
+  never treated as a finding.

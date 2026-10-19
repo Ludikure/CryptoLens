@@ -1,0 +1,74 @@
+# Chapter 27 — Buy and hold beat everything
+
+In every head-to-head comparison this project ran, the best-performing strategy was buying and holding.
+
+| strategy, 2020 → 2026 where comparable | result | what killed it |
+|---|---|---|
+| directional setups (the original design) | direction ~50% | already in the price |
+| tail-gated convex perpetuals | +0.151R gross, **−0.008R** at retail fees | the fee |
+| buying volatility (straddles) | −0.1 to −1.4% per trade at zero friction | the premium is positive |
+| selling volatility, defined risk | +1.37% per trade on BTC, 4 of 6 years | no retail options access |
+| the 200-day regime rule, long and short | 325%, −82% max drawdown | gave the bear gains back in the chop |
+| defensive flat (long or cash) | 218%, **−60%** max drawdown | missed its return bar by 4 points |
+| cross-sectional momentum (buy the strongest alts) | **−28%** net, Sharpe −0.06 | negative even gross |
+| 33 trend-following holding rules | most beat B&H on Sharpe | indistinguishable from the best of 33 by luck |
+| cash-and-carry, covered | ~8–12% net | needs ~$50k+ to be worth running |
+| **buy and hold** | **561%** | **—** |
+
+## What the live record says
+
+The system's own paper trader — the scanner's signal run mechanically against the real Coinbase order
+book, fills walked through the live asks, fees and slippage included — ran from late August 2026. Over
+301 signal runs it opened nine positions, all short, none on Bitcoin, which never passed its entry gate.
+Eight closed, all by stop, for −5.7% of a $25,000 paper account. One of the eight was a software defect
+(a 26-hour-old print from the thin XRP contract triggered a stop six minutes after entry, at a price spot
+never approached); the other seven were two bets, not seven — a cluster on 11 September and a cluster
+around the 16 September Fed meeting, opened two hours after the statement, inside a window the system has
+blocked since. Seven straight stops at that structure's hit rate is a one-in-two to one-in-three outcome
+under the backtest's own numbers. The record cannot yet distinguish the claimed +0.22R per trade from
+zero, and at ten trades a month it will not be able to in November either: the standard error at that
+pace is ±0.35R. What it has already settled is that execution costs are not the problem — fees ran at
+0.11R per trade and stop slippage at 0.03R, matching the model.
+
+## By coin
+
+For a trader who holds Bitcoin, Ether, Solana and XRP:
+
+- **Bitcoin** is the worst of the four to trade actively and the best to hold. Its ATR is 1.55% against
+  2.1–2.8% on the others, so a 0.171% round trip costs about 0.055R at a 2-ATR stop — more than the
+  system's best per-trade edges, which are +0.02 to +0.04R pooled across 24 coins. It has had one 30% week
+  a year, never a 50% one, and never a 30% three-day move. The right tail that pays a convex structure
+  does not exist on it. What has paid on Bitcoin: holding it; the covered carry; and, as a near-miss worth
+  re-running, the defensive-flat rule that removed the 2025–26 crash at a 29% cost.
+- **Ether** sits between: 6 thirty-percent weeks a year, 0.6 fifty-percent ones.
+- **Solana and XRP** are the only two where tail events are frequent enough — roughly monthly at 30%,
+  three to five times a year at 50% — for a convex structure to see a dozen chances a year, at double
+  Bitcoin's volatility and stop distance. They are also where the trend-following rules were the most
+  misleading (the 200-day rule had a negative six-year return on XRP) and where the alt-bleed is worst
+  (the universe is up in 43% of 30-day windows).
+
+## What to actually do
+
+Stated as the measurements support it, not as advice:
+
+1. **Own the asset whose drift you believe in, and stop trying to time it.** Every timing rule in this
+   book is at chance or under its fee, and the one holding rule that beat buy-and-hold's drawdown cost
+   29% of its return.
+2. **If you want yield on coins you hold, the carry is the one measured positive.** Covered, at a venue
+   with cross-margining or a cash cushion, above the capital floor where the operations are worth it.
+3. **If you want to trade, trade a structure that does not need a direction, mechanically, on a venue
+   under 0.2% round trip, on the coins with tails.** The convex trailing trade with pyramiding. Accept a
+   31% win rate and a median trade of −1R. Do not skip signals; the project's own test of an AI judge
+   choosing which signals to take found that every judgment layer subtracts.
+4. **Stand aside through FOMC.** The one macro event with a measured direction effect, over before it can
+   be acted on, at 2.8 times the volatility.
+5. **Do not put your stop where the books say to.** Forced liquidations cluster 30–40 times more densely
+   just beyond the previous week's high and low, and the visible levels are touched less than random.
+6. **Treat everything else on the chart as decoration**, which is what the measurement says it is.
+
+## The cheapest thing in this project
+
+The expensive path would have been to trade the hypotheses. At 0.25% per round trip on a $28,000
+account, a hundred trades a year is about $7,000 in fees before the coin flip does its work, and months of
+it would have taught the same lesson far less clearly, because luck and strategy are indistinguishable
+without the measurement that produced this book.
