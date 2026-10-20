@@ -35,10 +35,10 @@ fx = bleed + W + spine                        # front cover left edge (front pan
 front = fit(ART, round((W + bleed) * 300), round(total_h * 300))
 ax.imshow(front, extent=[fx, total_w, 0, total_h], aspect='auto', zorder=1, interpolation='lanczos')
 cx = fx + W / 2
-ax.text(cx, total_h - bleed - 1.35, 'The Chart', ha='center', va='center', fontsize=46, family='serif', weight='bold', color=FG, zorder=3)
-ax.text(cx, total_h - bleed - 2.05, 'Says Nothing', ha='center', va='center', fontsize=46, family='serif', weight='bold', color=FG, zorder=3)
-ax.text(cx, total_h - bleed - 2.85, SUB, ha='center', va='center', fontsize=12.5, family='serif', style='italic', color=FG, linespacing=1.5, zorder=3)
-ax.text(cx, total_h - bleed - 3.55, AUTHOR.upper(), ha='center', va='center', fontsize=12, family='serif', color=FG, zorder=3)
+# layout for the open-hand art: title between the star and the sphere, author in the empty lower-right corner
+ax.text(cx, total_h - bleed - 1.05, 'The Chart Says Nothing', ha='center', va='center', fontsize=27, family='serif', weight='bold', color=FG, zorder=3)
+ax.text(cx, total_h - bleed - 1.6, SUB.replace('\n', ' '), ha='center', va='center', fontsize=9.5, family='serif', style='italic', color=FG, zorder=3)
+ax.text(fx + W - 0.75, bleed + 1.15, AUTHOR.upper(), ha='right', va='center', fontsize=12, family='serif', color=FG, zorder=3)
 # spine
 ax.text(bleed + W + spine / 2, total_h / 2, f'{TITLE}   ·   {AUTHOR}', ha='center', va='center', rotation=-90, fontsize=min(11, 34 * spine), family='serif', weight='bold', color=FG)
 # back
@@ -51,8 +51,7 @@ fig.savefig('build/cover_paperback.pdf', dpi=300, facecolor=BG); print(f'paperba
 k = fit(ART, 1600, 2560)
 fig2 = plt.figure(figsize=(1600 / 300, 2560 / 300), dpi=300); a2 = fig2.add_axes([0, 0, 1, 1]); a2.set_xlim(0, 1600 / 300); a2.set_ylim(0, 2560 / 300); a2.axis('off')
 a2.imshow(k, extent=[0, 1600 / 300, 0, 2560 / 300], aspect='auto', interpolation='lanczos'); kx = 800 / 300; kt = 2560 / 300
-a2.text(kx, kt - 1.25, 'The Chart', ha='center', va='center', fontsize=40, family='serif', weight='bold', color=FG)
-a2.text(kx, kt - 1.9, 'Says Nothing', ha='center', va='center', fontsize=40, family='serif', weight='bold', color=FG)
-a2.text(kx, kt - 2.65, SUB, ha='center', va='center', fontsize=11, family='serif', style='italic', color=FG, linespacing=1.5)
-a2.text(kx, kt - 3.3, AUTHOR.upper(), ha='center', va='center', fontsize=11, family='serif', color=FG)
+a2.text(kx, kt - 0.98, 'The Chart Says Nothing', ha='center', va='center', fontsize=24, family='serif', weight='bold', color=FG)
+a2.text(kx, kt - 1.5, SUB.replace('\n', ' '), ha='center', va='center', fontsize=8.5, family='serif', style='italic', color=FG)
+a2.text(1600 / 300 - 0.7, 1.1, AUTHOR.upper(), ha='right', va='center', fontsize=11, family='serif', color=FG)
 fig2.savefig('build/cover_kindle.jpg', dpi=300, pil_kwargs={'quality': 92}); print('kindle cover 1600x2560')
