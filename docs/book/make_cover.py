@@ -18,29 +18,41 @@ pages = int(re.search(r'Pages:\s+(\d+)', subprocess.run(['pdfinfo', 'build/book.
 spine = pages * 0.002252                      # KDP white paper, inches
 bleed, W, H = 0.125, 6.0, 9.0
 total_w, total_h = 2 * bleed + 2 * W + spine, 2 * bleed + H
-BG, FG = '#f4efe6', '#111111'
+from PIL import Image
+ART = Image.open('figures/cover_art.png').convert('RGB')
+BG = '#%02x%02x%02x' % ART.resize((1, 1), Image.LANCZOS).crop((0, 0, 1, 1)).getpixel((0, 0)) if False else '#%02x%02x%02x' % tuple(int(v) for v in __import__('numpy').asarray(ART.crop((0, 0, 1024, 300))).reshape(-1, 3).mean(0))
+FG = '#1a1a1a'
+
+def fit(img, w_px, h_px):
+    """Scale to cover w x h (Lanczos), centre-crop horizontally, keep the bottom (the chart) and crop from the top."""
+    s_ = max(w_px / img.width, h_px / img.height); im = img.resize((round(img.width * s_), round(img.height * s_)), Image.LANCZOS)
+    x0 = (im.width - w_px) // 2; y0 = im.height - h_px
+    return im.crop((x0, y0, x0 + w_px, y0 + h_px))
 
 fig = plt.figure(figsize=(total_w, total_h), dpi=300); fig.patch.set_facecolor(BG)
 ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, total_w); ax.set_ylim(0, total_h); ax.axis('off')
-fx = bleed + W + spine                        # front cover left edge
-# front
-ax.text(fx + W / 2, total_h - bleed - 2.0, TITLE, ha='center', va='center', fontsize=29, family='serif', weight='bold', color=FG)
-ax.text(fx + W / 2, total_h - bleed - 2.95, SUB, ha='center', va='center', fontsize=12.5, family='serif', style='italic', color=FG, linespacing=1.5)
-im = mpimg.imread('figures/f01_levels_vs_random.png'); ih = 3.0; iw = ih * im.shape[1] / im.shape[0]
-ax.imshow(im, extent=[fx + (W - iw) / 2, fx + (W + iw) / 2, bleed + 1.7, bleed + 1.7 + ih], aspect='auto', zorder=2)
-ax.text(fx + W / 2, bleed + 1.0, AUTHOR, ha='center', va='center', fontsize=15, family='serif', color=FG)
+fx = bleed + W + spine                        # front cover left edge (front panel runs to the outer bleed)
+front = fit(ART, round((W + bleed) * 300), round(total_h * 300))
+ax.imshow(front, extent=[fx, total_w, 0, total_h], aspect='auto', zorder=1, interpolation='lanczos')
+cx = fx + W / 2
+ax.text(cx, total_h - bleed - 1.35, 'The Chart', ha='center', va='center', fontsize=46, family='serif', weight='bold', color=FG, zorder=3)
+ax.text(cx, total_h - bleed - 2.05, 'Says Nothing', ha='center', va='center', fontsize=46, family='serif', weight='bold', color=FG, zorder=3)
+ax.text(cx, total_h - bleed - 2.85, SUB, ha='center', va='center', fontsize=12.5, family='serif', style='italic', color=FG, linespacing=1.5, zorder=3)
+ax.text(cx, total_h - bleed - 3.55, AUTHOR.upper(), ha='center', va='center', fontsize=12, family='serif', color=FG, zorder=3)
 # spine
-ax.text(bleed + W + spine / 2, total_h / 2, f'{TITLE}   ·   {AUTHOR}', ha='center', va='center', rotation=-90, fontsize=min(11, 40 * spine), family='serif', weight='bold', color=FG)
+ax.text(bleed + W + spine / 2, total_h / 2, f'{TITLE}   ·   {AUTHOR}', ha='center', va='center', rotation=-90, fontsize=min(11, 34 * spine), family='serif', weight='bold', color=FG)
 # back
 import textwrap
-ax.text(bleed + 0.55, total_h - bleed - 0.9, '\n\n'.join(textwrap.fill(p, 58) for p in BLURB.split('\n\n')), ha='left', va='top', fontsize=10.5, family='serif', color=FG, linespacing=1.45, wrap=False)
+ax.text(bleed + 0.55, total_h - bleed - 0.9, '\n\n'.join(textwrap.fill(p, 58) for p in BLURB.split('\n\n')), ha='left', va='top', fontsize=10.5, family='serif', color=FG, linespacing=1.45)
 ax.text(bleed + 0.55, bleed + 0.75, 'Every number traces to a research note and a script.\nThe data is public; the code is in the appendix.', ha='left', va='bottom', fontsize=9, family='serif', style='italic', color=FG, linespacing=1.4)
 # KDP places the ISBN barcode bottom-right of the back cover (2 x 1.2 in) — kept clear
-fig.savefig('build/cover_paperback.pdf', dpi=300, facecolor=BG); print(f'paperback cover: {total_w:.3f} x {total_h:.3f} in, spine {spine:.3f} in for {pages} pages')
+fig.savefig('build/cover_paperback.pdf', dpi=300, facecolor=BG); print(f'paperback cover: {total_w:.3f} x {total_h:.3f} in, spine {spine:.3f} in for {pages} pages; art upscaled {front.width / ART.width:.2f}x')
 # Kindle front cover 1600 x 2560
-fig2 = plt.figure(figsize=(1600 / 300, 2560 / 300), dpi=300); fig2.patch.set_facecolor(BG); a2 = fig2.add_axes([0, 0, 1, 1]); a2.set_xlim(0, 6); a2.set_ylim(0, 9.6); a2.axis('off')
-a2.text(3, 7.7, TITLE, ha='center', va='center', fontsize=29, family='serif', weight='bold', color=FG)
-a2.text(3, 6.75, SUB, ha='center', va='center', fontsize=12.5, family='serif', style='italic', color=FG, linespacing=1.5)
-a2.imshow(im, extent=[(6 - iw) / 2, (6 + iw) / 2, 1.9, 1.9 + ih], aspect='auto')
-a2.text(3, 1.1, AUTHOR, ha='center', va='center', fontsize=15, family='serif', color=FG)
-fig2.savefig('build/cover_kindle.jpg', dpi=300, facecolor=BG, pil_kwargs={'quality': 92}); print('kindle cover 1600x2560')
+k = fit(ART, 1600, 2560)
+fig2 = plt.figure(figsize=(1600 / 300, 2560 / 300), dpi=300); a2 = fig2.add_axes([0, 0, 1, 1]); a2.set_xlim(0, 1600 / 300); a2.set_ylim(0, 2560 / 300); a2.axis('off')
+a2.imshow(k, extent=[0, 1600 / 300, 0, 2560 / 300], aspect='auto', interpolation='lanczos'); kx = 800 / 300; kt = 2560 / 300
+a2.text(kx, kt - 1.25, 'The Chart', ha='center', va='center', fontsize=40, family='serif', weight='bold', color=FG)
+a2.text(kx, kt - 1.9, 'Says Nothing', ha='center', va='center', fontsize=40, family='serif', weight='bold', color=FG)
+a2.text(kx, kt - 2.65, SUB, ha='center', va='center', fontsize=11, family='serif', style='italic', color=FG, linespacing=1.5)
+a2.text(kx, kt - 3.3, AUTHOR.upper(), ha='center', va='center', fontsize=11, family='serif', color=FG)
+fig2.savefig('build/cover_kindle.jpg', dpi=300, pil_kwargs={'quality': 92}); print('kindle cover 1600x2560')
