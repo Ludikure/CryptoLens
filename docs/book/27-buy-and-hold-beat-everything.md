@@ -11,7 +11,7 @@ In every head-to-head comparison this project ran, the best-performing strategy 
 | the 200-day regime rule, long and short | 325%, −82% max drawdown | gave the bear gains back in the chop |
 | defensive flat (long or cash) | 218%, **−60%** max drawdown | missed its return bar by 4 points |
 | cross-sectional momentum (buy the strongest alts) | **−28%** net, Sharpe −0.06 | negative even gross |
-| 33 trend-following holding rules | most beat B&H on Sharpe | indistinguishable from the best of 33 by luck |
+| 33 trend-following holding rules | most beat B&H on Sharpe on BTC and SOL, fewer than half on ETH and XRP | indistinguishable from the best of 33 by luck |
 | cash-and-carry, covered | ~8–12% net | needs ~$50k+ to be worth running |
 | **buy and hold** | **561%** | **—** |
 
@@ -28,21 +28,21 @@ blocked since. Seven straight stops at that structure's hit rate is a one-in-two
 under the backtest's own numbers. The record cannot yet distinguish the claimed +0.22R per trade from
 zero, and at ten trades a month it will not be able to in November either: the standard error at that
 pace is ±0.35R. What it has already settled is that execution costs are not the problem — fees ran at
-0.11R per trade and stop slippage at 0.03R, matching the model.
+0.11R per trade and stops filled 0–21 basis points past the level, matching the model.
 
 ## By coin
 
 For a trader who holds Bitcoin, Ether, Solana and XRP:
 
-- **Bitcoin** is the worst of the four to trade actively and the best to hold. Its ATR is 1.55% against
-  2.1–2.8% on the others, so a 0.171% round trip costs about 0.055R at a 2-ATR stop — more than the
-  system's best per-trade edges, which are +0.02 to +0.04R pooled across 24 coins. It has had one 30% week
-  a year, never a 50% one, and never a 30% three-day move. The right tail that pays a convex structure
+- **Bitcoin** is the worst of the four to trade actively and the best to hold. Its 4-hour ATR averages 1.8% of
+  price against 2.4–3.6% on the others, so a 0.171% round trip costs about 0.047R at a 2-ATR stop — more
+  than the system's best per-trade edges, which are a few hundredths of an R pooled across 24 coins. It has
+  not had a 30% week in six years (its best was +27%), never a 50% one, and never a 30% three-day move. The right tail that pays a convex structure
   does not exist on it. What has paid on Bitcoin: holding it; the covered carry; and, as a near-miss worth
   re-running, the defensive-flat rule that removed the 2025–26 crash at a 29% cost.
-- **Ether** sits between: 6 thirty-percent weeks a year, 0.6 fifty-percent ones.
-- **Solana and XRP** are the only two where tail events are frequent enough — roughly monthly at 30%,
-  three to five times a year at 50% — for a convex structure to see a dozen chances a year, at double
+- **Ether** sits between: about one 30% week every eighteen months, never a 50% one.
+- **Solana and XRP** are the only two where tail events are frequent enough — two or three 30% weeks a
+  year, a 50% week about once a year — for a convex structure to see a dozen chances a year, at double
   Bitcoin's volatility and stop distance. They are also where the trend-following rules were the most
   misleading (the 200-day rule had a negative six-year return on XRP) and where the alt-bleed is worst
   (the universe is up in 43% of 30-day windows).
@@ -59,10 +59,10 @@ Stated as the measurements support it, not as advice:
 3. **If you want to trade, trade a structure that does not need a direction, mechanically, on a venue
    under 0.2% round trip, on the coins with tails.** The convex trailing trade with pyramiding. Accept a
    31% win rate and a median trade of −1R. Do not skip signals; the project's own test of an AI judge
-   choosing which signals to take found that every judgment layer subtracts.
+   choosing which signals to take found that neither judge added anything: one matched taking every signal, the other did worse.
 4. **Stand aside through FOMC.** The one macro event with a measured direction effect, over before it can
    be acted on, at 2.8 times the volatility.
-5. **Do not put your stop where the books say to.** Forced liquidations cluster 30–40 times more densely
+5. **Do not put your stop where the books say to.** Forced liquidations cluster 20–45 times more densely (about 30 on the median coin)
    just beyond the previous week's high and low, and the visible levels are touched less than random.
 6. **Treat everything else on the chart as decoration**, which is what the measurement says it is.
 

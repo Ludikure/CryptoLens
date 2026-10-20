@@ -24,7 +24,7 @@ chosen separately — from 110 features. Out of sample:
 | 60–70% | 64.1% | 66.5% |
 | **70–85%** | **75.9%** | **73.8%** |
 
-The calibration is monotone and survives live forward grading. This is a real, exploitable regularity.
+The calibration is monotone and held up in live forward grading over its first quarter. This is a real, exploitable regularity.
 
 ## And it says nothing about the side
 
@@ -54,35 +54,38 @@ on 77 coins:
 
 | after a ≥ 3-ATR up bar, 72h | |
 |---|---|
-| probability of a move of at least +30% | 5.0% |
-| probability of at least −30% | 1.1% |
-| mean of the up tail | +29.6% (maximum +161%) |
-| mean of the down tail | −17.5% |
-| mean of all outcomes | +0.27% |
-| probability of down | 57% |
+| probability of down | 58% |
+| median outcome | −2.1% |
+| mean of all outcomes | +0.8% |
+| probability of at least +10% | 17.5% |
+| probability of at least +30% | about 4% (mean of that tail +60%, maximum +260%) |
+| probability of at least −30% | under 1% (mean of that tail −40%) |
 
-The frequencies of big moves are not symmetric — the right tail is five times as common and nearly twice
-as large — and the *average* outcome is a quarter of a percent, because most squeezes are followed by a
-small giveback. You can know that a large move is coming. You cannot know its sign, and the sign is where
+The frequencies of big moves are not symmetric — the right tail is six times as common and half again as
+large — and the *average* outcome is under one percent, because most squeezes are followed by a small
+giveback. (The first four rows are the search's own numbers; the tails are from a reproduction of the
+state on the same 77 coins, `tail_frequency_by_coin.py`.) You can know that a large move is coming. You cannot know its sign, and the sign is where
 all the money is.
 
 ## How often, on the coins that matter
 
-For a trader who holds Bitcoin, Ether, Solana and XRP, episodes per year of a 7-day move (a run of
-qualifying bars counted once), 2020 to mid-2026:
+For a trader who holds Bitcoin, Ether, Solana and XRP, calendar weeks per year (Monday to Sunday) whose
+return crossed each threshold, 2020 through 2025:
 
-| 7-day move | BTC | ETH | SOL | XRP |
+| weeks per year | BTC | ETH | SOL | XRP |
 |---|---|---|---|---|
-| ≥ +10% | 28 | 40 | 48 | 36 |
-| ≥ +20% | 8 | 17 | 28 | 14 |
-| ≥ +30% | **1.4** | 6 | 13 | 8 |
-| ≥ +50% | **never** | 0.6 | 5 | 3 |
-| ≤ −30%, for scale | 1.1 | 2 | 3 | 3 |
+| ≥ +10% | 6.5 | 10.4 | 13.4 | 8.2 |
+| ≥ +20% | 1.0 | 2.8 | 7.2 | 2.9 |
+| ≥ +30% | **none** | 0.7 | 3.4 | 2.3 |
+| ≥ +50% | **none** | none | 1.1 | 1.3 |
+| ≤ −30%, for scale | 0.2 | 0.3 | 0.6 | 0.3 |
+| best week in six years | +27% | +43% | +67% | +113% |
 
-A 30% week is a once-or-twice-a-year event on Bitcoin and roughly monthly on Solana and XRP, which carry
-two to three times the ATR. A 50% three-day move has happened zero times on Bitcoin and Ether in six and a
-half years, four times on Solana, sixteen on XRP. The right tail that pays a convex structure barely
-exists on Bitcoin.
+Bitcoin has not had a 30% week in six years; Solana and XRP have two or three a year and a 50% week about
+once a year, at one and a half to two times Bitcoin's volatility (4-hour ATR 1.8% of price on Bitcoin,
+2.4% on Ether, 3.6% on Solana, 2.9% on XRP). A 30% three-day move has happened zero times on Bitcoin, about
+once every two years on Ether, and two to four times a year on Solana and XRP. The right tail that pays a
+convex structure barely exists on Bitcoin.
 
 ## What this chapter is for
 

@@ -8,17 +8,18 @@ data and returning the same answer each time.
 
 The first sweep tested twelve indicator-derived direction signals the way a trading system would use them:
 at each 4-hour bar, the signal says long, short or nothing, and the question is how often the next 24
-hours agree. Daily and 4-hour trend alignment ("bias"), daily and 4-hour stochastic crossovers, 4-hour MACD
-crossovers, the daily EMA stack (20 over 50 over 200), RSI divergence, the agreement of bias and
-stochastic, their union, and variants.
+hours agree. Daily and 4-hour trend alignment ("bias"), daily and 4-hour stochastic crossovers, daily and 4-hour
+MACD crossovers, daily and 4-hour EMA crossovers, the daily EMA stack (20 over 50 over 200), RSI
+divergence, a momentum union, and the union of bias and stochastic.
 
-Per-bar directional accuracy sat at chance for every one of them. The union of two signals "won" the
+Measured cleanly once the leak of Chapter 3 was fixed, per-bar directional accuracy sat at chance for
+every one of them. The union of two signals "won" the
 sweep on total return captured — but by firing more often at the same per-trade expectancy, not by being
 more often right. You can increase exposure. You cannot increase the hit rate.
 
 ## Two models
 
-The second approach was to stop hand-picking and let a gradient-boosted model find direction in 110
+The second approach was to stop hand-picking and let a gradient-boosted model find direction in 111
 features. The crypto version reported 94.7% accuracy at high confidence; Chapter 3 told that story and it
 was a leak. Cleaned, the same model returned about 50% even at its most confident, and a first-passage
 test — does price reach +1.5 ATR before −1 ATR more often when the model is confident? — stayed pinned at
@@ -59,7 +60,7 @@ because every coin is in the same state that day.
 
 ## Why a 54% decline is invisible to all of this
 
-From 6 October 2025 to 25 June 2026 Bitcoin fell from 125,986 to 58,248, a 53.8% decline over 261 days.
+Over 261 days from October 2025 Bitcoin fell from 125,986 to 58,248, a 53.8% decline.
 Anyone who shorted and held made a fortune. Every direction test above would have called it a coin flip,
 and been right to.
 
@@ -74,13 +75,14 @@ The move existed as a tiny bias compounded over 6,284 bars, not as a tendency of
 direction test asks about the bar. The bear market lived in the sum.
 
 This reconciles two facts that look contradictory and are both true: direction is a coin flip, *and* the
-bear market was capturable. It was captured, in this project, by a rule that held cash below a falling
-200-day average — a rule that made no per-bar prediction and was right about none of them. Chapter 5 is
+bear market was capturable. It was captured, in this project, by a rule that went short below a falling
+200-day average (its cash-instead-of-short variant lost 2.6% while the market lost two thirds) — a
+rule that made no per-bar prediction and was right about none of them. Chapter 5 is
 about that distinction, because it is the only thing in the whole "direction" literature that survives.
 
 ## What the chapter establishes
 
-Six methods, from a stochastic crossover to a 110-feature model to a nearest-neighbour search, on data
+Six methods, from a stochastic crossover to a 111-feature model to a nearest-neighbour search, on data
 that spans a bull market, two bears and years of chop. The hit rate on the next bar's direction, at 4
 hours, 24 hours or 72, from any public indicator: 50%, to within the width of a confidence interval that
 counts weeks. The one exception the entire search produced — a state where direction is 57% predictable —

@@ -5,8 +5,9 @@
 **Data.** Binance spot and USDⓈ-M perpetual klines (hourly for 24 symbols, 4-hour with 110 engineered
 features for 77 crypto symbols and 159 US stocks), 2020-01 → 2026-06/07; Binance Vision daily archives
 (aggregated trades, open interest, funding); Bybit and OKX spot trades (five-minute aggregates);
-Coinbase Exchange hourly BTC-USD (2020 → 2026); Upbit KRW-BTC and KRW-USDT hourly; Coin Metrics
-community daily series (exchange flows, hash rate, MVRV; non-commercial terms); the SF Fed's Monetary
+Coinbase Exchange hourly BTC-USD (2020 → 2026); Upbit KRW-BTC and KRW-USDT hourly; Bitstamp and Coinbase Exchange daily BTC, ETH and XRP (2011 →, for the weekly panel); Coin Metrics
+community daily series (exchange flows, hash rate, MVRV; CC BY-NC 4.0 — the hash-rate and MVRV series are being
+replaced by our own computation from public chain data, see Chapter 23); the SF Fed's Monetary
 Policy Event-Study Database (FOMC surprises); the project's own forced-liquidation feed (ten symbols,
 from 2026-08-23) and paper-trading log. Development ends 2025-12-29; the holdout is 2025-12-29 →
 2026-07-31 and was opened once (Chapter 7).
@@ -35,6 +36,8 @@ every battery reuses).
 | 13 | `candlestick-battery.md` | `3f63067` | `25c5225` | `candlestick_battery.py` |
 | 14, 15, 20, 16, 19, 23 | `canon-remainder.md` | `ba10911` | `1d2f090` | `chart_patterns_objects.py`, `calendar_effects.py`, `leftovers_battery.py`, `cross_section_states.py`, `onchain_descriptive.py` |
 | 17 | `trend-systems-holding.md` | `3f63067` | `25c5225` | `trend_systems_holding.py` |
+| 16, 17, 28 | `weekly-direction.md` | `e3a7440` | `b2e9756` | `weekly_direction.py` |
+| 24, 27 | `tail-frequency-by-coin.md` (descriptive) | — | | `tail_frequency_by_coin.py` |
 | 19 | `btc-alt-lead-lag.md` | `5e40c4f` | `676433d` | `btc_alt_lead_lag.py` |
 | 21 | `fomc-surprise-btc.md`, `news-catalyst-test.md` | `35ac4f9` | | `fomc_surprise_test.py`, `news_catalyst_test.py` |
 | 22 | `flow-positioning-direction.md`, `flow-presample-h3-h4.md`, `exchange-flow-direction.md`, `exchange-flow-mechanism.md`, `funding-carry.md` | `cc8ffaa`, `4966bf8`, `b8edc84`, `947d84f` | `0e36916` | `flow_direction_test.py`, `flow_presample_test.py`, `exchange_flow_test.py`, `exchange_flow_mechanism.py` |
@@ -49,7 +52,8 @@ killing number is `rejected-hypotheses.md`; the methodology and its standing rul
 ## B. The battery tables
 
 The full cell-level tables are in the notes above and in `ml-training/flow_data/` as CSV (`g1_*` through
-`g10_*`, `ma_cross_cells.csv`, `cond_direction_states_dev.csv`, `rally_precursors_cells.csv`). A summary of
+`g10_*`, `ma_cross_cells.csv`, `cond_direction_states_dev.csv`, `rally_precursors_cells.csv`, `weekly_direction_cells.csv`,
+`weekly_direction_amended.csv`). A summary of
 every verdict the book reports:
 
 | battery | cells | supported | not supported | inconclusive |
@@ -58,15 +62,16 @@ every verdict the book reports:
 | conditional direction states (Ch. 7) | 138 | 1 (and not tradeable) | — | — |
 | rally-precursor cells (Ch. 7) | 308 | 0 | — | — |
 | golden / death cross (Ch. 6) | 10 | 0 | 5 | 5 |
-| CryptoCred entries / management / levels (Ch. 8, 16, 26) | 24 / 12 / 7 | 0 / 0 / 0 | 2 / — / — | — |
+| CryptoCred entries / management / levels (Ch. 8, 16, 26) | 24 / 12 / 7 | 0 / 0 / 0 | 2 / — / 6 | — / — / 1 |
 | gap fill, CME and FVG (Ch. 11) | 2 coins + 2 sides | 0 | 1 | 3 |
 | BTC → alt lead-lag (Ch. 19) | 6 + correlations | 0 | all | — |
 | trend holding systems (Ch. 17) | 5 assets × 33 rules | 0 | 4 assets | 1 |
 | candlesticks (Ch. 13) | 91 | 0 | 1 | 90 |
 | chart patterns (Ch. 14, 15) | 38 breakout + 17 busted | 0 | 2 | 53 |
-| calendar (Ch. 20) | 14 | 0 size, 0 direction | — | — |
+| calendar (Ch. 20) | 16 size cells + turn of month | 0 size, 0 direction | — | — |
 | leftover indicators (Ch. 16) | 26 | 0 | 1 | 25 |
 | cross-sectional states (Ch. 19) | 118 | 0 | 44 | 74 |
+| weekly indicator states, combinations and model (Ch. 16, 17) | 84 cells × 2 horizons × 2 panels | 0 | 50 | 118 (24 under-powered) |
 
 ## C. Reading the eight books: a verdict each
 

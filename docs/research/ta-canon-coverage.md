@@ -122,7 +122,7 @@ the rule as stated), **UNTESTED**. Pointer = the note that holds the numbers.
 |---|---|---|---|
 | Support / resistance: test count, flips, timeframe, age, first retest | E&M, Murphy ch. 4, every course | TESTED | none better than a same-distance random price; pivot lines WORSE ([[level-chart-lines]], [[cryptocred-battery]]) |
 | Fibonacci retracements, golden pocket, extensions | Murphy ch. 4, Carney | TESTED | ratio is a location artifact ([[strategy-levels]] F5); extensions 0 ([[cryptocred-battery]]) |
-| Round numbers | folklore | TESTED | rounded vs micro: nothing |
+| Round numbers | folklore | NOT TESTED as price levels (CryptoCred L2 is a rounded-vs-"micro" RETEST shape, not round-number prices; the only round-number datum is `liquidation-map`'s stop density at $1,000 marks) |
 | Daily / weekly / monthly opens, highs, lows, closes | ICT, Brooks | TESTED | prior-day H/L and weekly opens hold WORSE than random; daily / monthly closes = any close ([[level-daily-close]], [[level-monthly-extremes]]) |
 | Floor-trader pivots (PP, R1–R3, S1–S3), Central Pivot Range | Murphy ch. 15, Zerodha ch. 22 | UNTESTED | derived from the prior-day H/L/C that already fail; one afternoon in the level harness — G8 |
 | Order blocks, fair-value gaps / imbalances, breaker blocks | ICT / SMC | UNTESTED | the FVG "gets filled" claim is G1's twin; order block = last opposing candle before a displacement — a level class for the harness, G1 |

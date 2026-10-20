@@ -34,7 +34,7 @@ arbitrary price the same distance away. Every line the chart drew was then put t
 | support/resistance clusters | −0.67pp | 2 of 14 |
 | swing highs and lows | −0.80pp | 2 of 14 |
 | value-area high / low | −1.16pp / +0.15pp | 2 / 9 of 14 |
-| session VWAP | +1.10pp | 12 of 14 |
+| rolling 24-hour VWAP | +1.10pp | 12 of 14 |
 | volume point of control | +1.44pp | 14 of 14 |
 
 The two positives are real and under two points, which is below the bar any of them would need to be
@@ -52,8 +52,8 @@ right control, a *horizontal* line through the same anchor pivot, the sloped lin
 *random* slope, the fitted slope is indistinguishable (−0.21pp crypto, +0.03pp stocks). The anchor does
 all the work. The skill the technique is sold on — drawing the line correctly — measures at zero.
 
-**Fibonacci.** Retracement levels at 0.382, 0.5 and 0.618 of a swing hold 6.7 points better than a random
-line far from price. Against random *ratios* in the same swing — 0.41, 0.57, whatever — they win by 0.1
+**Fibonacci.** Retracement levels at 0.236, 0.382, 0.5 and 0.618 of a swing appeared to hold 6.7 points better than
+a random line far from price — the retracted control again. Against random *ratios* in the same swing — 0.41, 0.57, whatever — they win by 0.1
 points on 450,000 samples. A Fibonacci level is a line in the middle of a recent range, and lines in the
 middle of recent ranges are where price is. The ratio is pareidolia.
 

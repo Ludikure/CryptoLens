@@ -1,7 +1,7 @@
 # Chapter 9 — Trendlines and channels
 
 The sloping line is the most-used piece of chart technique after the horizontal level, and until August
-2026 this project had never measured it: zero hits in fifty research notes, the graveyard, the code or
+2026 this project had never measured it: zero hits in the research vault, the graveyard, the code or
 the 110 features. It was tested three ways in three weeks — as a level, as a breakout entry, as a fade —
 prompted by a hindsight-drawn Bitcoin falling channel and the sentence *"riding these channels could have
 made thousands."*
@@ -16,7 +16,7 @@ pivot — the incumbent the app already drew.
 | sloped line vs horizontal through the same pivot | **−1.12pp** [−1.36, −0.86] | **−1.75pp** [−2.17, −1.33] |
 | half-year periods in which the sloped line won | **0 of 10** | 1 of 10 |
 | sloped line vs a *random* slope through the same pivot | −0.21pp [−0.48, +0.07] | +0.03pp [−0.40, +0.45] |
-| sloped line vs a random line (how the books measure it) | **+4.09pp** | **+4.23pp** |
+| sloped line vs a random line (how the books measure it; a control later retracted, Chapter 1) | **+4.09pp** | **+4.23pp** |
 
 The last row is the trap in its purest form: measured against nothing, the trendline is a large,
 consistent effect, which is presumably why the technique is universally believed. Against the right
@@ -39,7 +39,7 @@ Twenty-four coins, about 9,400 channel breaks per side, entered at the 4H close 
 | the chart's case — a falling line broken upward | **−0.042**, the worst subset, 83% of all breaks | |
 
 Long breaks grossed +0.010R and the fee is three times that. The channel is below the horizontal and below
-a random slope in 12 of 12 side-by-geometry cells. Eighty-three percent of all breaks are the chart's
+a random slope in all 12 contrasts across the six side × geometry cells. Eighty-three percent of all breaks are the chart's
 kind — a falling line broken upward — because a falling line is crossed by price going *sideways*. Time
 breaks it, not strength.
 

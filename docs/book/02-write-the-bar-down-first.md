@@ -14,7 +14,7 @@ with the original left in place.
 
 This sounds like bureaucracy. It is the whole game. Here is what it bought in this project:
 
-- A defensive-flat rule (hold Bitcoin above a rising 200-day average, hold cash otherwise) removed the
+- A defensive-flat rule (hold a twelve-coin basket above a rising 200-day average, hold cash otherwise) removed the
   2025–26 crash almost entirely (−2.6% against buy-and-hold's −66.5%) at the cost of 29% of total return.
   The pre-declared bar allowed a 25% cost. It is recorded as a failure, and the note says the 25% was an
   arbitrary round number. Without the pre-declaration the tolerance would have become 30% and nobody
@@ -72,9 +72,10 @@ way.
 
 The most recent six months of data were set aside before any test was designed and are opened only for a
 result that passed on the development period, once, to report a single number. A result that fails on
-development never touches the holdout. In the hundred-odd cells reported in this book, the holdout was
-opened for exactly one: a conditional-direction state that passed development (57% down after a 3-ATR up
-bar), passed the holdout (69%), and turned out to lose money anyway, which brings us to the next rule.
+development never touches the holdout. In the hundreds of cells reported in this book, the holdout was
+opened for a handful: three intraday-geometry cells carried from development, all of which failed it; and
+one conditional-direction state that passed development (57% down after a 3-ATR up bar), passed the
+holdout (69%), and turned out to lose money anyway, which brings us to the next rule.
 
 ## Mean and median
 
@@ -96,13 +97,13 @@ bearish patterns alike — read +0.5 to +1.6R against its control. A real signal
 symmetric test. Fixed, the daily cells read −0.02R and +0.02R.
 
 The rule: a result that is large and positive on both sides of a symmetric test is a look-ahead until shown
-otherwise. It is cheap to check and it has caught two of the three leaks this project ever had.
+otherwise. It is cheap to check and it has caught more than one leak in this project.
 
 ## What a battery-level rejection means
 
 One more rule, learned on the final battery. Thirty-eight chart-pattern cells were tested; none reached
 the per-cell bar (a 55% hit rate with the interval clear). The Reality Check across the battery
-nonetheless rejected "all noise" at p = 0.014, carried by two cells of 80 and 150 events. Both statements
+nonetheless rejected "all noise" at p = 0.014, carried by three cells of 80, 150 and 99 events. Both statements
 are true. The universe test says there is something in the battery; the cell rule says nothing in it is
 established. The resolution is not to split the difference: the cells that carry a battery maximum are,
 by construction, selected, and the holdout is for cells that passed on their own. They go on a lead list

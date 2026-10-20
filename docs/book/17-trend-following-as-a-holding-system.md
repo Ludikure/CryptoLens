@@ -68,7 +68,7 @@ statement about what six years can establish, not about what is true in the limi
 | 55-day breakout (Turtle) | 0.88 (+0.22) −48% | 0.68 (+0.07) −68% | 0.78 (+0.18) −80% | 0.35 (0.00) −79% | 0.29 (+0.03) −84% |
 | the 200-day EMA + slope regime rule | 0.62 (−0.04) −56% | 0.57 (−0.05) −63% | 1.08 (+0.48) −60% | 0.04 (−0.31) −89% | 0.35 (+0.10) −67% |
 
-The golden cross is the worst named rule on every asset, at or below buy-and-hold. The 200-day rule on XRP
+The golden cross is among the worst named rules on every asset, at or below buy-and-hold. The 200-day rule on XRP
 has a *negative* return over six years with a 94% drawdown: on a coin that spends years below its 200-day
 average and rallies through it in weeks, the slow rules buy every top. A long/short version of the best
 rule, gross of funding, is below the long/cash version on every coin before funding is even charged.
@@ -82,6 +82,21 @@ and the basket, at half the volatility (39–57% against 85–119%) and the smal
 by being in the market about 40% of the time. It is one rule of 33 under a correction that says the best
 of 33 proves nothing, and the three assets it tops are not independent paths. It is the only lead this
 test produced and it is on the list in Chapter 28.
+
+## The weekly timeframe
+
+The holding rules above are daily. Run as weekly *states* — price above or below its 10-, 20-, 30- and
+40-week averages, the 10/40 cross (the weekly cousin of the 50/200), the MACD sign, twelve-week momentum,
+Donchian's four-week rule — and scored on the next week's and the next month's direction against a null
+that keeps each state's persistence, every state sits within two points of chance at one week, on BTC/ETH/XRP
+since 2011 and on 24 coins since 2020 alike. At four weeks the alt panel's uptrend states lean the other
+way: with the 10-week average above the 40-week, the next month was up 41% of the time against a null of
+47%. A weekly uptrend on an altcoin has been, if anything, a reason to expect a worse month — Chapter 5's
+chase-extended-trend result at a longer scale. The one cell in the whole weekly battery whose interval
+cleared the five-point bar was Murphy's four-week rule on the long panel: a close above the prior four
+weeks' high was followed by an up week 66% of the time against 54% (209 weeks). It fails the correction
+(Holm 0.08) and reads exactly chance on the 24 alts (51% against 51%). It is on the list in Chapter 28 for
+that reason and no other.
 
 ## What the chapter settles
 

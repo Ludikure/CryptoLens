@@ -1,6 +1,6 @@
 # Chapter 11 — "Gaps get filled"
 
-Three generations have said it. Schabacker named the gap types in 1930; Nison wrote in 2001 that
+Three generations have said it. Schabacker named the gap types in 1930; Nison wrote that
 "windows become support and resistance"; the ICT school's fair-value gap is the same claim with a
 three-candle definition; and crypto traders repeat that "95% of CME gaps fill" without anyone having
 sourced the study, because there is none. Both crypto forms were tested with the same question: does
@@ -9,7 +9,7 @@ price return to the gap more often than it returns to a level of the same size t
 ## The CME weekend gap
 
 Bitcoin futures on the CME stop trading on Friday afternoon and reopen Sunday evening (Chicago time).
-Spot trades through the weekend, so the futures chart opens Monday with a gap. The test used spot
+Spot trades through the weekend, so the futures chart reopens on Sunday evening with a gap. The test used spot
 prices at the CME close and reopen hours as the proxy (the futures gap is this plus a change in basis,
 a few basis points), on BTC and ETH, 2020 through 2025, 213 and 245 weekends with a gap of at least
 half a percent. The control: weekday moves over the same 49 hours (Monday 16:00 to Wednesday 17:00
@@ -68,7 +68,8 @@ unfilled order counts as zero — against the same limit at the same depth on a 
 | **bullish, long** | 20,072 | 76% | **+0.038R** [−0.018, +0.094] | **8 of 12** | **+0.036R** [+0.006, +0.067] |
 | bearish, short | 19,374 | 74% | −0.010R | 3 of 12 | +0.010R [−0.020, +0.041] |
 
-Every other visible-level limit in this book lost to its control by 0.05–0.08R. This one beats it, on
+Every other visible-level limit in this book either lost to its control (the channel rails, by 0.05–0.08R)
+or matched it within noise (the flip retest, the pattern throwback). This one beats it, on
 the long side, with an interval clear of zero, in eight of twelve half-years. Its absolute return still
 includes zero and its bearish mirror is flat, so it is a lead under the bar, not a result. The reading
 that makes sense of it is not about gaps: the midpoint of a bullish FVG is the middle of a strong up bar's

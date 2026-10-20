@@ -14,12 +14,15 @@ it was found — because another backtest on the same six years can only re-find
 | Kaufman's efficiency-ratio gate on the 50-day holding rule | Ch. 17 | top rule on SOL, XRP and the basket at half the volatility; Sharpe +0.5 to +1.0 over buy-and-hold | 3 of 5 assets | one of 33 rules under a Reality Check that says the best of 33 proves nothing; the three assets co-move |
 | next-day reversion after narrow breadth or a down day across alts | Ch. 19 | BTC up 55–57%, alts 58–60%, +4 to +7pp | 490 days | no interval past 55%; the own-move reversal seen cross-sectionally |
 | the quiet before expiry and on US holidays | Ch. 20 | |return| 0.73–0.77× with intervals clear of 1 | 58–72 | under the 20% size bar; a size effect, no direction |
-| three white soldiers continue; three black crows reverse | Ch. 13 | +0.44R [+0.17, +0.70]; 57% reversal | 170 / 186 | Holm 1.0; the five-bar version above is the sharper form |
+| three white soldiers continue; three black crows reverse | Ch. 13 | +0.44R [+0.17, +0.70]; 54% reversal | 170 / 186 | Holm 1.0; the five-bar version above is the sharper form |
 | the first day of the month | Ch. 20 | up 57%, +0.9% mean; the last day up 43% | 1,522 coin-days, 72 months | pooled interval [0.45, 0.55] |
-| post-liquidation-cascade recovery | Ch. 12, 22 | up 67–81% in the next 4h; right sign in three disjoint periods | 9 to 931 events, 49 in all | inconclusive after Monte Carlo correction four times |
-| RSI holding above 50 for three bars, long; the Ichimoku TK cross, long | Ch. 16 | +0.057R, 13 of 13 half-years; +0.108R | | p 0.07 and 0.055 before correction, 1.0 after |
+| post-liquidation-cascade recovery | Ch. 12, 22 | up 67–81% in the next 4h; right sign in three disjoint periods | 9 to 931 events, 49 in all | inconclusive in four looks; the one Monte Carlo seed-median correction took it from p 0.048 to 0.078 |
+| a weekly RSI(14) crossing down through 50 → the next four weeks down | Ch. 16 | down 63% vs a 49% null on BTC/ETH/XRP (−14.5pp, p 0.005); down 64% vs 54% on 24 coins (−10.5pp, p 0.006) | 57 / 103 weeks | Holm 0.38 and 0.45 within each panel; the same cell with the same sign on two panels is why it is here |
+| Murphy's four-week rule, a weekly close above the prior four weeks' high → next week up | Ch. 17 | 66% vs a 54% null, +12.4pp [+6.7, +18.2] | 209 weeks, BTC/ETH/XRP since 2011 | Holm 0.08; exactly chance on 24 coins since 2020 (51% vs 51%) |
+| RSI holding above 50 for three bars, long; the Ichimoku TK cross, long | Ch. 16 | +0.057R, 13 of 13 half-years; +0.108R | 8,895 / 1,164 | p 0.07 and 0.055 before correction, 1.0 after |
 | daily bearish crosses short better in a falling BTC regime | Ch. 5 | +0.115R vs +0.019R, 21 of 24 symbols | | p 0.29; post hoc |
 | the defensive-flat holding rule | Ch. 5 | −2.6% in the 2025–26 bear vs −66.5%; 29% of return given up | one rule | missed a pre-declared 25% tolerance that was arbitrary |
+| levels whose prior touches were rejected violently | Ch. 8 | +1.6pp [+0.7, +2.4] over a same-distance random price, 12 of 14 half-years, Holm 0.001 | | under the +2pp bar; its definition was corrected after one miscoded run |
 | ETH's Monday after monthly expiry | Ch. 20 | +1.36% [+0.12, +2.71] | 71 | not pre-declared |
 | the FOMC stand-aside | Ch. 21 | 2.8× volatility, direction set by the surprise | 53 | not a signal — a reason to be flat |
 
@@ -36,7 +39,7 @@ it was found — because another backtest on the same six years can only re-find
 
 ## The honest summary
 
-Eight books mapped, ten gap families run, about six hundred thousand events in the final batteries alone,
+Eight books mapped, nine gap families run, about six hundred thousand events in the final batteries alone,
 zero supported cells. Direction is not predictable from anything that can be stated as a rule. Size is.
 The returns that exist come from holding through drift, from carry, and from convex structures that do not
 forecast. The leads above are what remains, and the right next step for every one of them is a forward

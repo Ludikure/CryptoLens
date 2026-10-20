@@ -7,7 +7,7 @@ the clusters (they are magnets), that the maps predict where cascades will happe
 once started, continues. This project had something the map vendors do not: a feed of the actual forced
 liquidations on ten coins, so the maps could be graded against reality.
 
-## Magnets: no
+## Magnets: inconclusive, and nothing to trade
 
 Does price reach a liquidation cluster more often than a comparable price it is not attracted to? 1,070
 cluster events against 25,974 candidate price buckets.
@@ -21,8 +21,8 @@ cluster events against 25,974 candidate price buckets.
 Clusters form where price lingers, and price returns to where it lingers. "Hot" clusters sat a median 2.25%
 from price against 3.75% for "cold" ones and had been dwelt at for 4.4 hours against 1.4. Match those two
 things and the magnet is gone. Projected clusters — the version with a mechanism, positions that would
-liquidate ahead of price — were also tested: 71% of them sat at prices that never traded, and matched
-they read +3.7pp [−5.4, +11.1]. Nothing.
+liquidate ahead of price — were also tested: 71% of the hottest buckets sat at prices that had not traded in the prior week, and matched
+they read +3.7pp [−5.4, +11.1]. A lead at best, on a 27-day feed.
 
 ## The forward heatmap: scores as well on the wrong coin
 
@@ -42,15 +42,17 @@ already in open interest, funding and volatility.
 
 Does a cascade continue? An extreme one-sided hour (99th percentile, at least 70% one side) was followed
 by 0.90× baseline volatility after a long flush and 1.29× after a short squeeze — opposite directions,
-neither reaching the ±20% bar. The post-cascade *direction* lead — up 67–81% in the next four hours —
-appeared four separate times in the project on 9 to 931 events and never had enough of them to survive a
+neither reaching the bar (+25% or −20%). The post-cascade *direction* lead — up 67–81% in the next four hours —
+appeared in the state search on up to 931 events, and with the same sign in three other looks on 9 to 27
+events, and never had enough of them to survive a
 correction. It is on the lead list.
 
 ## The one real thing: where the stops are
 
 The same feed produced the project's single clearest structural result about levels. Forced liquidations
 are not spread evenly around price. They concentrate **30 to 40 times** more densely just beyond the
-previous seven days' high and low than elsewhere, replicated across 32 coins and every year. Leveraged
+previous seven days' high and low than elsewhere, replicated across 32 coins over the three months the feed has run (30–40× on the majors; a median of about
+30× across the universe, with a range of 13–66×). Leveraged
 traders put their stops where the books say to — beyond the recent extreme — and the forced closes pile
 up there.
 
@@ -58,8 +60,8 @@ Pair that with Chapters 8 and 10: prior-day extremes, monthly lows, pivots and t
 touched *less* often than a random price. These are two views of the same fact. The crowd's stops cluster
 beyond the obvious levels; price reaching those levels converts stops into market orders, which is why
 the "level" does not hold and why the liquidations are there. The second result also shipped as a
-warning in the trading prompt: on the short side, days with a −18-point drop in long-liquidation share
-across 25 distinct episodes marked the whale-trap pattern well enough to keep.
+warning in the trading prompt: on the short side, the crowded-short flag was followed the next day by an
+18-point drop in the long share of liquidations, across 25 distinct episodes — enough to keep.
 
 ## What to do with a heatmap
 

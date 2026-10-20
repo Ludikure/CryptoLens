@@ -7,8 +7,8 @@ not a transform of price, so if anything in the books carries independent inform
 ## Confirmation
 
 The project's swing-high breakout — a 4H close at least half an ATR above the 20-bar high — split by
-whether the breakout bar's volume was at least 1.5 times its 20-bar average, through the trade simulator
-against the matched bar:
+whether the breakout bar's volume was at least 1.5 times its 20-bar average, through the trade simulator,
+high-volume breaks against low-volume ones:
 
 | swing breakout | with volume ≥ 1.5× | without | difference |
 |---|---|---|---|
@@ -20,18 +20,18 @@ spans zero, and does nothing at all on downside breaks. Not nothing, not somethi
 
 ## Volume as a level property
 
-Two of the nine level-ranking metrics in Chapter 8 were volume: the volume on the bar that formed a
+Two of the level-ranking metrics in Chapter 8 were volume: the volume on the bar that formed a
 swing, and the volume traded at the level's price (the volume-profile node). Neither predicted whether
 the level would hold, within ±1–2 points, non-monotone, inconsistent in sign across coins and stocks. The
 "high-volume node is strong support" thesis has no support. The point of control — the single
-highest-volume price of the session — is the one level in the whole family that held +1.4 points above a
+highest-volume price of the last 30 four-hour bars — is the one level in the whole family that held +1.4 points above a
 random price in every half-year (Chapter 10), and it is a point and a half.
 
 ## On-balance volume and the volume-spread school
 
 OBV crossing its 20-bar average: 48.9% and 51.0% right, +0.01 and +0.02R. The volume-spread "effort
 without result" bar — volume at least twice its average on a bar whose range is half its average, read as
-a sign the move is failing and faded — was too rare at those thresholds to judge on 4H bars. The
+a sign the move is failing and faded — fell under the battery's minimum of 50 events and 30 weeks on 4H bars and was not judged. The
 money-flow index, which weights RSI by volume, was the one indicator in the leftovers battery with a
 cell that *loses*: a short on MFI falling back through 80 is −0.08R, not supported.
 

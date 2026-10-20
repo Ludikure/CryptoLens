@@ -38,7 +38,8 @@ on day one. Seventy-two clusters; under the bar; on the forward-look list.
 
 ## The weekday effect that manufactures findings
 
-Day of week was tested as a direction state in Chapter 7 and sat within three points of 50%. But as a
+The sessions, the weekend and the Monday open were tested as direction states in Chapter 7 and sat within
+three points of 50%. But as a
 *size* state it is enormous, and it is the trap behind most crypto event studies. The probability of a
 1.5-ATR move in 24 hours on Bitcoin runs 57.9% on Monday, 34.8% on Friday, 24.6% on Saturday and 59.1% on
 Sunday — a 34-point swing across the week. Fed releases, earnings, regulatory news and every other

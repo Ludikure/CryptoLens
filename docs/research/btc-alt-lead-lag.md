@@ -99,8 +99,8 @@ directions) is a daily-cycle anti-correlation worth one line and nothing more: R
 
 P(correct) 0.453 / 0.469 / 0.463 at 1h / 4h / 24h, CIs below 0.49; net −0.17 to −0.26%.
 
-**Reading.** There is no lag. The co-movement is contemporaneous (two thirds of an alt's hourly
-variance is BTC's hour) and what follows is a slight REVERSAL: after a BTC shock, alts go the other way
+**Reading.** There is no lag. The co-movement is contemporaneous (ρ 0.68, so just under half of an alt's hourly
+variance is BTC's hour — an earlier draft of this line said two thirds, confusing ρ with ρ²) and what follows is a slight REVERSAL: after a BTC shock, alts go the other way
 53–55% of the time over the next day — but so do alts after a small BTC move once their own move is
 matched (the matched excess is +0.6pp), so this is the alt's own hourly mean reversion wearing BTC's
 clothes. The "laggard" filter, the retail version of the claim ("it hasn't moved yet"), is no better. In

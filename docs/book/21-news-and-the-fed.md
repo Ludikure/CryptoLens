@@ -17,7 +17,7 @@ weekdays; a conservative end-of-day timestamp pushed the measurement window onto
 two quietest days in a week whose move probability swings 34 points (Chapter 20); and the "far from any
 release" baseline systematically excluded weekends. Event window and baseline sat at opposite ends of a
 seasonal gradient. Stratified by weekday, the monetary releases read **−0.57 points** and all releases
-−1.68, with +1.20 at 48 hours. Nothing near the bar in either direction, and the forward up and down
+−1.68, with +1.20 over the following 48 hours. Nothing near the bar in either direction, and the forward up and down
 excursions were symmetric (+2.71% against +2.50%), consistent with direction being a coin flip around
 news as everywhere else.
 
@@ -47,14 +47,16 @@ the move is mostly complete within about four hours. Bitcoin's own first two-hou
 about what follows. What the result does is justify, for the first time with data, a rule the trading
 system had kept on principle alone: stand aside through the announcement, because holding through FOMC
 is a coin flip at 2.8 times the usual volatility. The week the result was computed, the third-largest
-hawkish surprise since 2020 was followed by a rally.
+hawkish surprise since 2020 was followed by a rise (+0.4% in two hours, +1.2% in a day).
 
 ## The hours after
 
 Were the hours after a Fed decision predictable in direction, once the surprise was known? They were two
-of the 46 states in Chapter 7's search and sat within three points of 50%, after a unit bug in the
+of the 46 states in Chapter 7's search: within three points of 50% at a day (53% and 48%), and leaning
+up over the first four hours after the statement (62% on an interval of 50–73%, Holm 1.0 — a lead, not a
+result), after a unit bug in the
 timestamps (microseconds read as nanoseconds, every statement landing in 1970) had put them all in the
-wrong year on the first run. Fixed and re-run; nothing moved.
+wrong year on the first run. Fixed and re-run; the Fed rows filled in and nothing else moved.
 
 ## What the chapter settles
 

@@ -3,8 +3,8 @@
 Crypto exposes data the equity canon never had: every aggressive trade tagged by side, open interest in
 the perpetuals, funding rates every eight hours, forced liquidations, coins moving on and off exchanges.
 The intuition that this must predict something is strong — "if we knew the inflows and outflows we could
-predict what Bitcoin will do" — and it was the one category the project's own synthesis listed as
-untested until the autumn of 2026. This chapter is the record of it being tested and the one thing in it
+predict what Bitcoin will do" — and it was one of the few categories the project's own synthesis still listed as
+open until the autumn of 2026. This chapter is the record of it being tested and the one thing in it
 that pays.
 
 ## Spot flow and positioning: nothing
@@ -29,7 +29,7 @@ to condition on.
 
 The one lead, which has now appeared four times in the project on 9 to 931 events and never had enough
 of them: after a liquidation cascade, the next 4 to 72 hours lean up, in three disjoint periods including
-unseen 2020–22 data (72h +0.51σ on 12 events, 49 events in all). Inconclusive after a Monte Carlo
+unseen 2020–22 data (72h +0.51σ on 12 events, 49 events in all). Inconclusive each time — three failures of the plain correction and one of a Monte Carlo
 correction every time. It is on the list.
 
 ## Exchange flows: zero
@@ -90,4 +90,4 @@ The order flow, the positioning and the on-chain flows carry no direction. Where
 (activity), the volatility features already had it. The one thing in the derivatives market that pays
 is the thing that requires no forecast: being paid to hold the hedge someone else wants. It is
 underwriting, not trading, and it is the only strategy in the book with a positive sign after costs that
-is not a lead.
+neither forecasts nor relies on the market drifting up.

@@ -7,21 +7,23 @@ them, with the fee as the hinge in every case.
 ## The convex trade
 
 Enter in either direction when the volatility model says a large move is likely; risk one unit; let the
-winner run to five; give up after 72 hours. The arithmetic depends on fat tails: a random walk reaches a
-5R target before a 1R stop 17% of the time, and on crypto with a tail-gated entry it happens **29%** of
-the time, because big moves are more common than a Gaussian says. On 20,053 such trades:
+winner run to five; give up after 72 hours. The arithmetic depends on fat tails: a 5-ATR excursion within
+72 hours happens 17% of the time on an ordinary bar, and **29%** of the time on the bars the volatility
+model ranks in its top decile, because big moves are more common than a Gaussian says — and the structure
+then has to reach the 5R target before the 1R stop, which it does 11.8% of the time. On 20,053 such trades:
 
 | tail-gated convex trade, 1R stop / 5R target / 72h | |
 |---|---|
 | gross expectancy | **+0.151R per trade** |
 | 5R win rate | 11.8% (most trades lose their 1R) |
 | break-even round-trip cost | **0.238%** |
-| at a retail perpetuals fee of ~0.25% | **−0.008R** |
+| at the 0.25% round trip first assumed | −0.008R |
+| at the trader's actual Coinbase tier, 0.161–0.171% | **+0.049 to +0.042R** |
 | at Binance regular fees (~0.07–0.13%) | +0.07 to +0.11R |
 
-The edge is real and a retail fee eats exactly all of it. Any venue below about 0.20% round trip is
-solidly positive. Nothing in this chapter changes the fact that the trader this book was written for
-could not run it at their venue when it was measured.
+The edge is real and a fee of a quarter of a percent eats exactly all of it. Any venue below about 0.20%
+round trip is positive, and the trader this book was written for turned out, on checking the statement,
+to be paying 0.17%: the first draft of this chapter had the sign wrong because it had the fee wrong.
 
 Two refinements that are *not* forecasts beat the single-shot version:
 
@@ -41,7 +43,7 @@ magnitudes and the endpoints, drives both versions negative.
 
 Conditional drift explains which path structure: after a first half-ATR move up, price continues 53% of
 the time and the drift fades; after a first half-ATR move down, it continues 57% and the drift *grows*
-(+0.27% at 24h, +0.37% at 48h in ATR units). Up-moves chop and you earn convexity; down-moves cascade and
+(+0.27 ATR at 24h, +0.37 ATR at 48h). Up-moves chop and you earn convexity; down-moves cascade and
 you earn drift. Most of the expectancy is the short leg pyramiding into downside cascades, which carries
 its own unmodelled risks (borrow spikes, squeezes, exchanges actively dampening cascades) and is more
 decay-prone than a structural edge.
@@ -59,7 +61,7 @@ Coinbase future against coins already held, about 9% buying the spot leg at the 
 It is in this chapter because it is the purest case of the principle: a long spot position and a short
 future *cannot* be hurt by direction, and the return is the price other people pay to be leveraged. It
 earns least in bear markets, needs cross-margining or a cash cushion against a rally liquidating the
-short leg, and is not worth running below about $50,000. It is the only strategy in the book with a
+short leg, and is not worth running below roughly $50,000–100,000 of capital. It is the only strategy in the book with a
 positive sign after costs that is not a lead.
 
 ## Stop width and the reward-to-risk lever

@@ -1,7 +1,7 @@
 # Chapter 5 — Trends exist and still don't help
 
 "The trend is your friend" is the oldest sentence in the canon and it is not false. Crypto has trends:
-Bitcoin rose 561% over the test period and fell 54% inside it. The claim this chapter tests is the one the
+A twelve-coin basket rose 561% over the test period (Bitcoin alone 571%), and Bitcoin fell 54% inside it. The claim this chapter tests is the one the
 books actually make — that *knowing you are in a trend tells you which way the next bar goes* — and the
 distinction it draws is the one that matters most in the whole book.
 
@@ -13,7 +13,7 @@ Three different definitions of "in an uptrend", tested three times across the pr
 |---|---|
 | daily EMA20 above EMA50 above EMA200 (the stack) | at chance |
 | price above / below the 200-day average | at chance |
-| the app's own trend regime (bullish / bearish, from the 200-day EMA and its slope) | 49.3% – 50.4% up, within 2 points of the half-year base rate |
+| the app's own trend regime (bullish / bearish, from the 200-day EMA and its slope) | 49.3% – 50.4% right about its own side, within 2 points of the half-year base rate |
 
 The last line is from a 46-state search on 870,000 bars and 77 coins. Regime continuation at 24 hours
 was 0.493 to 0.504 across the four regime states, with an effective sample near 150 weeks. A downtrend
@@ -23,7 +23,7 @@ different claim, and Chapter 4 showed the two coexist: the 2025–26 bear was 50
 ## Longer horizons are less predictable, not more
 
 If the next bar is a coin flip, perhaps the information lives further out. The project's volatility model
-predicts whether a 1.5-ATR move happens within 24 hours with a walk-forward AUC of 0.74. The same model
+predicts whether a 1.5-ATR move happens within 24 hours with a walk-forward AUC of 0.67 in production (0.74 for the close-only variant used in this test). The same model
 was retrained to predict the equivalent move at 7 and 30 days, with the threshold scaled by the square
 root of time so the base rates stay comparable.
 
@@ -39,7 +39,8 @@ result in the book because of what it implies for the one trend result that *doe
 
 ## The rule that captured the bear without predicting it
 
-Hold cash below a falling 200-day EMA, hold Bitcoin above a rising one, act on yesterday's close. The rule
+Short below a falling 200-day EMA, long above a rising one, flat otherwise, on a twelve-coin basket, acting
+on yesterday's close. The rule
 was inherited from the app's existing regime flag, not tuned.
 
 | 2020 → 2026, long and short | total return | CAGR | max drawdown | Sharpe |

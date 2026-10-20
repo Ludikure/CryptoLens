@@ -8,7 +8,8 @@ do nothing, most of the rest follows.
 ## Nine ways to rank a level, none of which works
 
 Before the retraction the project had already shown that *which* level you pick does not matter. Six
-strength metrics from the books, measured on 58,000 retests:
+strength metrics from the books, measured on 58,000 retests (the Fibonacci and volume metrics on their
+own larger samples):
 
 | the book's rule | measured | verdict |
 |---|---|---|
@@ -45,9 +46,10 @@ crypto and −0.73pp on stocks; the chart's own lines range from −1.16 (value-
 control), none above two points; price rejects at any horizontal line nine times in ten.
 
 The CryptoCred battery added seven more level-quality claims from the modern retail canon, each against a
-same-distance random price: the first retest holds best; rounded numbers beat "micro" levels; older levels
-are stronger; a level born at a market-structure break is stronger; Fibonacci extensions; prior-day highs
-and lows; weekly opens. Zero of seven cleared the +2pp bar. The one lead: levels whose pre-break touches
+same-distance random price: the first retest holds best; a retest after a clean departure (six bars or more away) beats a "micro"
+retest within three bars; older levels are stronger; a level born at a market-structure break is stronger;
+levels whose prior touches were rejected violently; Fibonacci extensions; prior-day highs and lows together
+with weekly opens. Zero of seven cleared the +2pp bar. The one lead: levels whose pre-break touches
 were rejected *violently* hold +1.6pp [+0.7, +2.4] better, 12 of 14 half-years, Holm 0.001 — under the bar
 and disclosed as corrected after a miscoded first run. And one inversion: **prior-day highs and lows and
 the weekly open hold −0.5pp [−1.0, −0.1] worse than random**, positive in 1 of 14 half-years.
@@ -59,14 +61,15 @@ break that lingers near the level fails 79% of the time against 53% for one that
 ## What trading at a level does
 
 Chapter 9 has the full trade results, but the summary belongs here: resting a limit order at a level and
-fading it loses 0.09–0.13R per trade before the fee, in every half-year, at every scale; entering on the
+fading it loses 0.09–0.13R per trade net, 0.05–0.09R before the fee, in every half-year, at every scale; entering on the
 break nets zero; entering on the retest after the break nets zero. The three ways the books say to trade
 a level are, respectively, negative, zero and zero.
 
 ## What a level is
 
-A price the market recently traded at. Price returns to prices it recently traded at — about seven points
-more often than to prices it has never traded at — because that is what "recently traded at" means on a
-chart with memory of where it has been. Which recently traded price you choose has never mattered in any
-test here, and the visible ones (prior-day extremes, monthly lows, weekly opens, pivots) are where other
+A price the market recently traded at. For most of this project the standing conclusion was that price
+returns to such prices about seven points more often than to prices it has never traded at; the corrected
+control of Chapter 1 retracted that number too — a visited price holds no better than an arbitrary price
+the same distance away, and one the market passed through without turning holds worse. Which recently
+traded price you choose has never mattered in any test here, and the visible ones (prior-day extremes, monthly lows, weekly opens, pivots) are where other
 people's stops are, which is the one way a level is special and the wrong way.

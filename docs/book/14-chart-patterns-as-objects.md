@@ -3,7 +3,7 @@
 Head and shoulders, double tops, triangles, rectangles, broadening formations. Schabacker named them in
 1930, Edwards and Magee codified them in 1948, and Thomas Bulkowski's *Encyclopedia of Chart Patterns* —
 76 of them in the third edition, each with failure rates, average moves and "busted pattern" statistics on
-thirty years of US stocks — is the most statistical book in the canon. It has no control group. Not one
+twenty-eight years of US stocks (1991–2019) — is the most statistical book in the canon. It has no control group. Not one
 of its thousands of numbers asks how a same-size breakout from no pattern behaves.
 
 Testing patterns requires detecting them objectively. The method here is Lo, Mamaysky and Wang's (2000):
@@ -13,8 +13,8 @@ head-and-shoulders is three maxima with the middle highest and the outer two wit
 separated by two minima within 1.5%; a rectangle is tops within 0.75%, bottoms within 0.75%; and so on.
 Ten patterns, 24 coins, 4-hour and daily bars, plus three trades per pattern: the breakout at completion,
 the throwback retest (a resting limit at the pattern's level, Bulkowski's preferred entry), and the busted
-pattern (if the breakout closes back through the level within five bars, trade the other way — his
-favourite trade).
+pattern (if the breakout closes back through the level within five bars, trade the other way — one
+of his three methods).
 
 ## The breakout trade
 
@@ -66,7 +66,8 @@ the day this battery ran.
 
 Bulkowski computed, for each of 76 patterns, the average rise after an upward breakout. This chapter's
 numbers say what that statistic is: the average rise after a strong bar. The matched-bar control — an
-equally displaced bar from the same coin in the same half-year, with no pattern behind it — removes the
-pattern's apparent edge in every case but two, and those two are at the edge of what 38 cells produce by
-chance. The patterns are real as shapes; the kernel detector finds them at the frequencies the books
-describe. Their breakouts behave like breakouts.
+equally displaced bar from the same coin in the same half-year, the take-all mean of its momentum cell — removes the
+pattern's apparent edge in every case but four: the five-bar up streak, the downside rectangle break, and
+two daily cells on a few dozen events each (a broadening top shorted, +0.32R [+0.01, +0.58]; a triangle
+top broken down, +0.34R [+0.02, +0.66]). Four intervals clearing zero is what 38 cells produce by chance,
+and none clears Holm. The patterns are real as shapes. Their breakouts behave like breakouts.

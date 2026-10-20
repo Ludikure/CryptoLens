@@ -39,7 +39,7 @@ From the management battery, paired against holding the stop at the system's geo
 
 | rule | long | short |
 |---|---|---|
-| trail the stop under swing lows, no target | **+0.030R**, 12 of 13 half-years (Holm 0.060) | |
+| trail the stop under swing lows, no target | **+0.030R**, 12 of 13 half-years (Holm 0.060) | +0.033R [−0.014, +0.084], 8 of 13 |
 | stop triggered only on a 4H close, not a wick | +0.019R (under the 0.02 bar) | −0.012R |
 | time stop | immaterial | |
 | take profit at 90% of the target | immaterial | |

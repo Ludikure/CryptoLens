@@ -21,7 +21,7 @@ week, which keeps weekly volatility and destroys timing.
 | 6 / 12 | +0.003 / −0.003 | | | | | |
 | 24 | −0.031 | [−0.040, −0.022] | −0.030 | −0.032 | −0.018 | 0.003 |
 
-Two thirds of an alt's hourly variance is Bitcoin's hour. The next hour is very slightly *anti*-correlated:
+Just under half of an alt's hourly variance is Bitcoin's hour (a correlation of 0.68). The next hour is very slightly *anti*-correlated:
 −0.019, interval clear of zero, and no single alt is positive at lag one (the highest is UNI at −0.004). The
 illiquid half, where a lag would most plausibly hide, is no different. The lag-24 value is a daily-cycle
 anti-correlation with an R² of a tenth of a percent.
@@ -67,7 +67,7 @@ Breadth at a day to a week is a mean-reversion descriptor: when few alts are abo
 most fell today, tomorrow leans up by four to seven points — the same own-move reversal, seen
 cross-sectionally — and nothing reaches 55% or clears the fee as a mean. The venue premia (Coinbase over
 Binance averaged +2.9 basis points over 52,000 hours; the Korean premium +0.04% in the nineteen months
-a Korean USDT market has existed) carry two to three points at their extremes, monotone across deciles,
+a Korean USDT market has existed) carry two to three points at their extremes, monotone across deciles on Coinbase,
 under the fee.
 
 ## What the chapter establishes

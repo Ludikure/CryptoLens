@@ -412,6 +412,7 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/cross_section_states.py` | G9: breadth (77 coins), dominance, Coinbase and Kimchi premium deciles → direction states; 118 cells, none past 55% |
 | `ml-training/onchain_descriptive.py` | G10: hash ribbons and MVRV episodes, forward-return tables, descriptive only; `--source cm` (Coin Metrics community, CC BY-NC) or `--source own` (our series from public chain data) |
 | `ml-training/onchain_own_series.py` | Builds our own BTC hash rate / realized cap / MVRV series from public data (mempool.space headers, Bitstamp + Coinbase prices, BigQuery public bitcoin dataset); `sql` writes the realized-cap query, `build` assembles and compares against Coin Metrics |
+| `ml-training/tail_frequency_by_coin.py` | Descriptive: calendar weeks per year beyond ±10/20/30/50% and 3-day moves on BTC/ETH/SOL/XRP, 4H ATR%, and the 24h/72h return distribution after a 3-ATR up bar on the 77-symbol universe; the source for two book tables (`docs/research/tail-frequency-by-coin.md`) |
 | `ml-training/weekly_direction.py` | Weekly direction battery: 84 indicator states and combinations × next 1 / 4 weeks on BTC/ETH/XRP since 2011 and 24 coins since 2020, shift-null and WRC controls, walk-forward model — 0 SUPPORTED; see `docs/research/weekly-direction.md` |
 | `ml-training/earnings_backfill.py` | Downloads historical earnings via yfinance |
 
@@ -644,6 +645,32 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-10-20 — Book verification pass: ~900 claims checked against the vault, 21 corrections, two tables re-sourced
+
+User: *"I think we can continue with the book writing."* Six parallel fact-checks (one per chapter group) compared every
+number, attribution and verdict word in `docs/book/` with its research note. Chapters 13–20, rewritten from memory after
+the file loss, carried the fewest numeric errors; the first-draft chapters carried the conceptual ones. Fixed:
+
+- **Sign and attribution errors:** the 2025–26 bear capture was the SHORT-below-falling-EMA rule on a 12-coin basket
+  (+74.7%), not a cash rule on Bitcoin (ch 2, 4, 5); "561%" is the basket's rise, Bitcoin's was 571% (ch 5); the
+  at-chance direction result belongs to the clean re-measure, not the leak-era sweep (ch 4); the convex trade's
+  "−0.008R at the trader's fee" used the 0.25% tier the 2026-08-24 correction retracted — it is +0.042R at the real
+  0.171% (ch 3, 25); "29%" is the top-decile 5-ATR excursion rate, not 5R-before-stop (ch 25); rail fades lose 0.09–0.13R
+  NET, not gross (ch 8); "rounded numbers beat micro levels" was a mislabel of a RETEST-shape test — no round-number
+  level test exists (ch 8, 10, and `ta-canon-coverage` corrected); "visited prices hold ~7pp better" is a retracted
+  number and was presented as fact (ch 8); liquidation density "replicated every year" on a three-month feed (ch 12);
+  three black crows reverse 54%, not 57% (ch 28); a post-FOMC 4h lead (62%) was described as "within 3pp of 50%" (ch 21).
+- **Two tables with no source** (ch 24 per-coin 7-day moves and 3-ATR tails; ch 27 by-coin bullets) recomputed by a new
+  script and note (`tail_frequency_by_coin.py`, `tail-frequency-by-coin.md`): on calendar weeks **BTC has had no 30%
+  week in six years** (the draft said 1.4 a year, from overlapping hourly windows); SOL/XRP two or three a year.
+- Smaller: 110 → 111 features; 12 primitives listed correctly; holdout opened for a handful of cells, not one; the
+  matched control is a take-all cell mean, not "pattern-free bars" (ch 13–15); Appendix B's CryptoCred-levels row.
+- Also folded in: the weekly-direction result (ch 3 Mode 4, 16, 17, 28, appendices); `btc-alt-lead-lag` corrected
+  (ρ 0.68 is under half the variance, not two thirds).
+
+Research-layer only; no code change. `MANUSCRIPT.md` rebuilt. Remaining before an edition: a second pass, figures,
+title, the on-chain chapter's own series (pending the Google sign-in).
 
 ### 2026-10-19 — Weekly timeframe: SMA / RSI / MACD states, combinations and a model do not predict the next week or month; a contaminated control caught and replaced. Also: Coin Metrics re-sourced for the book
 

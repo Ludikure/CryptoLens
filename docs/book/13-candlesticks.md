@@ -1,7 +1,6 @@
 # Chapter 13 — Candlesticks
 
-Steve Nison's 1991 book introduced Japanese candlestick patterns to Western traders and became, in his
-own description, "the bible of candle charting". It describes some two dozen one-to-five-bar shapes —
+Steve Nison's 1991 book introduced Japanese candlestick patterns to Western traders (second edition 2001). It describes some two dozen one-to-five-bar shapes —
 hammers, engulfing patterns, stars, dojis, harami, three white soldiers — each a reversal or continuation
 signal, each to be read in context. Nison's own rule is that a candle needs *confirmation*: a prior
 trend to reverse, or a Western indicator to agree. This chapter tests the set he describes, raw and
@@ -15,8 +14,8 @@ side. Two arms per pattern: every occurrence, and only those after a prior leg o
 against a reversal pattern or with a continuation one. Two outcomes: the direction of price 72 hours
 (4H) or three days (daily) later against the base rate for that coin and half-year, and a trade at the
 pattern's close — 2-ATR stop, 6-ATR target, 72 hours, net of fees — against the momentum-matched control:
-other bars of that coin in that half-year with the same one- and six-bar displacement that did not form a
-pattern. 111,314 pattern events. Holm across the cells and a Reality Check across the battery.
+all other bars of that coin in that half-year with the same one- and six-bar displacement (the event bar
+itself excluded). 111,314 pattern events. Holm across the cells and a Reality Check across the battery.
 
 A third of Nison's patterns are built on gaps between candles — tasuki, gapping plays, side-by-side white
 lines, upside-gap two crows — and gaps do not occur on a 24-hour market whose candles open where the
@@ -66,15 +65,15 @@ Two rare three-bar objects with excess returns whose intervals clear zero. Each 
 p-value of 1.0 on direction, and together they produce the battery's Reality Check of 0.068: the best of
 91 cells is at the edge of what 91 cells of these sizes produce by chance. They are leads, not results,
 and the soldiers-versus-crows pair has a shape worth remembering for Chapter 15: three strong up bars
-*continue* and three strong down bars *reverse*, an upward lean after any three-bar streak that the
-five-bar version of the test made sharper.
+*continue* and three strong down bars *reverse* in direction — though not in R, and the five-bar streaks of
+Chapter 15 continue in both directions: the longer the streak, the more it continues.
 
 ## The leak this battery caught
 
 The first run of this battery grouped the hourly data into days from 01:00 to 01:00 UTC rather than
 midnight to midnight, and mapped each daily pattern to the 4-hour bar that closes at midnight. One hour
 of the pattern's own confirmation therefore fell *after* the simulated entry. Every daily cell — bullish
-belt-hold +1.55R, bearish belt-hold +1.38R, bullish engulfing +0.81R, bearish engulfing +0.78R — read
+belt-hold +1.55R, bearish belt-hold +1.38R, every other daily pattern between +0.5 and +1.6R — read
 between half and one and a half units of risk in excess of its control. Both sides. The fix took a
 line; the corrected daily side means are −0.02R and +0.02R. It is in this book as the clearest example of
 Chapter 2's fingerprint rule: a signal that pays the bullish and the bearish version of a symmetric test

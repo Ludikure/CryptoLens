@@ -8,7 +8,7 @@ all of them is in the sample size.
 ## Hash ribbons
 
 Charles Edwards's indicator: when the 30-day average of Bitcoin's hash rate falls below the 60-day
-average, miners are capitulating; when it recrosses above, the capitulation is over and it is time to
+average, miners are capitulating; when it recrosses above after at least five days below, the capitulation is over and it is time to
 buy. Coin Metrics' free daily hash rate since 2016 gives 25 such "buy" signals since 2017.
 
 | Bitcoin after a hash-ribbon buy | +30d | +90d | +180d | +365d |
@@ -17,8 +17,8 @@ buy. Coin Metrics' free daily hash rate since 2016 gives 25 such "buy" signals s
 | mean on *all* days since 2017 | +6.3% | +21.9% | +50.8% | +107.7% |
 | probability of a positive 180 days | 0.60 | | | all days: 0.58 |
 
-The signal days are ordinary days. Five of the last eight signals (2025–26) were followed by declines of
-15–45% over the following year.
+The signal days are ordinary days. All six 2025 signals were followed by declines of 17–45% over the
+following year; the two 2024 signals by gains of 57% and 80%; the 2026 signals have no year behind them yet.
 
 ## MVRV
 
@@ -33,7 +33,7 @@ moved. Below 1, the average holder is underwater; above 3, euphoric.
 MVRV below 1 has marked the bottom of every cycle in the sample. Eight episodes is a description of
 three bear markets. It is a holding-scale signal that fires for weeks every three or four years, and
 nobody can run a test on three observations of anything. The same is true of every top indicator: the
-Pi-cycle has called three tops; stock-to-flow has had one full cycle to be right and one to be wrong.
+The Pi-cycle top and stock-to-flow are not tested here: a handful of cycles is not a sample.
 
 ## Why this chapter is one page
 

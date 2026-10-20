@@ -32,13 +32,13 @@ cascade is defined. Too few events, every time.
 
 ## The one that passed everything and lost money
 
-The 3-ATR squeeze passed development and was the only cell in the book to open the holdout. On the six
+The 3-ATR squeeze passed development and was the only direction cell in the book to open the holdout. On the six
 unseen months it was down **68.8%** of the time (interval 62–79%, 173 events). By the pre-declared rule it
 is PREDICTABLE. By any trading rule it is not:
 
 | after a ≥ 3-ATR up bar, next 24 hours | |
 |---|---|
-| probability of down | 57.5% |
+| probability of down | 57.1% |
 | **median** return | **−1.22%** |
 | **mean** return | **+1.10%** |
 | share of events that rise more than 10% | 13.8% |

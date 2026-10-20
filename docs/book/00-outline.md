@@ -53,7 +53,7 @@ came from stocks it says so. Nothing here is about 1950s equities, and the book 
 9. **Trendlines and channels.** A fitted line beats a random line by 4 points and loses to a flat line
    through the same pivot in 19 of 20 half-years; its slope carries no information; the break nets zero and
    the bounce loses before fees, worse the more visible the line.
-10. **Pivots, prior-day extremes, round numbers, VWAP, POC.** The level classes that measure BELOW random:
+10. **Pivots, prior-day extremes, VWAP, POC.** The level classes that measure BELOW random:
     prior-day highs and lows, weekly opens, monthly lows, floor pivots. Where the stops are.
 11. **"Gaps get filled."** The CME weekend gap: revisited within 72 hours 10 points more than a same-size
     weekday move, no more by a week, and the fade loses. The fair-value gap: revisited 78% of the time,

@@ -20,7 +20,7 @@ entry on the first close above the pullback bar's high; mirror for shorts.
 | daily, long / short | 321 / 195 | 52.3% / 48.2% | +0.6 / −4.5pp | −0.10 / −0.06 |
 
 Zero, or slightly below. His small positive on equities does not transfer to crypto, and the matched-bar
-control — a bar with the same displacement that is not a pullback resumption — does as well. The one
+control — the take-all mean of the same momentum cell — does as well. The one
 pullback-shaped object in this book that did beat its control is Chapter 11's limit at a bullish FVG
 midpoint (+0.036R over a matched limit), which is a pullback entry at a *resting price inside the impulse
 bar* rather than a breakout from the pullback. The difference between the two — buying the dip at a limit
@@ -31,7 +31,7 @@ versus buying the resumption at market — is the only version of "buy the pullb
 Raschke's pattern: a 3/10 oscillator (the difference between a 3- and a 10-period EMA) with a 16-period
 signal line; when the signal is rising and the oscillator dips below it and crosses back up, go long. 7,283
 long and 7,187 short events on 4H: 49.6% and 50.4% right, +0.02R and +0.03R over the matched bar. Daily,
-+0.03 and +0.14R [−0.03, +0.31]. At zero, where Chapter 2's prediction put it.
++0.03 and +0.14R [−0.03, +0.31]. At zero, where the pre-declaration put it.
 
 ## Bulkowski's flag
 
@@ -56,12 +56,12 @@ bars of the same colour with bodies at least the ten-bar average, traded *with* 
 | 5 down | 83 | 42.2% | −9.4 | +0.30 |
 
 There is a shape here. Up-streaks continue and the continuation grows with length. Down-streaks *reverse*
-in direction — three strong down bars are followed by an up move 57% of the time, the closest any cell in
-the whole project came to the Holm bar on a reversal claim — and yet the five-bar down-streak trade still
+in direction — three strong down bars are followed by an up move 57% of the time, close to the Holm bar for this
+battery, though the state search of Chapter 7 had ten reversal rows past it — and yet the five-bar down-streak trade still
 earns +0.30R, because when it does continue, it continues far. Both five-bar cells are on the lead list
-and both are 80 events. Note also that this sits beside, and in apparent tension with, two earlier
+on 80 and 83 events. Note also that this sits beside, and in apparent tension with, two earlier
 findings: four consecutive up bars lean *down* 54% over the next four hours (Chapter 7), and the project's
-"chase into an extended trend" guard was built on pullback entries being negative after a run. Different
+"chase into an extended trend" guard, which is a finding about distance from the 200-day average. Different
 horizons and different definitions; the tension is a thing to resolve on new data, not a result in either
 direction.
 
