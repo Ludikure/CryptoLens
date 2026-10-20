@@ -1,4 +1,4 @@
-# Book draft — *Nothing on the Chart*
+# Book draft — *The Chart Says Nothing*
 
 First draft written 2026-10-18 from the research vault. Chapters are numbered files; `MANUSCRIPT.md` is the
 concatenation in reading order (rebuild with the command below after editing any chapter).
@@ -9,8 +9,7 @@ cd docs/book && cat 00-front-matter.md 0[1-9]-*.md 1[0-9]-*.md 2[0-8]-*.md 99-ap
 
 Every number traces to a note in `docs/research/` (Appendix A has the map). Before any edition:
 1. ~~Re-verify each table against its source note~~ — first verification pass done 2026-10-20 (six parallel checks, ~900 claims, 21 corrections applied; see the CLAUDE.md entry). A second pass before any edition.
-2. Decide the title (working: *Nothing on the Chart*; alternatives: *What Would a Random Price Do?*,
-   *Six Hundred Thousand Candles*).
+2. ~~Decide the title~~ — *The Chart Says Nothing*, subtitle *Six hundred thousand candles, fifty myths, zero that survived a control* (chosen 2026-10-20; the user's first choice, a play on Wiley's "For Dummies" series, was dropped as a trademark risk).
 3. Figures: every table that is a time series or a grid wants a chart; the scripts in `ml-training/`
    produce the data.
 4. ~~Coin Metrics licence~~ — done 2026-10-20: chapter 23's hash rate and MVRV are our own series from public chain data (`ml-training/onchain_own_series.py`; MVRV agrees with Coin Metrics at 0.9999); chapter 22 cites Coin Metrics flows as summary statistics with attribution only.

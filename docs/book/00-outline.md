@@ -1,4 +1,4 @@
-# Working title: *Nothing on the Chart*
+# Title: *The Chart Says Nothing* (working title until 2026-10-20: *Nothing on the Chart*)
 ## Every technical-analysis myth, measured on six years of crypto
 
 **Status:** first draft begun 2026-10-18. Source: the MarketScope research vault (`docs/research/`), ~50

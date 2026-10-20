@@ -1,8 +1,8 @@
-# Nothing on the Chart
+# The Chart Says Nothing
 
-## Every technical-analysis myth, measured on six years of crypto
+## Six hundred thousand candles, fifty myths, zero that survived a control
 
-*First draft, 2026-10-18.*
+*First draft 2026-10-18; verified and retitled 2026-10-20.*
 
 ---
 

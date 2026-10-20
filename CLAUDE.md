@@ -675,8 +675,11 @@ the file loss, carried the fewest numeric errors; the first-draft chapters carri
   hash ribbons from block headers give the same 25 signals. Chapter 23, Appendix A and `canon-remainder` G10 cite the
   own series; Coin Metrics remains only as the attributed source of the flows chapter's summary statistics.
 
-Research-layer only; no code change. `MANUSCRIPT.md` rebuilt. Remaining before an edition: a second pass, figures,
-title.
+- **Title decided:** *The Chart Says Nothing* — subtitle *Six hundred thousand candles, fifty myths, zero that survived a
+  control*. The user's intended title played on Wiley's registered "For Dummies" series (which already has a *Technical
+  Analysis For Dummies*) and was dropped as a trademark risk at the user's decision.
+
+Research-layer only; no code change. `MANUSCRIPT.md` rebuilt. Remaining before an edition: a second pass and figures.
 
 ### 2026-10-19 — Weekly timeframe: SMA / RSI / MACD states, combinations and a model do not predict the next week or month; a contaminated control caught and replaced. Also: Coin Metrics re-sourced for the book
 
