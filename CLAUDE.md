@@ -690,7 +690,7 @@ the file loss, carried the fewest numeric errors; the first-draft chapters carri
   the page count (spine 0.30 in) and a 1600×2560 Kindle cover, plain typography on cream with Figure 1 as the motif.
   Caught in the build: files concatenated without a blank line turned chapter headings into paragraph text (the
   first PDF had 92 pages and one chapter); a five-column code table in Appendix A cannot be set at 6×9 and is a list now.
-  `build/` is gitignored; the author line in `metadata.yaml` and `make_cover.py` is the user's handle pending their choice.
+  `build/` is gitignored. Author: Bojan Mihovilovic (user's choice, 2026-10-20). Cover art: AI-generated (ChatGPT), disclose at upload.
 
 Research-layer only; no code change. Remaining before an edition: the user's read-through, a second verification pass,
 the author name, and the KDP upload (free ISBN, one proof copy).

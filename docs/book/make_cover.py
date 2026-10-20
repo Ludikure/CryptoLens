@@ -6,7 +6,7 @@ import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import image as mpimg
 
-TITLE, SUB, AUTHOR = 'The Chart Says Nothing', 'Six hundred thousand candles,\nfifty myths, zero that survived a control', 'Ludikure'
+TITLE, SUB, AUTHOR = 'The Chart Says Nothing', 'Six hundred thousand candles,\nfifty myths, zero that survived a control', 'Bojan Mihovilovic'
 BLURB = ("Every technical-analysis rule you were taught, tested against the one control the books never use: a random "
          "price at the same distance, a random bar with the same momentum, a shuffled calendar.\n\n"
          "Six years of crypto, every hour, dozens of coins. Support and resistance, trendlines, candlesticks, chart patterns, "
@@ -38,7 +38,7 @@ cx = fx + W / 2
 # layout for the open-hand art: title between the star and the sphere, author in the empty lower-right corner
 ax.text(cx, total_h - bleed - 1.3, 'The Chart Says Nothing', ha='center', va='center', fontsize=23, family='serif', weight='bold', color=FG, zorder=3)
 ax.text(cx, total_h - bleed - 1.72, SUB.replace('\n', ' '), ha='center', va='center', fontsize=8.5, family='serif', style='italic', color=FG, zorder=3)
-ax.text(fx + W - 0.95, bleed + 1.35, AUTHOR.upper(), ha='right', va='center', fontsize=12, family='serif', color=FG, zorder=3)
+ax.text(fx + W - 0.62, bleed + 1.35, AUTHOR.upper(), ha='right', va='center', fontsize=10.5, family='serif', color=FG, zorder=3)
 # spine
 ax.text(bleed + W + spine / 2, total_h / 2, f'{TITLE}   ·   {AUTHOR}', ha='center', va='center', rotation=-90, fontsize=min(11, 34 * spine), family='serif', weight='bold', color=FG)
 # back
@@ -52,6 +52,6 @@ k = fit(ART, 1600, 2560)
 fig2 = plt.figure(figsize=(1600 / 300, 2560 / 300), dpi=300); a2 = fig2.add_axes([0, 0, 1, 1]); a2.set_xlim(0, 1600 / 300); a2.set_ylim(0, 2560 / 300); a2.axis('off')
 a2.imshow(k, extent=[0, 1600 / 300, 0, 2560 / 300], aspect='auto', interpolation='lanczos'); kx = 800 / 300; kt = 2560 / 300
 a2.text(kx, kt - 1.25, 'The Chart Says Nothing', ha='center', va='center', fontsize=21, family='serif', weight='bold', color=FG)
-a2.text(kx, kt - 1.66, SUB.replace('\n', ' '), ha='center', va='center', fontsize=7.5, family='serif', style='italic', color=FG)
-a2.text(1600 / 300 - 0.75, 1.3, AUTHOR.upper(), ha='right', va='center', fontsize=11, family='serif', color=FG)
+a2.text(kx - 0.12, kt - 1.62, SUB.replace('\n', ' '), ha='center', va='center', fontsize=7, family='serif', style='italic', color=FG)
+a2.text(1600 / 300 - 0.5, 1.3, AUTHOR.upper(), ha='right', va='center', fontsize=9.5, family='serif', color=FG)
 fig2.savefig('build/cover_kindle.jpg', dpi=300, pil_kwargs={'quality': 92}); print('kindle cover 1600x2560')
