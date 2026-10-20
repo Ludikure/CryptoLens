@@ -73,7 +73,7 @@ def cmd_build():
     px, cb = prices()
     h = json.load(open(f'{D}/hashrate_all.json'))['hashrates']
     hr = pd.DataFrame(h); hr['day'] = pd.to_datetime(hr.timestamp, unit='s').dt.normalize()
-    hr = hr.drop_duplicates('day').set_index('day')['avgHashrate'] / 1e12          # H/s -> TH/s (Coin Metrics' unit)
+    hr = hr.drop_duplicates('day').set_index('day')['avgHashrate'].astype(float) / 1e12          # H/s -> TH/s (Coin Metrics' unit)
     rc = pd.read_csv(f'{D}/realized_daily.csv'); rc['day'] = pd.to_datetime(rc.day)
     rc = rc.set_index('day').sort_index()
     idx = pd.date_range(min(hr.index.min(), rc.index.min()), max(px.index.max(), rc.index.max()), freq='D')
@@ -93,6 +93,7 @@ def cmd_build():
     # comparison against Coin Metrics
     cm = pd.read_csv('flow_data/ext/cm_btc_daily.csv'); cm['time'] = pd.to_datetime(cm.time, utc=True).dt.tz_localize(None)
     cm = cm.set_index('time')
+    for c in ('HashRate', 'CapMVRVCur', 'PriceUSD'): cm[c] = pd.to_numeric(cm[c], errors='coerce')
     both = out.join(cm, rsuffix='_cm', how='inner').dropna(subset=['CapMVRVCur', 'CapMVRVCur_cm'])
     print(f"\n  vs Coin Metrics on {len(both):,} overlapping days ({both.index.min().date()} -> {both.index.max().date()}):")
     for a, b_, lab in (('HashRate', 'HashRate_cm', 'hash rate'), ('PriceUSD', 'PriceUSD_cm', 'price'), ('CapMVRVCur', 'CapMVRVCur_cm', 'MVRV')):

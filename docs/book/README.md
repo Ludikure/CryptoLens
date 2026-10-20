@@ -13,6 +13,6 @@ Every number traces to a note in `docs/research/` (Appendix A has the map). Befo
    *Six Hundred Thousand Candles*).
 3. Figures: every table that is a time series or a grid wants a chart; the scripts in `ml-training/`
    produce the data.
-4. Coin Metrics community data is CC BY-NC 4.0 — re-sourcing in progress (`ml-training/onchain_own_series.py`: chain-derived hash rate and Bitstamp prices done; realized cap from BigQuery's public bitcoin dataset pending a Google sign-in). Chapter 23 and Appendix A then cite our own computation; chapter 22 keeps a one-line attribution for the flows.
+4. ~~Coin Metrics licence~~ — done 2026-10-20: chapter 23's hash rate and MVRV are our own series from public chain data (`ml-training/onchain_own_series.py`; MVRV agrees with Coin Metrics at 0.9999); chapter 22 cites Coin Metrics flows as summary statistics with attribution only.
 5. The leads in Chapter 28 must stay labelled as leads in every edition.
 6. ~~Fold `docs/research/weekly-direction.md` into chapters 16–17 and 28~~ — done 2026-10-20 (also Chapter 3, Mode 4).

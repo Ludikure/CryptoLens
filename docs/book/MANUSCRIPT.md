@@ -1920,38 +1920,45 @@ all of them is in the sample size.
 
 Charles Edwards's indicator: when the 30-day average of Bitcoin's hash rate falls below the 60-day
 average, miners are capitulating; when it recrosses above after at least five days below, the capitulation is over and it is time to
-buy. Coin Metrics' free daily hash rate since 2016 gives 25 such "buy" signals since 2017.
+buy. The hash rate is arithmetic on the block headers (difficulty and blocks per day), and the daily
+series derived from them gives 25 such "buy" signals since 2017.
 
 | Bitcoin after a hash-ribbon buy | +30d | +90d | +180d | +365d |
 |---|---|---|---|---|
-| mean after a signal (n 25, fewer at long horizons) | +0.2% | +12.1% | +37.7% | +82.1% |
-| mean on *all* days since 2017 | +6.3% | +21.9% | +50.8% | +107.7% |
+| mean after a signal (n 25, fewer at long horizons) | +1.4% | +13.8% | +40.3% | +87.3% |
+| mean on *all* days since 2017 | +6.3% | +21.9% | +50.7% | +107.9% |
 | probability of a positive 180 days | 0.60 | | | all days: 0.58 |
 
-The signal days are ordinary days. All six 2025 signals were followed by declines of 17–45% over the
-following year; the two 2024 signals by gains of 57% and 80%; the 2026 signals have no year behind them yet.
+The signal days are ordinary days. All five 2025 signals were followed by declines of 13–46% over the
+following year; the two 2024 signals by gains of 61% and 81%; the 2026 signals have no year behind them yet.
 
 ## MVRV
 
 Market value divided by realized value — the price relative to the average price at which coins last
-moved. Below 1, the average holder is underwater; above 3, euphoric.
+moved. Below 1, the average holder is underwater; above 3, euphoric. Realized value was computed for this
+chapter from the chain itself: every output ever created, valued at the exchange close of the day it was
+created and removed on the day it was spent, through Google's public copy of the Bitcoin ledger (the
+query is in the appendix's code). It agrees with the commercial vendors' figure to a correlation of 0.9999
+and to the day on when MVRV sat below 1 — which is also the chapter's point: these indicators are a few
+lines of arithmetic on public data, not proprietary insight.
 
 | since 2017 | days | episodes | +90d | +180d | P(+180d > 0) | +365d |
 |---|---|---|---|---|---|---|
-| **MVRV < 1** | 319 | **8** | +36.3% | **+91.6%** | **0.89** | +111% |
-| MVRV > 3 | 200 | 15 | +17.1% | +52.5% | 0.45 | +14.5% |
+| **MVRV < 1** | 319 | **3 bear markets** (5 runs) | +36.3% | **+91.7%** | **0.89** | +111% |
+| MVRV > 3 | 203 | 8 runs | +18.6% | +54.4% | 0.46 | +16.4% |
 
-MVRV below 1 has marked the bottom of every cycle in the sample. Eight episodes is a description of
-three bear markets. It is a holding-scale signal that fires for weeks every three or four years, and
-nobody can run a test on three observations of anything. The same is true of every top indicator: the
-The Pi-cycle top and stock-to-flow are not tested here: a handful of cycles is not a sample.
+MVRV below 1 has marked the bottom of every cycle in the sample. Three bear markets (the 319 days fall
+into five runs separated by more than a month, but the independent events are three) is a description,
+not a test. It is a holding-scale signal that fires for weeks every three or four years, and
+nobody can run a test on three observations of anything. The same is true of every top indicator. The
+Pi-cycle top and stock-to-flow are not tested here: a handful of cycles is not a sample.
 
 ## Why this chapter is one page
 
 Everything else in this book was testable because the events were numerous: tens of thousands of
 candles, hundreds of crosses, dozens of expiries. The cycle indicators have between three and twenty-five
 events each in the entire history of the asset. The methods of Chapter 2 cannot be applied; a confidence
-interval around eight episodes is the width of the market. The indicators may well be right — MVRV below
+interval around three episodes is the width of the market. The indicators may well be right — MVRV below
 1 *should* mark capitulation, for a mechanism everyone understands — and the book can say only that the
 record so far is consistent with that and cannot distinguish it from three lucky bottoms. A reader who
 acts on them is acting on a mechanism and a story, not a measurement, and should know which.
@@ -2337,9 +2344,10 @@ log, not another backtest.
 **Data.** Binance spot and USDⓈ-M perpetual klines (hourly for 24 symbols, 4-hour with 110 engineered
 features for 77 crypto symbols and 159 US stocks), 2020-01 → 2026-06/07; Binance Vision daily archives
 (aggregated trades, open interest, funding); Bybit and OKX spot trades (five-minute aggregates);
-Coinbase Exchange hourly BTC-USD (2020 → 2026); Upbit KRW-BTC and KRW-USDT hourly; Bitstamp and Coinbase Exchange daily BTC, ETH and XRP (2011 →, for the weekly panel); Coin Metrics
-community daily series (exchange flows, hash rate, MVRV; CC BY-NC 4.0 — the hash-rate and MVRV series are being
-replaced by our own computation from public chain data, see Chapter 23); the SF Fed's Monetary
+Coinbase Exchange hourly BTC-USD (2020 → 2026); Upbit KRW-BTC and KRW-USDT hourly; Bitstamp and Coinbase Exchange daily BTC, ETH and XRP (2011 →, for the weekly panel and for valuing
+realized cap); the Bitcoin hash rate from block headers (mempool.space's chain-derived daily series) and realized cap
+computed from Google's public copy of the Bitcoin ledger (`bigquery-public-data.crypto_bitcoin`), both ours (Chapter 23);
+Coin Metrics community daily exchange flows (CC BY-NC 4.0; summary statistics only, Chapter 22); the SF Fed's Monetary
 Policy Event-Study Database (FOMC surprises); the project's own forced-liquidation feed (ten symbols,
 from 2026-08-23) and paper-trading log. Development ends 2025-12-29; the holdout is 2025-12-29 →
 2026-07-31 and was opened once (Chapter 7).
@@ -2366,7 +2374,8 @@ every battery reuses).
 | 11 | `gap-fill-myths.md` | `5e40c4f` | `676433d` | `gap_fill_myths.py` |
 | 12 | `liquidation-magnet.md`, `liquidation-heatmap-forward.md` | `e75ecf8`, `1e0541a` | | `liq_heatmap.py` |
 | 13 | `candlestick-battery.md` | `3f63067` | `25c5225` | `candlestick_battery.py` |
-| 14, 15, 20, 16, 19, 23 | `canon-remainder.md` | `ba10911` | `1d2f090` | `chart_patterns_objects.py`, `calendar_effects.py`, `leftovers_battery.py`, `cross_section_states.py`, `onchain_descriptive.py` |
+| 14, 15, 20, 16, 19 | `canon-remainder.md` | `ba10911` | `1d2f090` | `chart_patterns_objects.py`, `calendar_effects.py`, `leftovers_battery.py`, `cross_section_states.py` |
+| 23 | `canon-remainder.md` (G10, descriptive) | `ba10911` | `1d2f090` | `onchain_own_series.py` (hash rate, realized cap, MVRV from public data; `sql` writes the BigQuery query), `onchain_descriptive.py --source own` |
 | 17 | `trend-systems-holding.md` | `3f63067` | `25c5225` | `trend_systems_holding.py` |
 | 16, 17, 28 | `weekly-direction.md` | `e3a7440` | `b2e9756` | `weekly_direction.py` |
 | 24, 27 | `tail-frequency-by-coin.md` (descriptive) | — | | `tail_frequency_by_coin.py` |

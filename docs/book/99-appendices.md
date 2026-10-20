@@ -5,9 +5,10 @@
 **Data.** Binance spot and USDⓈ-M perpetual klines (hourly for 24 symbols, 4-hour with 110 engineered
 features for 77 crypto symbols and 159 US stocks), 2020-01 → 2026-06/07; Binance Vision daily archives
 (aggregated trades, open interest, funding); Bybit and OKX spot trades (five-minute aggregates);
-Coinbase Exchange hourly BTC-USD (2020 → 2026); Upbit KRW-BTC and KRW-USDT hourly; Bitstamp and Coinbase Exchange daily BTC, ETH and XRP (2011 →, for the weekly panel); Coin Metrics
-community daily series (exchange flows, hash rate, MVRV; CC BY-NC 4.0 — the hash-rate and MVRV series are being
-replaced by our own computation from public chain data, see Chapter 23); the SF Fed's Monetary
+Coinbase Exchange hourly BTC-USD (2020 → 2026); Upbit KRW-BTC and KRW-USDT hourly; Bitstamp and Coinbase Exchange daily BTC, ETH and XRP (2011 →, for the weekly panel and for valuing
+realized cap); the Bitcoin hash rate from block headers (mempool.space's chain-derived daily series) and realized cap
+computed from Google's public copy of the Bitcoin ledger (`bigquery-public-data.crypto_bitcoin`), both ours (Chapter 23);
+Coin Metrics community daily exchange flows (CC BY-NC 4.0; summary statistics only, Chapter 22); the SF Fed's Monetary
 Policy Event-Study Database (FOMC surprises); the project's own forced-liquidation feed (ten symbols,
 from 2026-08-23) and paper-trading log. Development ends 2025-12-29; the holdout is 2025-12-29 →
 2026-07-31 and was opened once (Chapter 7).
@@ -34,7 +35,8 @@ every battery reuses).
 | 11 | `gap-fill-myths.md` | `5e40c4f` | `676433d` | `gap_fill_myths.py` |
 | 12 | `liquidation-magnet.md`, `liquidation-heatmap-forward.md` | `e75ecf8`, `1e0541a` | | `liq_heatmap.py` |
 | 13 | `candlestick-battery.md` | `3f63067` | `25c5225` | `candlestick_battery.py` |
-| 14, 15, 20, 16, 19, 23 | `canon-remainder.md` | `ba10911` | `1d2f090` | `chart_patterns_objects.py`, `calendar_effects.py`, `leftovers_battery.py`, `cross_section_states.py`, `onchain_descriptive.py` |
+| 14, 15, 20, 16, 19 | `canon-remainder.md` | `ba10911` | `1d2f090` | `chart_patterns_objects.py`, `calendar_effects.py`, `leftovers_battery.py`, `cross_section_states.py` |
+| 23 | `canon-remainder.md` (G10, descriptive) | `ba10911` | `1d2f090` | `onchain_own_series.py` (hash rate, realized cap, MVRV from public data; `sql` writes the BigQuery query), `onchain_descriptive.py --source own` |
 | 17 | `trend-systems-holding.md` | `3f63067` | `25c5225` | `trend_systems_holding.py` |
 | 16, 17, 28 | `weekly-direction.md` | `e3a7440` | `b2e9756` | `weekly_direction.py` |
 | 24, 27 | `tail-frequency-by-coin.md` (descriptive) | — | | `tail_frequency_by_coin.py` |

@@ -98,6 +98,15 @@ Hash ribbons (30D vs 60D SMA of BTC hash rate; "buy" when the 30D recrosses abov
 > 3 episodes, from Coin Metrics' community API; signal dates and the 30 / 90 / 180-day BTC returns after each.
 Counted, not judged: 6–12 signals is not a test. If the API is unavailable the arm is reported as not run.
 
+
+**Data provenance (2026-10-20).** The run above used Coin Metrics community data (CC BY-NC 4.0). The same tables were
+re-run on our own series built from public data (`onchain_own_series.py`: hash rate from block headers via mempool.space,
+realized cap from every output in `bigquery-public-data.crypto_bitcoin` valued at the Bitstamp close of its creation day,
+MVRV = market cap / realized cap): MVRV log-correlation 0.9999 with Coin Metrics, the same 319 days below 1 (203 vs 200
+above 3); hash ribbons 25 signals either way, means within 1–5pp (daily hash-rate noise). `onchain_descriptive.py
+--source own` is now the run the book cites (`flow_data/g10_own_out.txt`). Episodes are counted as runs separated by more
+than 30 days (a daily series flickers at a threshold): MVRV < 1 falls into 5 runs = 3 bear markets since 2017.
+
 ## Amendments
 
 - **A1 (G9, implementation):** the Upbit timestamps were parsed with `astype('int64') // 1e9`; pandas 3 holds them at

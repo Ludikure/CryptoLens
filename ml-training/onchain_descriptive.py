@@ -32,6 +32,9 @@ print(f"  P(+180d > 0) after a signal {(sig.f180 > 0).mean():.2f} (n {sig.f180.n
 m = d.dropna(subset=['CapMVRVCur'])
 for lab, mask in (('MVRV < 1 (undervalued)', m.CapMVRVCur < 1), ('MVRV > 3 (overheated)', m.CapMVRVCur > 3)):
     g = m[mask & (m.time >= '2017-01-01')]
-    mk = mask.to_numpy(); eps = int(((mk[1:]) & (~mk[:-1])).sum())        # episode starts
+    mk = mask.to_numpy(); starts = np.flatnonzero(mk[1:] & ~mk[:-1]) + 1; ends = np.flatnonzero(mk[:-1] & ~mk[1:])
+    if mk[0]: starts = np.r_[0, starts]
+    if mk[-1]: ends = np.r_[ends, len(mk) - 1]
+    eps = 1 + int((starts[1:] - ends[:-1] > 30).sum()) if len(starts) else 0        # episodes = runs separated by > 30 days (a daily series flickers at a threshold)
     print(f"\n  {lab}: {len(g):,} days in ~{int(eps)} episodes since 2017; forward returns mean +30d {g.f30.mean():+.1f}%  +90d {g.f90.mean():+.1f}%  +180d {g.f180.mean():+.1f}%  +365d {g.f365.mean():+.1f}%;  P(+180d>0) {(g.f180 > 0).mean():.2f}")
 cur = d.iloc[-1]; print(f"\n  latest: {cur.time.date()} MVRV {cur.CapMVRVCur:.2f}, hash 30D/60D {cur.hr30 / cur.hr60:.3f}")

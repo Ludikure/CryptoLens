@@ -669,8 +669,14 @@ the file loss, carried the fewest numeric errors; the first-draft chapters carri
 - Also folded in: the weekly-direction result (ch 3 Mode 4, 16, 17, 28, appendices); `btc-alt-lead-lag` corrected
   (ρ 0.68 is under half the variance, not two thirds).
 
+- **The on-chain chapter now runs on our own data.** After the user's `gcloud auth login`, the realized-cap query ran
+  on BigQuery's public `crypto_bitcoin` dataset (680 GB scanned, inside the free terabyte, 66 seconds; the dataset is
+  current to the day). Our MVRV matches Coin Metrics at a log-correlation of 0.9999 with the identical 319 days below 1;
+  hash ribbons from block headers give the same 25 signals. Chapter 23, Appendix A and `canon-remainder` G10 cite the
+  own series; Coin Metrics remains only as the attributed source of the flows chapter's summary statistics.
+
 Research-layer only; no code change. `MANUSCRIPT.md` rebuilt. Remaining before an edition: a second pass, figures,
-title, the on-chain chapter's own series (pending the Google sign-in).
+title.
 
 ### 2026-10-19 — Weekly timeframe: SMA / RSI / MACD states, combinations and a model do not predict the next week or month; a contaminated control caught and replaced. Also: Coin Metrics re-sourced for the book
 
