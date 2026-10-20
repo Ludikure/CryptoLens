@@ -1,6 +1,6 @@
 # Stock replication: Bulkowski's patterns, Grimes' pullback, Nison's candlesticks on their own market
 
-Status: **PRE-DECLARED 2026-10-20, not yet run.** Script to be written after this commit: `ml-training/stock_replication.py`.
+Status: **RUN 2026-10-20.** Pre-declared at `7581e54`; script `ml-training/stock_replication.py`; output `flow_data/stock_replication_run1.txt`, holdout `_holdout.txt`, diagnostic `_diag10.txt`.
 
 ## Why
 
@@ -87,8 +87,62 @@ limit, not as "maybe".
 
 ## Amendments
 
-(none)
+- **D1 (post-hoc diagnostic, labelled, changes no verdict):** both bullish AND bearish candlesticks beat the declared control by
+  a little on stocks, which is the symmetric-positive look-ahead fingerprint. Checked: detection uses bars <= the signal close,
+  entry is the next open. Re-matching the control on the 10-session leg as well (the patterns follow 10-session legs; the
+  declared control matched only 1 and 6) removes most of it: bearish side +0.017R -> +0.006R, bullish +0.035R -> +0.027R,
+  cells with excess-R CI above zero 16 -> 3. It is the known one-week reversal effect in US stocks, not the candle.
 
-## Results
+## Results (2026-10-20)
 
-(not run)
+Long panel 155,221 events (63 stocks, 2009-05 -> 2025-12), wide panel 69,305 (68 other stocks, 2019 -> 2025-12). The simulator
+matched the bar-by-bar reference on 10,000 rows.
+
+**A2, Bulkowski patterns (20 sessions): 14 cells, 1 SUPPORTED, 13 INCONCLUSIVE; WRC p 0.41.**
+
+| cell | n | P(correct) | vs base | excess R vs matched | 2009-19 / 2020-25 | wide panel |
+|---|---|---|---|---|---|---|
+| **broadening bottom, LONG** | 773 (368 wks) | **0.609 [0.563, 0.655]** | +8.4pp, Holm 0.01 | **+0.142 [+0.006, +0.283]** | +0.149 / +0.128 | n 306, P 0.562, +0.161 |
+| double bottom, LONG | 860 | 0.565 | -0.1pp | +0.085 [-0.03, +0.20] | +0.06 / +0.13 | +0.189 |
+| inverse H&S, LONG | 1,054 | 0.591 | +1.3pp | +0.003 | +0.02 / -0.03 | +0.028 |
+| head-and-shoulders, SHORT | 1,126 | 0.393 | -2.5pp | +0.025 | +0.07 / -0.07 | +0.034 |
+| double top, SHORT | 926 | 0.459 | +2.7pp | +0.119 [+0.01, +0.23] | +0.07 / +0.23 | +0.102 |
+| broadening top, SHORT | 894 | 0.425 | +4.6pp | +0.111 [+0.00, +0.22] | +0.12 / +0.10 | +0.102 |
+
+**Holdout, opened for the broadening bottom: 12 events in 8 weeks (long panel) and 9 in 6 weeks (wide), January to April 2026.**
+P 0.50 and 0.78, excess R +0.56 [-0.83, +1.68] and +0.10. Too few to confirm or reject anything. The cell stands as
+**SUPPORTED on development, replicated in new symbols, unconfirmed on the holdout**, and under the battery-level correction
+(WRC p 0.41 across 14 cells) it could be the best of 14 by luck. Two caveats: the 0.55 direction bar is absolute, and a LONG
+base on surviving stocks is ~0.53 at 20 sessions, so it is a lower bar here than on crypto (the +8.4pp vs base is the stronger
+number); and the excess-R lower bound is +0.006R. On crypto the same detector's daily broadening bottom was NOT SUPPORTED (-0.33R).
+
+**A1, Bulkowski's kind of number.** Average move to the ultimate high / low and the 5% failure rate, patterns vs controls:
+
+| | pattern | same-momentum day | pattern-free 20-day breakout |
+|---|---|---|---|
+| LONG patterns: mean move | 24-29% | 24-29% | 21-26% |
+| SHORT patterns: mean move | 10-12% | 10-13% | 8-12% |
+| pattern / control | — | **0.89 - 1.13** | 0.94 - 1.49 |
+
+A day with the same one- and six-day momentum in the same stock and half-year shows the same "average rise" as the pattern.
+Patterns look better than a plain 20-day breakout, because the breakout is measured from a fresh high.
+
+**B, Grimes' template: the worst cell in the battery, on both sides.** LONG -0.195R [-0.261, -0.130] vs matched (P 0.542, -8.7pp
+vs base), SHORT -0.217R [-0.295, -0.137], NOT SUPPORTED; the same sign in 2009-19, 2020-25 and on the wide panel (-0.20 / -0.28).
+Its raw LONG is positive (+0.057R) only because surviving stocks rise. The Anti +0.05R both sides (CI touching 0), streaks at 0.
+**WRC p 0.18; 0 SUPPORTED.**
+
+**C, Nison (5 sessions): 64 cells, 0 SUPPORTED, 1 NOT SUPPORTED (falling window in context, -0.089R), WRC p 0.040.** P(correct)
+0.39 - 0.61; bullish reversal candles +0.03 to +0.10R over the matched day, bearish ones +0.01 to +0.08R; most of both is the
+one-week reversal effect (D1). **The gap patterns are no better than the gapless ones:** rising window +0.014R on 12,216 events,
+falling window -0.020R; both-gap stars and tasuki gaps INCONCLUSIVE at 52-173 events; abandoned babies 14-15 events in 17 years.
+As on crypto, the battery-level rejection with no cell passing is a lead list (the bullish residual +0.03R after D1), not a finding.
+
+**Predictions:** 1 half held (ratio vs matched day ~1.0; vs breakout above 1.2 for five patterns); 2 failed (one SUPPORTED
+cell, and several cells beyond 4pp); **3 failed decisively** (Grimes is the worst cell, not the best); 4 held (0 SUPPORTED, gaps
+no better); 5 held; 6 not checked formally (per-period CIs not computed); the signs agree for every cell discussed above.
+
+**What the book can say:** on their own market and over seventeen years, Bulkowski's patterns are mostly indistinguishable from
+a day with the same momentum, Nison's candles carry a short-term reversal that is not the candle's, Grimes' template loses to
+its control, and one pattern, the broadening bottom, passed every development test and is waiting for a holdout big enough to
+judge it.
