@@ -60,6 +60,8 @@ and a 20-cent alt can be compared. The glossary has the rest.
 Each chapter's numbers trace to a research note and a script in a public repository, and each test's
 design was committed to a version-control log before the test ran. The hashes are in Appendix A. A reader
 who distrusts a number can re-run it. That is the only credential the book claims.
+
+
 # Chapter 1 — What would a random price do?
 
 Every technical-analysis book contains sentences of this form: *price respected the level*, *the trendline
@@ -159,6 +161,8 @@ One more, which is less a control than a habit: whenever a result is large, posi
 sides of a symmetric test — the bullish version and the bearish version both pay — assume a look-ahead until
 shown otherwise. Chapter 13 has the example from this project, caught within an hour because every daily
 candlestick pattern, bullish or bearish, suddenly made a full unit of risk.
+
+
 # Chapter 2 — Write the bar down first
 
 The control answers "compared with what". The second question is "how big would it have to be", and the
@@ -269,6 +273,8 @@ are true. The universe test says there is something in the battery; the cell rul
 established. The resolution is not to split the difference: the cells that carry a battery maximum are,
 by construction, selected, and the holdout is for cells that passed on their own. They go on a lead list
 for a forward look on new data, and Chapter 28 is that list.
+
+
 # Chapter 3 — Six ways a hypothesis dies
 
 Several dozen hypotheses were tested for this book. Grouped by date they are a diary. Grouped by *how they
@@ -409,6 +415,8 @@ good as the fee is Mode 3 again. The categories closed by Modes 1 through 3 acco
 whole technical-analysis canon, which is why the remaining chapters of this book are mostly the
 measurement of things that were, by the time they were run, expected to fail — and the few places they
 did not.
+
+
 # Chapter 4 — Direction is a coin flip
 
 The central promise of technical analysis is that the chart tells you which way price goes next. This
@@ -498,6 +506,8 @@ that spans a bull market, two bears and years of chop. The hit rate on the next 
 hours, 24 hours or 72, from any public indicator: 50%, to within the width of a confidence interval that
 counts weeks. The one exception the entire search produced — a state where direction is 57% predictable —
 is Chapter 7, and it loses money.
+
+
 # Chapter 5 — Trends exist and still don't help
 
 "The trend is your friend" is the oldest sentence in the canon and it is not false. Crypto has trends:
@@ -580,6 +590,8 @@ is indistinguishable from luck once you correct for picking the best one; Chapte
 structures that harvest trends without forecasting them. But the distinction stands and it is the
 answer to the oldest sentence in the canon: the trend is your friend if you are *in* it, and tells you
 nothing about *tomorrow*.
+
+
 # Chapter 6 — The golden cross and the death cross
 
 The 50-day average crossing above the 200-day is the most-reported technical event in financial media.
@@ -660,6 +672,8 @@ not because it is a finding.
 Five cells not supported, five inconclusive, none supported. The EMA version of the same test tells the
 same story. The golden cross is a lagging description of a trend that has already happened; the bars after
 it lean slightly against it; a month after it, you get whatever the market was going to give you anyway.
+
+
 # Chapter 7 — "There must be some circumstance where it's predictable"
 
 After six unconditional failures the natural objection is the one the user made: *the market cannot be
@@ -741,6 +755,8 @@ case where it is large enough to pass a statistical bar is a case where the mino
 bigger than the majority that the "predictable" trade loses. The weather analogy fails at exactly this
 point: a 57% chance of rain is useful because rain is rain. A 57% chance of a one-percent dip, against a
 14% chance of a thirty-percent pump, is not a forecast you can act on.
+
+
 # Chapter 8 — Support and resistance versus a random price
 
 Chapter 1 told the story of the retraction. This chapter is the full record of what was tested about
@@ -816,6 +832,8 @@ control of Chapter 1 retracted that number too — a visited price holds no bett
 the same distance away, and one the market passed through without turning holds worse. Which recently
 traded price you choose has never mattered in any test here, and the visible ones (prior-day extremes, monthly lows, weekly opens, pivots) are where other
 people's stops are, which is the one way a level is special and the wrong way.
+
+
 # Chapter 9 — Trendlines and channels
 
 The sloping line is the most-used piece of chart technique after the horizontal level, and until August
@@ -897,6 +915,8 @@ nothing changed; the value was preventive — a channel overlay is an obvious fe
 the measurement saying it would make the chart worse. The only version not tested is a stop-entry at the
 rail in the break direction, which is not the mirror of the fade (the geometry is asymmetric and both
 sides pay fees).
+
+
 # Chapter 10 — Pivots, prior-day extremes, VWAP and the point of control
 
 After swings, trendlines and Fibonacci, the canon has a second tier of levels that are computed rather
@@ -957,6 +977,8 @@ project is in the next chapter.
 Among the computed levels, the ones everybody watches are touched *less* than a random price, the ones
 that are volume-weighted averages are touched a point more, and no class in either group reaches the
 two points that would make a limit order at it break even.
+
+
 # Chapter 11 — "Gaps get filled"
 
 Three generations have said it. Schabacker named the gap types in 1930; Nison wrote that
@@ -1042,6 +1064,8 @@ the quintessential trend trade — and Chapter 15 tests it under that name.
 Weekend gaps are revisited sooner, not more, and not profitably. Fair-value gaps are revisited as often
 as any price the same distance away. Nison's windows, twenty-five years later, are the same claim, and
 it would have had the same answer.
+
+
 # Chapter 12 — Liquidation levels
 
 Crypto added one genuinely new object to the canon: the liquidation heatmap. Perpetual futures are
@@ -1116,6 +1140,8 @@ useful as a picture of where leverage sits. The forward map draws confident band
 information about the coin under them, and the magnet claim dissolves under a two-variable match. The
 heatmap's honest use is the one the stop-clustering result implies: do not put your stop where
 everyone else's is.
+
+
 # Chapter 13 — Candlesticks
 
 Steve Nison's 1991 book introduced Japanese candlestick patterns to Western traders (second edition 2001). It describes some two dozen one-to-five-bar shapes —
@@ -1206,6 +1232,8 @@ direction is a coin flip, the shape of the last one carries no information about
 last three carries a few points in rare configurations that a battery-wide correction does not confirm.
 The patterns are real as descriptions — the shapes exist, in the frequencies the books say — and that is
 all they are.
+
+
 # Chapter 14 — Chart patterns as objects
 
 Head and shoulders, double tops, triangles, rectangles, broadening formations. Schabacker named them in
@@ -1281,6 +1309,8 @@ pattern's apparent edge in every case but four: the five-bar up streak, the down
 two daily cells on a few dozen events each (a broadening top shorted, +0.32R [+0.01, +0.58]; a triangle
 top broken down, +0.34R [+0.02, +0.66]). Four intervals clearing zero is what 38 cells produce by chance,
 and none clears Holm. The patterns are real as shapes. Their breakouts behave like breakouts.
+
+
 # Chapter 15 — Streaks, pullbacks, flags and the Anti
 
 Three modern pattern claims, tested alongside the classics in the same battery. They matter because each
@@ -1355,6 +1385,8 @@ Grimes' template at zero, Raschke's Anti at zero, Bulkowski's best pattern negat
 life in them — a resting bid inside a strong bar, and the continuation of a long streak of strong bars —
 are both momentum-of-the-bar phenomena with no chart shape required, and both are too rare to be
 established on six years.
+
+
 # Chapter 16 — Oscillators and the rest
 
 Wilder's RSI (1978), Lane's stochastics, Appel's MACD, Lambert's CCI, Williams' %R, the money-flow index,
@@ -1474,6 +1506,8 @@ The two leads — RSI holding above 50, and the Ichimoku TK cross — are both *
 rather than reversal rules, both under 0.11R, both short of 0.05 even before correction (p 0.07 and 0.055). They are consistent
 with the one thing about trends that this book did find (Chapter 5): being in one is weakly good and
 calling the next bar from it is not possible.
+
+
 # Chapter 17 — Trend-following as a holding system
 
 The academic literature on technical analysis has one result that keeps reproducing: moving-average and
@@ -1584,6 +1618,8 @@ test says no. The golden cross is the worst of the family. And none of it bears 
 question, because these rules are long when the trailing return is positive — a statement about variance
 and persistence, not a forecast of direction, and Chapter 5 already said that the two are different
 things.
+
+
 # Chapter 18 — Volume
 
 "Volume confirms the trend." Dow said it, Wyckoff built a method on it, Murphy's chapter 7 restates it,
@@ -1638,6 +1674,8 @@ Volume confirms that a move is happening. On a market where the size of moves is
 direction is not, confirmation that a move is under way is useful for exactly one thing — knowing that the
 next few bars will be large — and that information is already in the bar's own range. As a direction
 rule, "wait for volume" adds six hundredths of a unit of risk on one side and nothing on the other.
+
+
 # Chapter 19 — "Alts follow BTC"
 
 Dow's first principle for the averages was confirmation: the industrials and the rails must agree. The
@@ -1718,6 +1756,8 @@ Alts and Bitcoin move together in the same hour. They do not move in sequence. T
 a lag on a chart — the alt "catching up" over the following day — is the alt reverting its own excess
 move, and it happens after small Bitcoin moves as much as after large ones. Dow's confirmation principle
 is a statement about contemporaneous co-movement, and that part is true at a correlation of 0.68.
+
+
 # Chapter 20 — Calendar
 
 Options expire on the last Friday of the month. Futures expire. Months end. New York closes for holidays.
@@ -1776,6 +1816,8 @@ The calendar moves the *size* of the day's range — quieter before expiry, quie
 different by weekday — and nothing about its direction. The folklore's pin exists as a calm the day before,
 not as a magnet on the day; expiry's aftermath is unremarkable; and the first of the month is the one
 calendar cell with a directional lean worth a forward look.
+
+
 # Chapter 21 — News and the Fed
 
 "Interest rate decisions must have a huge impact." They do, and the chapter is about why that is not a
@@ -1844,6 +1886,8 @@ News does not change the odds of a move unless you are counting weekdays. A Fed 
 the size and the direction of the next few hours, by a lot, and tells you so only once it has happened.
 The honest use of the macro calendar is the one the system makes of it: a reason to be flat for a few
 hours, never a reason to be long or short.
+
+
 # Chapter 22 — Flows, whales, funding and open interest
 
 Crypto exposes data the equity canon never had: every aggressive trade tagged by side, open interest in
@@ -1937,6 +1981,8 @@ The order flow, the positioning and the on-chain flows carry no direction. Where
 is the thing that requires no forecast: being paid to hold the hedge someone else wants. It is
 underwriting, not trading, and it is the only strategy in the book with a positive sign after costs that
 neither forecasts nor relies on the market drifting up.
+
+
 # Chapter 23 — Cycle indicators
 
 MVRV, SOPR, NUPL, the Puell multiple, hash ribbons, the Pi-cycle top, stock-to-flow, the rainbow chart.
@@ -1992,6 +2038,8 @@ interval around three episodes is the width of the market. The indicators may we
 1 *should* mark capitulation, for a mechanism everyone understands — and the book can say only that the
 record so far is consistent with that and cannot distinguish it from three lucky bottoms. A reader who
 acts on them is acting on a mechanism and a story, not a measurement, and should know which.
+
+
 # Chapter 24 — Size is predictable
 
 After twenty chapters of nulls, this is the first of five about what the data does contain. It is the
@@ -2094,6 +2142,8 @@ money are the ones that profit from size without betting on side — and Chapter
 the indicators of Part V turn out to have been doing something after all: an RSI at 90 or a Bollinger
 squeeze does tell you the next bars will be large. It was the arrow the books painted on it that was
 never there.
+
+
 # Chapter 25 — Structures that don't forecast
 
 If the size of the next move is predictable and its direction is not, the question becomes: is there a
@@ -2181,6 +2231,8 @@ three things that made money — the convex trailing trade, pyramiding, the carr
 they are paid by the *existence* of large moves (or of leverage demand), not by foreseeing them. That is
 not technical analysis. It is the arithmetic of fat tails, and it is the only arithmetic in the book that
 came out positive.
+
+
 # Chapter 26 — Management rules the books argue about
 
 Entry signals are only half of a trading book. The other half is management: where to put the stop, when
@@ -2253,6 +2305,8 @@ pure arithmetic (a tight stop only changes the fee's share), and the rest — br
 stops, close-only, snapping to levels — move the win rate and the variance without moving the
 expectancy. The argument between the books about break-even stops has an answer, and the answer is that
 both sides were describing the same zero from different ends.
+
+
 # Chapter 27 — Buy and hold beat everything
 
 In every head-to-head comparison this project ran, the best-performing strategy was buying and holding.
@@ -2327,6 +2381,8 @@ The expensive path would have been to trade the hypotheses. At 0.25% per round t
 account, a hundred trades a year is about $7,000 in fees before the coin flip does its work, and months of
 it would have taught the same lesson far less clearly, because luck and strategy are indistinguishable
 without the measurement that produced this book.
+
+
 # Chapter 28 — The lead list
 
 A book that tests fifty claims against controls will produce a handful of results that are positive and
@@ -2373,6 +2429,8 @@ zero supported cells. Direction is not predictable from anything that can be sta
 The returns that exist come from holding through drift, from carry, and from convex structures that do not
 forecast. The leads above are what remains, and the right next step for every one of them is a forward
 log, not another backtest.
+
+
 # Appendices
 
 ## A. Data, code and the reproducibility record
@@ -2397,30 +2455,28 @@ every battery reuses).
 
 **The record.** Pre-declaration commit → results commit, by chapter:
 
-| chapter | note | pre-declared | results | script |
-|---|---|---|---|---|
-| 1, 8 | `level-chart-lines.md` | `2b1715f` | | `chart_levels_test.py`, `level_control_diagnostic.py` |
-| 5 | `regime-hold.md`, `five-hypotheses.md` | (frozen 2026-08-23) | | `regime_hold_test.py`, `h1_horizon_test.py` |
-| 6 | `ma-cross-direction.md` | `53eb627` | `5072e80` | `ma_cross_direction.py` |
-| 7 | `conditional-direction-search.md` | `bed7750` | `967dc03` | `cond_direction_*.py` |
-| 7 | `rally-precursors.md` | `78c2b23` | `1fd0cc3` | `rally_precursors.py`, `rally_model.py` |
-| 5 | `indicator-regime-sweep.md` | `028ab33` | `b8a0c65` | `indicator_regime_sweep.py` |
-| 9 | `channel-breakout.md`, `channel-rail-fade.md`, `level-trend-channels.md` | `93c69d8`, `540ea37` | | `channel_breakout_test.py`, `channel_fade_test.py`, `level_channel_test.py` |
-| 8, 10, 16, 26 | `cryptocred-battery.md` | `25a6137` | | `cred_signals.py`, `cred_management.py`, `cred_levels.py` |
-| 11 | `gap-fill-myths.md` | `5e40c4f` | `676433d` | `gap_fill_myths.py` |
-| 12 | `liquidation-magnet.md`, `liquidation-heatmap-forward.md` | `e75ecf8`, `1e0541a` | | `liq_heatmap.py` |
-| 13 | `candlestick-battery.md` | `3f63067` | `25c5225` | `candlestick_battery.py` |
-| 14, 15, 20, 16, 19 | `canon-remainder.md` | `ba10911` | `1d2f090` | `chart_patterns_objects.py`, `calendar_effects.py`, `leftovers_battery.py`, `cross_section_states.py` |
-| 23 | `canon-remainder.md` (G10, descriptive) | `ba10911` | `1d2f090` | `onchain_own_series.py` (hash rate, realized cap, MVRV from public data; `sql` writes the BigQuery query), `onchain_descriptive.py --source own` |
-| 17 | `trend-systems-holding.md` | `3f63067` | `25c5225` | `trend_systems_holding.py` |
-| 16, 17, 28 | `weekly-direction.md` | `e3a7440` | `b2e9756` | `weekly_direction.py` |
-| 24, 27 | `tail-frequency-by-coin.md` (descriptive) | — | | `tail_frequency_by_coin.py` |
-| 19 | `btc-alt-lead-lag.md` | `5e40c4f` | `676433d` | `btc_alt_lead_lag.py` |
-| 21 | `fomc-surprise-btc.md`, `news-catalyst-test.md` | `35ac4f9` | | `fomc_surprise_test.py`, `news_catalyst_test.py` |
-| 22 | `flow-positioning-direction.md`, `flow-presample-h3-h4.md`, `exchange-flow-direction.md`, `exchange-flow-mechanism.md`, `funding-carry.md` | `cc8ffaa`, `4966bf8`, `b8edc84`, `947d84f` | `0e36916` | `flow_direction_test.py`, `flow_presample_test.py`, `exchange_flow_test.py`, `exchange_flow_mechanism.py` |
-| 24, 25 | `strategy-variance-harvest.md`, `stop-width.md`, `stop-target-joint.md` | `e286e31` | | `barrier_ordering.py`, `strategy_pyramid.py`, `conditional_drift.py`, `phase3_stop_width_test.py` |
-| 26 | `break-even-stop.md`, `intraday-geometry-grid.md` | `263abbe`, `b60a332` | | `break_even_test.py`, `intraday_geometry_grid.py` |
-| 3 | `edge-leak-daily-candle.md`, `external-paper1-audit.md` | `c673967` | | `direction_leak_audit.py`, `paper1_placebo.py` |
+- **Chapter 1, 8** — `level-chart-lines.md` · pre-declared `2b1715f` · scripts `chart_levels_test.py`, `level_control_diagnostic.py`
+- **Chapter 5** — `regime-hold.md`, `five-hypotheses.md` · pre-declared (frozen 2026-08-23) · scripts `regime_hold_test.py`, `h1_horizon_test.py`
+- **Chapter 6** — `ma-cross-direction.md` · pre-declared `53eb627` · results `5072e80` · script `ma_cross_direction.py`
+- **Chapter 7** — `conditional-direction-search.md` · pre-declared `bed7750` · results `967dc03` · script `cond_direction_*.py`
+- **Chapter 7** — `rally-precursors.md` · pre-declared `78c2b23` · results `1fd0cc3` · scripts `rally_precursors.py`, `rally_model.py`
+- **Chapter 5** — `indicator-regime-sweep.md` · pre-declared `028ab33` · results `b8a0c65` · script `indicator_regime_sweep.py`
+- **Chapter 9** — `channel-breakout.md`, `channel-rail-fade.md`, `level-trend-channels.md` · pre-declared `93c69d8`, `540ea37` · scripts `channel_breakout_test.py`, `channel_fade_test.py`, `level_channel_test.py`
+- **Chapter 8, 10, 16, 26** — `cryptocred-battery.md` · pre-declared `25a6137` · scripts `cred_signals.py`, `cred_management.py`, `cred_levels.py`
+- **Chapter 11** — `gap-fill-myths.md` · pre-declared `5e40c4f` · results `676433d` · script `gap_fill_myths.py`
+- **Chapter 12** — `liquidation-magnet.md`, `liquidation-heatmap-forward.md` · pre-declared `e75ecf8`, `1e0541a` · script `liq_heatmap.py`
+- **Chapter 13** — `candlestick-battery.md` · pre-declared `3f63067` · results `25c5225` · script `candlestick_battery.py`
+- **Chapter 14, 15, 20, 16, 19** — `canon-remainder.md` · pre-declared `ba10911` · results `1d2f090` · scripts `chart_patterns_objects.py`, `calendar_effects.py`, `leftovers_battery.py`, `cross_section_states.py`
+- **Chapter 23** — `canon-remainder.md` (G10, descriptive) · pre-declared `ba10911` · results `1d2f090` · scripts `onchain_own_series.py` (hash rate, realized cap, MVRV from public data; `sql` writes the BigQuery query), `onchain_descriptive.py --source own`
+- **Chapter 17** — `trend-systems-holding.md` · pre-declared `3f63067` · results `25c5225` · script `trend_systems_holding.py`
+- **Chapter 16, 17, 28** — `weekly-direction.md` · pre-declared `e3a7440` · results `b2e9756` · script `weekly_direction.py`
+- **Chapter 24, 27** — `tail-frequency-by-coin.md` (descriptive) · script `tail_frequency_by_coin.py`
+- **Chapter 19** — `btc-alt-lead-lag.md` · pre-declared `5e40c4f` · results `676433d` · script `btc_alt_lead_lag.py`
+- **Chapter 21** — `fomc-surprise-btc.md`, `news-catalyst-test.md` · pre-declared `35ac4f9` · scripts `fomc_surprise_test.py`, `news_catalyst_test.py`
+- **Chapter 22** — `flow-positioning-direction.md`, `flow-presample-h3-h4.md`, `exchange-flow-direction.md`, `exchange-flow-mechanism.md`, `funding-carry.md` · pre-declared `cc8ffaa`, `4966bf8`, `b8edc84`, `947d84f` · results `0e36916` · scripts `flow_direction_test.py`, `flow_presample_test.py`, `exchange_flow_test.py`, `exchange_flow_mechanism.py`
+- **Chapter 24, 25** — `strategy-variance-harvest.md`, `stop-width.md`, `stop-target-joint.md` · pre-declared `e286e31` · scripts `barrier_ordering.py`, `strategy_pyramid.py`, `conditional_drift.py`, `phase3_stop_width_test.py`
+- **Chapter 26** — `break-even-stop.md`, `intraday-geometry-grid.md` · pre-declared `263abbe`, `b60a332` · scripts `break_even_test.py`, `intraday_geometry_grid.py`
+- **Chapter 3** — `edge-leak-daily-candle.md`, `external-paper1-audit.md` · pre-declared `c673967` · scripts `direction_leak_audit.py`, `paper1_placebo.py`
 
 The synthesis the book is drawn from is `docs/research/what-we-tried.md`; the graveyard with every
 killing number is `rejected-hypotheses.md`; the methodology and its standing rules is
@@ -2502,3 +2558,5 @@ every verdict the book reports:
   test ran. *Inconclusive* means the data could not tell at this sample size; it never means "maybe".
 - **Lead** — a positive result that did not clear its bar, listed for a forward look on new data and
   never treated as a finding.
+
+

@@ -41,3 +41,6 @@ ml-training/csv_exports_v15/
 # design/trade-opportunities/assemble.sh + one seed-canvas.mjs call rebuilds it from the
 # 68 KB of sources beside it. The published copy is the artifact.
 design/trade-opportunities/trade-opportunities.html
+
+# book build outputs (regenerate with docs/book/build.sh and make_cover.py)
+docs/book/build/

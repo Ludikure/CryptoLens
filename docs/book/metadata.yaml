@@ -1,0 +1,29 @@
+title: "The Chart Says Nothing"
+subtitle: "Six hundred thousand candles, fifty myths, zero that survived a control"
+author: "Ludikure"
+date: "2026"
+lang: en-US
+documentclass: book
+classoption: [11pt, openany]
+geometry: [paperwidth=6in, paperheight=9in, inner=0.8in, outer=0.6in, top=0.75in, bottom=0.8in]
+linestretch: 1.08
+toc-title: Contents
+colorlinks: false
+links-as-notes: true
+header-includes:
+  - \usepackage{longtable,booktabs}
+  - \setlength{\LTcapwidth}{\linewidth}
+  - \renewcommand{\arraystretch}{1.15}
+  - \usepackage{etoolbox}
+  - \usepackage{caption}
+  - \captionsetup{font=small,labelfont=bf,labelformat=empty}
+  - \usepackage{microtype}
+  - \setcounter{secnumdepth}{0}
+  - \usepackage[pagestyles]{titlesec}
+  - \newpagestyle{main}{\settitlemarks{chapter}\sethead[\small\thepage][][\small\textit{The Chart Says Nothing}]{\small\textit{\chaptertitle}}{}{\small\thepage}}
+  - \pagestyle{main}
+  - \setlength{\emergencystretch}{3em}
+  - \usepackage[htt]{hyphenat}
+  - \AtBeginEnvironment{longtable}{\footnotesize\setlength{\emergencystretch}{2em}}
+  - \titleformat{\chapter}[display]{\normalfont\large\bfseries}{\chaptertitlename\ \thechapter}{6pt}{\LARGE}
+  - \titlespacing*{\chapter}{0pt}{20pt}{30pt}

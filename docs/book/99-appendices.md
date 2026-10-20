@@ -22,30 +22,28 @@ every battery reuses).
 
 **The record.** Pre-declaration commit → results commit, by chapter:
 
-| chapter | note | pre-declared | results | script |
-|---|---|---|---|---|
-| 1, 8 | `level-chart-lines.md` | `2b1715f` | | `chart_levels_test.py`, `level_control_diagnostic.py` |
-| 5 | `regime-hold.md`, `five-hypotheses.md` | (frozen 2026-08-23) | | `regime_hold_test.py`, `h1_horizon_test.py` |
-| 6 | `ma-cross-direction.md` | `53eb627` | `5072e80` | `ma_cross_direction.py` |
-| 7 | `conditional-direction-search.md` | `bed7750` | `967dc03` | `cond_direction_*.py` |
-| 7 | `rally-precursors.md` | `78c2b23` | `1fd0cc3` | `rally_precursors.py`, `rally_model.py` |
-| 5 | `indicator-regime-sweep.md` | `028ab33` | `b8a0c65` | `indicator_regime_sweep.py` |
-| 9 | `channel-breakout.md`, `channel-rail-fade.md`, `level-trend-channels.md` | `93c69d8`, `540ea37` | | `channel_breakout_test.py`, `channel_fade_test.py`, `level_channel_test.py` |
-| 8, 10, 16, 26 | `cryptocred-battery.md` | `25a6137` | | `cred_signals.py`, `cred_management.py`, `cred_levels.py` |
-| 11 | `gap-fill-myths.md` | `5e40c4f` | `676433d` | `gap_fill_myths.py` |
-| 12 | `liquidation-magnet.md`, `liquidation-heatmap-forward.md` | `e75ecf8`, `1e0541a` | | `liq_heatmap.py` |
-| 13 | `candlestick-battery.md` | `3f63067` | `25c5225` | `candlestick_battery.py` |
-| 14, 15, 20, 16, 19 | `canon-remainder.md` | `ba10911` | `1d2f090` | `chart_patterns_objects.py`, `calendar_effects.py`, `leftovers_battery.py`, `cross_section_states.py` |
-| 23 | `canon-remainder.md` (G10, descriptive) | `ba10911` | `1d2f090` | `onchain_own_series.py` (hash rate, realized cap, MVRV from public data; `sql` writes the BigQuery query), `onchain_descriptive.py --source own` |
-| 17 | `trend-systems-holding.md` | `3f63067` | `25c5225` | `trend_systems_holding.py` |
-| 16, 17, 28 | `weekly-direction.md` | `e3a7440` | `b2e9756` | `weekly_direction.py` |
-| 24, 27 | `tail-frequency-by-coin.md` (descriptive) | — | | `tail_frequency_by_coin.py` |
-| 19 | `btc-alt-lead-lag.md` | `5e40c4f` | `676433d` | `btc_alt_lead_lag.py` |
-| 21 | `fomc-surprise-btc.md`, `news-catalyst-test.md` | `35ac4f9` | | `fomc_surprise_test.py`, `news_catalyst_test.py` |
-| 22 | `flow-positioning-direction.md`, `flow-presample-h3-h4.md`, `exchange-flow-direction.md`, `exchange-flow-mechanism.md`, `funding-carry.md` | `cc8ffaa`, `4966bf8`, `b8edc84`, `947d84f` | `0e36916` | `flow_direction_test.py`, `flow_presample_test.py`, `exchange_flow_test.py`, `exchange_flow_mechanism.py` |
-| 24, 25 | `strategy-variance-harvest.md`, `stop-width.md`, `stop-target-joint.md` | `e286e31` | | `barrier_ordering.py`, `strategy_pyramid.py`, `conditional_drift.py`, `phase3_stop_width_test.py` |
-| 26 | `break-even-stop.md`, `intraday-geometry-grid.md` | `263abbe`, `b60a332` | | `break_even_test.py`, `intraday_geometry_grid.py` |
-| 3 | `edge-leak-daily-candle.md`, `external-paper1-audit.md` | `c673967` | | `direction_leak_audit.py`, `paper1_placebo.py` |
+- **Chapter 1, 8** — `level-chart-lines.md` · pre-declared `2b1715f` · scripts `chart_levels_test.py`, `level_control_diagnostic.py`
+- **Chapter 5** — `regime-hold.md`, `five-hypotheses.md` · pre-declared (frozen 2026-08-23) · scripts `regime_hold_test.py`, `h1_horizon_test.py`
+- **Chapter 6** — `ma-cross-direction.md` · pre-declared `53eb627` · results `5072e80` · script `ma_cross_direction.py`
+- **Chapter 7** — `conditional-direction-search.md` · pre-declared `bed7750` · results `967dc03` · script `cond_direction_*.py`
+- **Chapter 7** — `rally-precursors.md` · pre-declared `78c2b23` · results `1fd0cc3` · scripts `rally_precursors.py`, `rally_model.py`
+- **Chapter 5** — `indicator-regime-sweep.md` · pre-declared `028ab33` · results `b8a0c65` · script `indicator_regime_sweep.py`
+- **Chapter 9** — `channel-breakout.md`, `channel-rail-fade.md`, `level-trend-channels.md` · pre-declared `93c69d8`, `540ea37` · scripts `channel_breakout_test.py`, `channel_fade_test.py`, `level_channel_test.py`
+- **Chapter 8, 10, 16, 26** — `cryptocred-battery.md` · pre-declared `25a6137` · scripts `cred_signals.py`, `cred_management.py`, `cred_levels.py`
+- **Chapter 11** — `gap-fill-myths.md` · pre-declared `5e40c4f` · results `676433d` · script `gap_fill_myths.py`
+- **Chapter 12** — `liquidation-magnet.md`, `liquidation-heatmap-forward.md` · pre-declared `e75ecf8`, `1e0541a` · script `liq_heatmap.py`
+- **Chapter 13** — `candlestick-battery.md` · pre-declared `3f63067` · results `25c5225` · script `candlestick_battery.py`
+- **Chapter 14, 15, 20, 16, 19** — `canon-remainder.md` · pre-declared `ba10911` · results `1d2f090` · scripts `chart_patterns_objects.py`, `calendar_effects.py`, `leftovers_battery.py`, `cross_section_states.py`
+- **Chapter 23** — `canon-remainder.md` (G10, descriptive) · pre-declared `ba10911` · results `1d2f090` · scripts `onchain_own_series.py` (hash rate, realized cap, MVRV from public data; `sql` writes the BigQuery query), `onchain_descriptive.py --source own`
+- **Chapter 17** — `trend-systems-holding.md` · pre-declared `3f63067` · results `25c5225` · script `trend_systems_holding.py`
+- **Chapter 16, 17, 28** — `weekly-direction.md` · pre-declared `e3a7440` · results `b2e9756` · script `weekly_direction.py`
+- **Chapter 24, 27** — `tail-frequency-by-coin.md` (descriptive) · script `tail_frequency_by_coin.py`
+- **Chapter 19** — `btc-alt-lead-lag.md` · pre-declared `5e40c4f` · results `676433d` · script `btc_alt_lead_lag.py`
+- **Chapter 21** — `fomc-surprise-btc.md`, `news-catalyst-test.md` · pre-declared `35ac4f9` · scripts `fomc_surprise_test.py`, `news_catalyst_test.py`
+- **Chapter 22** — `flow-positioning-direction.md`, `flow-presample-h3-h4.md`, `exchange-flow-direction.md`, `exchange-flow-mechanism.md`, `funding-carry.md` · pre-declared `cc8ffaa`, `4966bf8`, `b8edc84`, `947d84f` · results `0e36916` · scripts `flow_direction_test.py`, `flow_presample_test.py`, `exchange_flow_test.py`, `exchange_flow_mechanism.py`
+- **Chapter 24, 25** — `strategy-variance-harvest.md`, `stop-width.md`, `stop-target-joint.md` · pre-declared `e286e31` · scripts `barrier_ordering.py`, `strategy_pyramid.py`, `conditional_drift.py`, `phase3_stop_width_test.py`
+- **Chapter 26** — `break-even-stop.md`, `intraday-geometry-grid.md` · pre-declared `263abbe`, `b60a332` · scripts `break_even_test.py`, `intraday_geometry_grid.py`
+- **Chapter 3** — `edge-leak-daily-candle.md`, `external-paper1-audit.md` · pre-declared `c673967` · scripts `direction_leak_audit.py`, `paper1_placebo.py`
 
 The synthesis the book is drawn from is `docs/research/what-we-tried.md`; the graveyard with every
 killing number is `rejected-hypotheses.md`; the methodology and its standing rules is

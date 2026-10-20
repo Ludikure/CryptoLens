@@ -4,8 +4,11 @@ First draft written 2026-10-18 from the research vault. Chapters are numbered fi
 concatenation in reading order (rebuild with the command below after editing any chapter).
 
 ```
-cd docs/book && cat 00-front-matter.md 0[1-9]-*.md 1[0-9]-*.md 2[0-8]-*.md 99-appendices.md > MANUSCRIPT.md
+cd docs/book && ./build.sh      # rebuilds MANUSCRIPT.md, then build/book.pdf (6x9, tectonic) and build/book.epub
+python3 make_cover.py           # build/cover_paperback.pdf (full wrap, spine from the page count) and build/cover_kindle.jpg
 ```
+
+Needs `brew install pandoc tectonic poppler` and matplotlib. `metadata.yaml` holds the title page and the LaTeX layout.
 
 Every number traces to a note in `docs/research/` (Appendix A has the map). Before any edition:
 1. ~~Re-verify each table against its source note~~ — first verification pass done 2026-10-20 (six parallel checks, ~900 claims, 21 corrections applied; see the CLAUDE.md entry). A second pass before any edition.

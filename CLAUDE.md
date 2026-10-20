@@ -685,8 +685,15 @@ the file loss, carried the fewest numeric errors; the first-draft chapters carri
   calendar ratios, FOMC scatter (r −0.39 reproduced), own-series MVRV, the size model's calibration, the 3-ATR tail, big
   weeks per coin. Budget decision: the $20 self-published route (own figures, Pandoc typesetting, Amazon's ISBN).
 
-Research-layer only; no code change. `MANUSCRIPT.md` rebuilt. Remaining before an edition: a second pass, the PDF/EPUB
-build, a cover.
+- **Built:** `docs/book/build.sh` (pandoc + tectonic) → `build/book.pdf`, a 6×9 11pt paperback of **135 pages** with numbered
+  chapters, running heads and 18 figures, and `build/book.epub`; `make_cover.py` → a full-wrap paperback cover sized from
+  the page count (spine 0.30 in) and a 1600×2560 Kindle cover, plain typography on cream with Figure 1 as the motif.
+  Caught in the build: files concatenated without a blank line turned chapter headings into paragraph text (the
+  first PDF had 92 pages and one chapter); a five-column code table in Appendix A cannot be set at 6×9 and is a list now.
+  `build/` is gitignored; the author line in `metadata.yaml` and `make_cover.py` is the user's handle pending their choice.
+
+Research-layer only; no code change. Remaining before an edition: the user's read-through, a second verification pass,
+the author name, and the KDP upload (free ISBN, one proof copy).
 
 ### 2026-10-19 — Weekly timeframe: SMA / RSI / MACD states, combinations and a model do not predict the next week or month; a contaminated control caught and replaced. Also: Coin Metrics re-sourced for the book
 
