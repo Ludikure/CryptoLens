@@ -4,7 +4,8 @@ Head and shoulders, double tops, triangles, rectangles, broadening formations. S
 1930, Edwards and Magee codified them in 1948, and Thomas Bulkowski's *Encyclopedia of Chart Patterns* —
 76 of them in the third edition, each with failure rates, average moves and "busted pattern" statistics on
 twenty-eight years of US stocks (1991–2019) — is the most statistical book in the canon. What its statistics do not include is a control group: a comparison with how a same-size breakout
-from no pattern behaves. That comparison is what this chapter adds.
+from no pattern behaves. That comparison is what this chapter adds, first on crypto and then on US stocks
+over seventeen years, his own market.
 
 Testing patterns requires detecting them objectively. The method here is Lo, Mamaysky and Wang's (2000):
 smooth the closes with a kernel regression over a rolling 35-bar window, find the local extrema of the
@@ -68,10 +69,59 @@ the day this battery ran.
 
 Bulkowski computed, for each of 76 patterns, the average rise after an upward breakout, on US stocks. On
 this book's crypto sample, with mechanically detected patterns, that statistic behaves like the average
-rise after a strong bar. Whether the same holds on his equity data is a question for that data; this book
-does not test it. The matched-bar control — an
+rise after a strong bar; the next section asks the same question of US stocks. The matched-bar control — an
 equally displaced bar from the same coin in the same half-year, the take-all mean of its momentum cell — removes the
 pattern's apparent edge in every case but four: the five-bar up streak, the downside rectangle break, and
 two daily cells on a few dozen events each (a broadening top shorted, +0.32R [+0.01, +0.58]; a triangle
 top broken down, +0.34R [+0.02, +0.66]). Four intervals clearing zero is what 38 cells produce by chance,
 and none clears Holm. The patterns are real as shapes. Their breakouts behave like breakouts.
+
+## On Bulkowski's own market
+
+The same detector, unchanged, was run on daily bars of 63 large US stocks from May 2009 to December 2025, with
+68 other stocks from 2019 as a second sample, which overlaps the last decade of his data and runs six years
+past it. The trade enters at the next session's open and holds twenty sessions; the cost is 0.05% a round
+trip. Two measurements: his kind of number with a control beside it, and the crypto battery's verdict.
+
+His kind of number is the average move from the breakout to the *ultimate high* — the highest point before
+price falls 20% from it — and the share of patterns that never move 5%. Here it is for the patterns, for a
+day in the same stock and half-year with the same one- and six-day momentum, and for a plain breakout to a
+new 20-day high (or low) with no pattern nearby:
+
+| US stocks, 2009–2025 | pattern | same-momentum day | pattern-free 20-day breakout |
+|---|---|---|---|
+| upward patterns: average move to the ultimate high | 24–29% | 24–29% | 21–26% |
+| downward patterns: average move to the ultimate low | 10–12% | 10–13% | 8–12% |
+| fails to move 5%, upward patterns | 14–18% | 14–18% | 17–26% |
+| pattern ÷ same-momentum day | — | **0.89 to 1.13** | — |
+
+A head-and-shoulders in these stocks is followed by an 11.3% average decline to its ultimate low; any day with
+the same momentum is followed by 11.2%. An inverse head-and-shoulders, 25.4% and 25.5%. Without the middle
+column, the first column reads as the pattern's power. With it, the numbers are the market's. The patterns do
+look better than a plain 20-day breakout, by up to half again, because a breakout is measured from a fresh
+high, where the next leg starts from a worse price.
+
+The verdict, on fourteen pattern cells, used the bar the crypto chapters used:
+
+| US stocks, 20 sessions | n | right | vs base | excess R vs matched day |
+|---|---|---|---|---|
+| **broadening bottom, long** | 773 | **60.9%** [56.3, 65.5] | +8.4pp | **+0.14R** [+0.01, +0.28] |
+| double bottom, long | 860 | 56.5% | −0.1pp | +0.09R [−0.03, +0.20] |
+| inverse head-and-shoulders, long | 1,054 | 59.1% | +1.3pp | 0.00R |
+| head-and-shoulders, short | 1,126 | 39.3% | −2.5pp | +0.03R |
+| double top, short | 926 | 45.9% | +2.7pp | +0.12R [+0.01, +0.23] |
+| triangles and rectangles, eight cells | 59–639 | — | −9 to +5pp | −0.30 to +0.23R, all across zero |
+
+Thirteen cells inconclusive. **One passed: the broadening bottom bought on stocks**, at 61% right over twenty
+sessions against a base of 53%, with an excess return whose interval clears zero. It passed in both halves of
+the period (+0.15R in 2009–19, +0.13R in 2020–25) and on the second sample of stocks (+0.16R on 306 events).
+It is the only cell in this book to pass its development test on two independent samples. It then went to
+the holdout, which in the first months of 2026 held twelve broadening bottoms on the main sample and nine on
+the second: too few to confirm or reject anything. Three caveats keep it from being a finding. The battery-wide
+correction across the fourteen cells gives p = 0.41, so the best of fourteen could still be the luckiest of
+fourteen. Its interval clears zero by 0.006R. And the same pattern on crypto was the battery's one clear loser.
+It goes to the lead list (Chapter 28) with a holdout that will take a few years to fill.
+
+So, on his own market: most of Bulkowski's patterns are followed by moves the size of the moves that follow
+any day with the same momentum, and one of them may be more than that.
+

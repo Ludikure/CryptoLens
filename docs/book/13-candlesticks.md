@@ -4,7 +4,8 @@ Steve Nison's 1991 book introduced Japanese candlestick patterns to Western trad
 hammers, engulfing patterns, stars, dojis, harami, three white soldiers — each a reversal or continuation
 signal, each to be read in context. Nison's own rule is that a candle needs *confirmation*: a prior
 trend to reverse, or a Western indicator to agree. This chapter tests the set he describes, raw and
-with his context rule, on 4-hour and daily bars for 24 coins over six years.
+with his context rule, on 4-hour and daily bars for 24 coins over six years, and then on the market he wrote
+about: sixty-three US stocks over seventeen years.
 
 ## The battery
 
@@ -19,8 +20,8 @@ itself excluded). 111,314 pattern events. Holm across the cells and a Reality Ch
 
 A third of Nison's patterns are built on gaps between candles — tasuki, gapping plays, side-by-side white
 lines, upside-gap two crows — and gaps do not occur on a 24-hour market whose candles open where the
-previous one closed. Those objects cannot exist here and were not tested. (His "windows become support"
-is Chapter 11's fair-value gap, and had its answer there.)
+previous one closed. Those objects cannot exist here; they are tested on stocks at the end of the chapter. (His "windows become
+support" is Chapter 11's fair-value gap, and had its answer there.)
 
 ## The result
 
@@ -83,10 +84,46 @@ line; the corrected daily side means are −0.02R and +0.02R. It is in this book
 Chapter 2's fingerprint rule: a signal that pays the bullish and the bearish version of a symmetric test
 equally is telling you about your pipeline, not about the market.
 
+## On Nison's own market
+
+The same twenty-two definitions, plus the gap patterns a 24-hour market cannot form, were run on daily bars of
+63 large US stocks from May 2009 to December 2025, with 68 other stocks from 2019 as a second sample. A real
+gap is a session whose low is above the previous session's high, or the mirror; the gap patterns are the
+morning and evening star with both bodies gapped away from the star, the abandoned baby, the rising and
+falling window, and the upside and downside tasuki gap. The trade enters at the next session's open, so the
+overnight gap is part of it, and a session that gaps through the stop fills at the open. The cost is 0.05%
+a round trip, the hold five sessions, and the control and verdict rule are the crypto battery's.
+
+| | US stocks, daily, 2009–2025 |
+|---|---|
+| events | 124,354 |
+| cells judged | 64 |
+| hit rate, bullish / bearish patterns | 54.7% / 45.5% (the stocks rose; against the base rate +1.3 / +1.0pp) |
+| raw vs in-context, hit rate against the base rate | +1.0pp vs +1.8pp |
+| excess R over the matched day, bullish / bearish | +0.04R / +0.02R |
+| Reality Check across the battery | p = 0.040 |
+| verdicts | 63 inconclusive, 1 not supported (falling window in context), **0 supported** |
+
+The gap patterns are no better than the others. The rising window, 12,216 events, is +0.01R over its control;
+the falling window −0.02R, and in context −0.09R, the one cell the data rules out. The both-gap stars and the
+tasuki gaps have 52 to 173 events and are inconclusive; the abandoned baby occurred fifteen times in
+seventeen years of 63 stocks.
+
+On stocks, unlike crypto, the bullish and the bearish patterns *both* beat their control by a little, and
+the battery-wide test rejects pure noise. Chapter 2's rule says a symmetric positive result is a pipeline
+problem until shown otherwise, so it was checked. The detection uses nothing after the signal close, and the
+entry is the next open. What the declared control did not match is the ten-session leg every reversal
+pattern follows. Matching that too — a post-hoc diagnostic, labelled as one — takes the bearish side from
++0.017R to +0.006R and the bullish from +0.035R to +0.027R, and the cells with an interval clear of zero from
+sixteen to three. US stocks are known to give back part of a week's move over the following week. A candle
+drawn at the end of a down week is a marker for that week, and the effect belongs to the week.
+
 ## Reading candlesticks after this
 
 A candlestick is a picture of one bar's open, high, low and close. On a market where the next bar's
 direction is a coin flip, the shape of the last one carries no information about it, and the shape of the
 last three carries a few points in rare configurations that a battery-wide correction does not confirm.
-The patterns are real as descriptions — the shapes exist, in the frequencies the books say — and that is
-all they are.
+On the stocks Nison wrote about, over seventeen years, the result is the same with one footnote: what is
+left is the short-term reversal of the leg the pattern sits on, which no candle is needed to see. The
+patterns are real as descriptions — the shapes exist, in the frequencies the books say — and that is all
+they are.

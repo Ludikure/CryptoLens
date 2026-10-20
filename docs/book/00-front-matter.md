@@ -74,7 +74,9 @@ the method this book uses. It is a measurement, and measurements have edges.
 - **Costs:** 0.171% per round trip unless stated, which is roughly a retail perpetual-futures fee. Several
   edges that exist at 0.05% do not exist at 0.17%, and the book treats that as a fact about the trader, not
   about the market.
-- **Where stocks appear**, the data is 159 US equities over the same period, and the chapter says so.
+- **Where stocks appear**, the data is 159 US equities over the same period, and the chapter says so. The
+  exception is Chapters 13–15, which test Nison, Bulkowski and Grimes on their own market as well: daily bars
+  of 63 US stocks from 2009 to 2025, and 68 more from 2019, all of them companies still listed today.
 
 ### How to read a number here
 

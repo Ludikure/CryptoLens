@@ -8,6 +8,7 @@ it was found — because another backtest on the same six years can only re-find
 
 | lead | where | number | sample | why it is under the bar |
 |---|---|---|---|---|
+| a broadening bottom bought on US stocks | Ch. 14 | 60.9% right at 20 sessions vs a 53% base; **+0.14R [+0.01, +0.28] over the matched day**; the same sign in 2009–19, 2020–25 and on 68 other stocks | 773 in 368 weeks | passed development on two samples; the holdout held 21 events, too few to judge; Reality Check across its 14 cells p 0.41; a loser on crypto |
 | a resting long limit at the midpoint of a bullish fair-value gap | Ch. 11 | +0.038R per opportunity; **+0.036R [+0.006, +0.067] over a matched random limit**; 8 of 12 half-years | 20,072 | absolute interval includes zero; bearish mirror flat; the first visible-level limit not to lose to its control |
 | five consecutive strong same-colour 4H bars continue | Ch. 15 | up **+0.74R [+0.16, +1.27]**, down +0.30R | 80 / 83 | carries a battery-wide Reality Check (p 0.014) with no cell passing its own bar; conflicts in sign with the chase guard |
 | downside breaks of tight 4H rectangles continue | Ch. 14 | +0.47 [+0.14, +0.80] and +0.53R [+0.02, +1.06] | 150 / 99 | same battery; upside breaks ≈ 0 |
@@ -40,7 +41,8 @@ it was found — because another backtest on the same six years can only re-find
 ## The honest summary
 
 Eight books mapped, nine gap families run, about six hundred thousand events in the final batteries alone,
-zero supported cells. Direction is not predictable from anything that can be stated as a rule. Size is.
+zero supported cells that made money on crypto; on US stocks, one pattern that passed development on two
+samples and has not yet had a holdout large enough to judge it. Direction is not predictable from anything that can be stated as a rule. Size is.
 The returns that exist come from holding through drift, from carry, and from convex structures that do not
 forecast. The leads above are what remains, and the right next step for every one of them is a forward
 log, not another backtest.

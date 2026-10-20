@@ -43,6 +43,7 @@ every battery reuses).
 - **Chapter 22** — `flow-positioning-direction.md`, `flow-presample-h3-h4.md`, `exchange-flow-direction.md`, `exchange-flow-mechanism.md`, `funding-carry.md` · pre-declared `cc8ffaa`, `4966bf8`, `b8edc84`, `947d84f` · results `0e36916` · scripts `flow_direction_test.py`, `flow_presample_test.py`, `exchange_flow_test.py`, `exchange_flow_mechanism.py`
 - **Chapter 24, 25** — `strategy-variance-harvest.md`, `stop-width.md`, `stop-target-joint.md` · pre-declared `e286e31` · scripts `barrier_ordering.py`, `strategy_pyramid.py`, `conditional_drift.py`, `phase3_stop_width_test.py`
 - **Chapter 26** — `break-even-stop.md`, `intraday-geometry-grid.md` · pre-declared `263abbe`, `b60a332` · scripts `break_even_test.py`, `intraday_geometry_grid.py`
+- **Chapter 13, 14, 15 (US stocks)** — `stock-replication.md` · pre-declared `7581e54` · results `29cb8ec` · script `stock_replication.py` (daily bars of 63 US stocks 2009–2025 and 68 more from 2019, from the app's market-data archive)
 - **Chapter 3** — `edge-leak-daily-candle.md`, `external-paper1-audit.md` · pre-declared `c673967` · scripts `direction_leak_audit.py`, `paper1_placebo.py`
 
 The synthesis the book is drawn from is `docs/research/what-we-tried.md`; the graveyard with every
@@ -71,6 +72,9 @@ every verdict the book reports:
 | calendar (Ch. 20) | 16 size cells + turn of month | 0 size, 0 direction | — | — |
 | leftover indicators (Ch. 16) | 26 | 0 | 1 | 25 |
 | cross-sectional states (Ch. 19) | 118 | 0 | 44 | 74 |
+| US stocks: Bulkowski patterns (Ch. 14) | 14 | 1 (holdout too small) | 0 | 13 |
+| US stocks: Grimes, the Anti, streaks (Ch. 15) | 10 | 0 | 1 | 9 |
+| US stocks: Nison candlesticks incl. gap patterns (Ch. 13) | 64 | 0 | 1 | 63 |
 | weekly indicator states, combinations and model (Ch. 16, 17) | 84 cells × 2 horizons × 2 panels | 0 | 50 | 118 (24 under-powered) |
 
 ## C. Reading the eight books: a verdict each
@@ -80,18 +84,20 @@ every verdict the book reports:
   fine; its open-interest rule 1 is contradicted on perpetuals. Read it to know what everyone else is
   looking at.
 - **Bulkowski, *Encyclopedia of Chart Patterns* (3rd ed., 2021).** The most statistical book in the field.
-  Its statistics have no control group, and on crypto its "average rise after a pattern" measures as the
-  average rise after a strong bar.
-  Chapter 14.
+  Its statistics have no control group. On crypto its "average rise after a pattern" measures as the
+  average rise after a strong bar; on US stocks, 2009–2025, the average move to the ultimate high after a
+  pattern is 0.89 to 1.13 times the move after a day with the same momentum. One pattern, the broadening
+  bottom bought on stocks, passed development on two samples and awaits a holdout. Chapter 14.
 - **Nison, *Japanese Candlestick Charting Techniques* (2nd ed., 2001).** Twenty-two patterns at 50.06% on
-  111,314 events; his context rule adds nothing; a third of his patterns need gaps a 24-hour market does
-  not have. Chapter 13.
+  111,314 crypto events; his context rule adds nothing. On US stocks, with the gap patterns crypto cannot form,
+  0 of 64 cells supported on 124,354 events; the small excess left is the one-week reversal of the leg the
+  pattern sits on. Chapter 13.
 - **Kaufman, *Trading Systems and Methods* (6th ed., 2019).** The systems encyclopedia, with code. Its
   trend-system comparisons reproduce here and fail the correction; its efficiency-ratio noise gate is the
   one lead the trend chapter produced. Its testing chapters are good.
 - **Grimes, *The Art and Science of Technical Analysis* (2012).** The one practitioner who tests against a
   baseline; his "two forces" framing is this book's central finding stated in 2012; his pullback template
-  is at zero on crypto. Worth reading for the method, not the trades.
+  is at zero on crypto and, in this mechanical form, 0.2R a trade below its control on US stocks. Worth reading for the method, not the trades.
 - **Aronson, *Evidence-Based Technical Analysis* (2007).** The methodology the field ignored: objective
   rules, controls, data-mining bias, White's Reality Check, 6,402 rules on the S&P with zero survivors. The
   book this one is a crypto appendix to.

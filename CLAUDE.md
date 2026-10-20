@@ -414,6 +414,7 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/onchain_own_series.py` | Builds our own BTC hash rate / realized cap / MVRV series from public data (mempool.space headers, Bitstamp + Coinbase prices, BigQuery public bitcoin dataset); `sql` writes the realized-cap query, `build` assembles and compares against Coin Metrics |
 | `ml-training/tail_frequency_by_coin.py` | Descriptive: calendar weeks per year beyond ±10/20/30/50% and 3-day moves on BTC/ETH/SOL/XRP, 4H ATR%, and the 24h/72h return distribution after a 3-ATR up bar on the 77-symbol universe; the source for two book tables (`docs/research/tail-frequency-by-coin.md`) |
 | `ml-training/weekly_direction.py` | Weekly direction battery: 84 indicator states and combinations × next 1 / 4 weeks on BTC/ETH/XRP since 2011 and 24 coins since 2020, shift-null and WRC controls, walk-forward model — 0 SUPPORTED; see `docs/research/weekly-direction.md` |
+| `ml-training/stock_replication.py` | Bulkowski patterns, Grimes template / Anti / streaks, Nison candlesticks incl. true-gap patterns on daily bars of 63 US stocks 2009-2025 (+68-stock replication panel), next-open entry, gap-aware stops, 0.05% cost; Bulkowski-style ultimate-move vs same-momentum day — 1 of 88 SUPPORTED (broadening bottom LONG, holdout too small); see `docs/research/stock-replication.md` |
 | `ml-training/earnings_backfill.py` | Downloads historical earnings via yfinance |
 
 ### ML in Live Predictions
@@ -645,6 +646,17 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-10-20b — The book's authors tested on their own market: US stocks, 2009–2025
+
+User: *"well we are debunking the claim they did not make"* → *"Can we verify their claims on stocks?"* The local D1 snapshot
+holds split-adjusted daily bars for 63 US stocks from 2009-05 and 68 more from 2019. Pre-declared at `7581e54`
+(`docs/research/stock-replication.md`), results `29cb8ec`. **Bulkowski:** pattern ÷ same-momentum-day "average move to the
+ultimate high" 0.89–1.13; 14 cells, **1 SUPPORTED — broadening bottom LONG** (60.9% vs 53% base, +0.14R [+0.01, +0.28],
+both sub-periods, replicated on the second panel), holdout 21 events, unjudgeable; WRC p 0.41. **Grimes' template −0.20R /
+−0.22R vs control** both sides, panels and periods. **Nison** 64 cells, 0 SUPPORTED, gap patterns no better; the symmetric
+small positive is the one-week reversal of the prior 10-session leg (labelled post-hoc diagnostic). Chapters 13–15, 28,
+appendices and front matter updated; 138 pages. Research-layer only.
 
 ### 2026-10-20 — Book verification pass: ~900 claims checked against the vault, 21 corrections, two tables re-sourced
 
