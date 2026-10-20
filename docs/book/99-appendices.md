@@ -8,7 +8,7 @@ features for 77 crypto symbols and 159 US stocks), 2020-01 → 2026-06/07; Binan
 Coinbase Exchange hourly BTC-USD (2020 → 2026); Upbit KRW-BTC and KRW-USDT hourly; Bitstamp and Coinbase Exchange daily BTC, ETH and XRP (2011 →, for the weekly panel and for valuing
 realized cap); the Bitcoin hash rate from block headers (mempool.space's chain-derived daily series) and realized cap
 computed from Google's public copy of the Bitcoin ledger (`bigquery-public-data.crypto_bitcoin`), both ours (Chapter 23);
-Coin Metrics community daily exchange flows (CC BY-NC 4.0; summary statistics only, Chapter 22); the SF Fed's Monetary
+Coin Metrics community daily exchange-flow estimates (used for analysis only, none reproduced; Chapter 22); the SF Fed's Monetary
 Policy Event-Study Database (FOMC surprises); the project's own forced-liquidation feed (ten symbols,
 from 2026-08-23) and paper-trading log. Development ends 2025-12-29; the holdout is 2025-12-29 →
 2026-07-31 and was opened once (Chapter 7).

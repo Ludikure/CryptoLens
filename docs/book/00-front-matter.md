@@ -6,6 +6,32 @@
 
 ---
 
+### Notices
+
+**Not financial advice.** This book reports research. Nothing in it is a recommendation to buy, sell or
+hold any asset, or to use any trading strategy. The author is not a licensed financial adviser. Trading
+cryptocurrencies and their derivatives can lose more than the money committed.
+
+**Hypothetical results.** Most results in this book are backtests and simulated (paper) trades.
+Hypothetical results have inherent limitations: they are computed with hindsight, they do not reflect the
+financial risk or the psychology of actual trading, and they depend on assumptions about fees, fills and
+slippage that real markets may not honour. No representation is made that any account will or is likely to
+achieve results similar to those shown. Past performance, simulated or real, does not predict future results.
+
+**Data.** Market data was obtained from the public interfaces of the exchanges and data providers named in
+Appendix A and used for statistical analysis only. No raw market data is reproduced; the tables and figures
+show statistics computed by the author. All data remains the property of its providers.
+
+**Names and trademarks.** Product, exchange and company names are trademarks of their owners and are used
+only to identify them; no endorsement is implied. Books and authors are named to discuss and test their
+published claims; summaries are the author's own and short quotations are used for commentary.
+
+**Cover.** The cover artwork was generated with an AI image tool and edited by the author.
+
+*© 2026 Bojan Mihovilovic. All rights reserved.*
+
+---
+
 ### What this book is
 
 Between 2020 and 2026 the cryptocurrency market produced a complete record of itself: every trade, every

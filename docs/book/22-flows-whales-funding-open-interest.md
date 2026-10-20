@@ -30,25 +30,25 @@ to condition on.
 The one lead, which has now appeared four times in the project on 9 to 931 events and never had enough
 of them: after a liquidation cascade, the next 4 to 72 hours lean up, in three disjoint periods including
 unseen 2020–22 data (72h +0.51σ on 12 events, 49 events in all). Inconclusive each time — three failures of the plain correction and one of a Monte Carlo
-correction every time. It is on the list.
+correction. It is on the list.
 
 ## Exchange flows: zero
 
-Coin Metrics publishes daily Bitcoin flows onto and off exchanges, free, since 2017. The claim is that
-outflows mean accumulation and a rise. An exploratory look (disclosed in the pre-registration) showed the
-biggest-outflow decile followed by +2.2% over a week. Tested properly — entry the morning after the value
-publishes, 2-ATR stop, 3R target, a week, against the momentum-matched control:
-
-| | excess R vs matched | interval | half-years positive |
-|---|---|---|---|
-| outflow → long (the claim) | **−0.009R** | [−0.26, +0.25] | 6 of 13 |
-| inflow → short | +0.310R | [−0.001, +0.63] | 8 of 11 |
-| inflow → long (the mirror) | −0.397R | [−0.62, −0.17] | 1 of 12 |
+On-chain data vendors publish daily estimates of Bitcoin flowing onto and off exchanges; the test used a
+free daily series from one of them.¹ The claim is that outflows mean accumulation and a rise. An exploratory
+look (disclosed in the pre-registration) suggested the biggest outflow days were followed by a good week.
+Tested properly — entry the morning after the value publishes, 2-ATR stop, 3R target, a week, against the
+momentum-matched control — a long after large outflows earned what any long in the same price state earns:
+zero excess, with an interval wide on both sides and positive in only half the half-years. The mirror trade,
+buying after large inflows, lost clearly.
 
 The claimed side does exactly what any long in the same state does. The other side looked like a lead:
 large-inflow days follow 24-hour declines, and those declines fail to bounce. A follow-up the same day
-tested the mechanism across *all* decline days — more inflow, less bounce? — and found it flat on Bitcoin
-(ρ −0.05) and Ether (−0.02), and the tail trade on Ether at +0.07R, inside the shuffle band. Closed.
+tested the mechanism across *all* decline days — more inflow, less bounce? — and found no relation on
+either Bitcoin or Ether, and the tail trade on Ether inside the shuffle band. Closed.
+
+¹ Daily exchange-flow estimates from Coin Metrics' free community data, used for analysis only; no Coin
+Metrics data is reproduced in this book, and the conclusions are the author's.
 
 ## Whales, liquidations, funding, open interest as states
 
