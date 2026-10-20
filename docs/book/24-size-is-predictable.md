@@ -24,6 +24,8 @@ chosen separately — from 110 features. Out of sample:
 | 60–70% | 64.1% | 66.5% |
 | **70–85%** | **75.9%** | **73.8%** |
 
+![Figure 16. Calibration of the size model (v14 crypto, out of fold): predicted against realized probability of a 1.5-ATR move within 24 hours.](figures/f24_calibration.png)
+
 The calibration is monotone and held up in live forward grading over its first quarter. This is a real, exploitable regularity.
 
 ## And it says nothing about the side
@@ -61,6 +63,8 @@ on 77 coins:
 | probability of at least +30% | about 4% (mean of that tail +60%, maximum +260%) |
 | probability of at least −30% | under 1% (mean of that tail −40%) |
 
+![Figure 17. Returns over the 72 hours after a four-hour close three ATR up: a negative median, a positive mean, and a long right tail.](figures/f07_s3_distribution.png)
+
 The frequencies of big moves are not symmetric — the right tail is six times as common and half again as
 large — and the *average* outcome is under one percent, because most squeezes are followed by a small
 giveback. (The first four rows are the search's own numbers; the tails are from a reproduction of the
@@ -80,6 +84,8 @@ return crossed each threshold, 2020 through 2025:
 | ≥ +50% | **none** | none | 1.1 | 1.3 |
 | ≤ −30%, for scale | 0.2 | 0.3 | 0.6 | 0.3 |
 | best week in six years | +27% | +43% | +67% | +113% |
+
+![Figure 18. Calendar weeks per year beyond each return threshold, 2020 through 2025. Bitcoin has had no 30% week.](figures/f27_big_weeks.png)
 
 Bitcoin has not had a 30% week in six years; Solana and XRP have two or three a year and a 50% week about
 once a year, at one and a half to two times Bitcoin's volatility (4-hour ATR 1.8% of price on Bitcoin,

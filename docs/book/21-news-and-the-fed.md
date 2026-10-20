@@ -38,6 +38,8 @@ path.
 | the S&P 500, as a positive control | −0.73 |
 | Ether | −0.52 |
 
+![Figure 14. FOMC policy surprises and Bitcoin's two-hour reaction, 52 scheduled meetings since 2020: hawkish down, dovish up, r −0.39.](figures/f21_fomc.png)
+
 Every prediction the author made about the size of this effect was too timid; direction was expected to
 be inconclusive at 53 events and it was not. This is the one place in the book where a macro variable
 moves crypto in a measurable direction.

@@ -73,6 +73,8 @@ has a *negative* return over six years with a 94% drawdown: on a coin that spend
 average and rallies through it in weeks, the slow rules buy every top. A long/short version of the best
 rule, gross of funding, is below the long/cash version on every coin before funding is even charged.
 
+![Figure 11. Sharpe ratio of 33 trend-following holding rules on each asset against buy-and-hold, with the Reality Check p-value across the 33. Most rules beat the line on Bitcoin; the best of 33 is not distinguishable from luck.](figures/f17_trend_rules.png)
+
 ## Kaufman's noise gate
 
 The one consistent thing in the table: Perry Kaufman's efficiency ratio — the net move over ten days

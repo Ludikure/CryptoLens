@@ -70,6 +70,8 @@ feature-to-label correlation was 0.27, accuracy decayed smoothly as the label wa
 (79.6 → 70.3 → 62.7 → 52.6 → 50.8%), and a shuffled-label control returned 50.1%. Three kill tests, all
 clean. The result reached the live system before it was caught.
 
+![Figure 2. The leaked model's accuracy decays smoothly as the label is shifted later, the fingerprint of a real signal reproduced by a leak. The clean model sits at 50% at every shift.](figures/f03_leak_decay.png)
+
 The backtest sliced the daily candles "up to the evaluation time", which at a 4-hour bar in the middle of
 the day *included the current, unfinished daily candle*. Daily RSI, daily stochastic, daily Bollinger
 position — all computed on a close that was still hours in the future and overlapped the 24-hour label

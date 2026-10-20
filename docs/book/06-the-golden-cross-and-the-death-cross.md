@@ -17,6 +17,8 @@ The question most traders ask is the short one: what does price do in the hours 
 | 7 days | **41.7%** [33.2, 49.8] | 53.8% | 51 / 54% |
 | 30 days | **40.3%** [30.9, 50.2] | 63.8% | 47 / **60%** |
 
+![Figure 3. Probability that price moves in the cross's direction, by horizon, against the same coin's base rate for the half-year (daily SMA 50/200, 77 coins).](figures/f06_cross_by_horizon.png)
+
 At four hours, the market goes the *other* way more often than not after a golden cross: 44% up. The
 difference from the base rate is 5.7 points with a raw p of 0.045 and a Holm-adjusted 0.41 across the ten
 cells; nothing to trade, and the wrong sign for the folklore. The week after a golden cross is down 58% of

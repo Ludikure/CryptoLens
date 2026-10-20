@@ -37,6 +37,8 @@ is Chapter 11's fair-value gap, and had its answer there.)
 | raw arm vs Nison's in-context arm, mean hit rate | 50.3% vs 50.1% |
 | verdicts | 90 inconclusive, 1 not supported, **0 supported** |
 
+![Figure 7. Probability of the pattern's direction across the judged candlestick cells: a distribution centred on a coin flip, none past the 55% bar.](figures/f13_candles_hist.png)
+
 The common patterns are at chance on tens of thousands of events each, on both timeframes, raw and in
 context, by direction and through a stop:
 

@@ -26,6 +26,8 @@ Chicago, and so on), graded identically, matched to the weekend gaps by size.
 ETH is the same shape (+10.4 and +10.5 points at 24 and 72 hours, +7.1 at a week, +3.1 at a month). The
 raw "95%" is not reached at 30 days on either coin; 86% is.
 
+![Figure 5. Share of gaps revisited within each horizon: the CME weekend gap against a weekday move of the same size (BTC and ETH, gaps of at least 0.5%). The folklore's 95% is not reached in a month.](figures/f11_gap_fill.png)
+
 So the folklore has a true half and a useless half. True: the first days of the week revisit the Friday
 close about ten points more often than a weekday move of the same size — a thin weekend move has a
 reverting component in its *path*. Useless: by a week the difference is two points on BTC and seven on

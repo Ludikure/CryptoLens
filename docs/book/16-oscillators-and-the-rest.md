@@ -54,6 +54,8 @@ Every hit rate between 46.5% and 52.7%; Reality Check across the 26 cells p = 0.
 is a cell that loses. The Donchian-55 downside break leaning to *reversal* (46.5%) is the only
 direction lean worth a line, and it is Holm 0.62.
 
+![Figure 9. The leftover indicator entries at 72 hours, with intervals; the shaded band is five points either side of chance.](figures/f16_leftovers.png)
+
 ## Bollinger Bands
 
 The one indicator result with a clear sign, from earlier in the project: fading a touch of the outer band
@@ -87,6 +89,8 @@ alignment with the price path (the circular shift of Chapter 3).
 | 50–60 | 52% (53%) | 48% (49%) |
 | 60–70 | 51% (55%) | 51% (49%) |
 | above 70, "overbought" | **60% (54%)** | 50% (48%) |
+
+![Figure 10. Weekly RSI zones: probability that the next week is up, against the shifted-state null, on both panels. Overbought continues rather than reverses.](figures/f16b_weekly_rsi.png)
 
 Overbought continues; it does not reverse, on either panel or at either horizon. The MACD sign, the
 stochastic RSI cross, Bollinger %B, one- and twelve-week momentum and every pairwise combination sit within

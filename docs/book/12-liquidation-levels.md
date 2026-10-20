@@ -31,6 +31,8 @@ more liquidation dollars per hour in its hot zones than its cold zones — and 2
 different coin. The model knows positions liquidate at one-over-leverage from recent price. It knows
 nothing about this coin. A one-line rule, the prior seven days' high and low, scored 2.75 times and beat it.
 
+![Figure 6. Skill of a forward liquidation heatmap: the coin's own map, another coin's map pasted onto it, and a one-line rule. Liquidation dollars per hour in the predicted buckets relative to the rest.](figures/f12_heatmap_skill.png)
+
 ## Cascades predict big moves: no — they *are* the move
 
 Do liquidation clusters predict a big move either way, regardless of direction? On 25 coins over six

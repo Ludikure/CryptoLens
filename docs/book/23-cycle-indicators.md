@@ -36,6 +36,8 @@ lines of arithmetic on public data, not proprietary insight.
 | **MVRV < 1** | 319 | **3 bear markets** (5 runs) | +36.3% | **+91.7%** | **0.89** | +111% |
 | MVRV > 3 | 203 | 8 runs | +18.6% | +54.4% | 0.46 | +16.4% |
 
+![Figure 15. Bitcoin's price and MVRV from our own computation on the public ledger, shaded where MVRV is below 1.](figures/f23_mvrv.png)
+
 MVRV below 1 has marked the bottom of every cycle in the sample. Three bear markets (the 319 days fall
 into five runs separated by more than a month, but the independent events are three) is a description,
 not a test. It is a holding-scale signal that fires for weeks every three or four years, and

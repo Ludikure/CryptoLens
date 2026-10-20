@@ -16,6 +16,8 @@ seasonality (six observations of "October").
 | the 24 hours from the Deribit expiry hour | 0.93 [0.68, 1.20]; the 24h before 0.83 [0.59, 1.16] | 0.56 [0.44, 0.67] |
 | the 24 hours from the CME expiry hour | 1.00 [0.76, 1.29]; the 24h before 1.00 | 0.57 [0.46, 0.68] |
 
+![Figure 13. Daily range on calendar days relative to ordinary days, BTC and ETH, with 95% intervals. Quieter before expiry and on US holidays, inside the size bar.](figures/f20_calendar.png)
+
 Ether is the same shape (expiry day 0.81, the day before 0.74 [0.56, 0.94]). Expiry day itself and the
 hours after it are ordinary. The day before is about a quarter quieter than other Thursdays on both coins
 with intervals clear of 1 — a pin-like calm — and under the pre-declared bar of a 20% shift with the

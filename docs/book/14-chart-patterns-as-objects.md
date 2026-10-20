@@ -62,6 +62,8 @@ exists for cells that passed on their own, and these did not. They go to the lea
 a forward look on new data, where they may well evaporate. That rule was written into the methodology on
 the day this battery ran.
 
+![Figure 8. Chart patterns as objects: net R per trade minus the momentum-matched control, with 95% intervals. Four of 38 intervals clear zero, which is what 38 cells produce by chance; none clears the correction.](figures/f14_patterns_forest.png)
+
 ## Bulkowski's method, reconsidered
 
 Bulkowski computed, for each of 76 patterns, the average rise after an upward breakout. This chapter's

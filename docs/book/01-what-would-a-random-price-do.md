@@ -37,6 +37,8 @@ arbitrary price the same distance away. Every line the chart drew was then put t
 | rolling 24-hour VWAP | +1.10pp | 12 of 14 |
 | volume point of control | +1.44pp | 14 of 14 |
 
+![Figure 1. Hold rate of each chart line minus a random price at the same distance, with 95% week-cluster intervals. Nothing clears the two-point bar; the most-watched lines sit below zero.](figures/f01_levels_vs_random.png)
+
 The two positives are real and under two points, which is below the bar any of them would need to be
 worth drawing. And the number that explains all of them: price "rejects" — bounces half an ATR before
 closing half an ATR through — **about nine times in ten at any horizontal line**. That is what a volatile

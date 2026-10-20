@@ -18,6 +18,8 @@ pivot — the incumbent the app already drew.
 | sloped line vs a *random* slope through the same pivot | −0.21pp [−0.48, +0.07] | +0.03pp [−0.40, +0.45] |
 | sloped line vs a random line (how the books measure it; a control later retracted, Chapter 1) | **+4.09pp** | **+4.23pp** |
 
+![Figure 4. The trendline trap: a sloped line beats a random line by four points and loses to a flat line through its own pivot, and its fitted slope does no better than a random one.](figures/f09_channel_trap.png)
+
 The last row is the trap in its purest form: measured against nothing, the trendline is a large,
 consistent effect, which is presumably why the technique is universally believed. Against the right
 control it loses, in 19 of 20 periods on two markets. The fitted slope carries no information at all —

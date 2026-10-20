@@ -679,7 +679,14 @@ the file loss, carried the fewest numeric errors; the first-draft chapters carri
   control*. The user's intended title played on Wiley's registered "For Dummies" series (which already has a *Technical
   Analysis For Dummies*) and was dropped as a trademark risk at the user's decision.
 
-Research-layer only; no code change. `MANUSCRIPT.md` rebuilt. Remaining before an edition: a second pass and figures.
+- **Figures:** 18 black-and-white charts (`docs/book/figures/`, `ml-training/book_figures.py`) from the batteries' saved CSVs
+  and notes — the level classes vs random, the leak's decay, cross by horizon, the trendline trap, gap revisits, heatmap
+  skill, candlestick and leftover distributions, the pattern forest plot, trend rules vs buy-and-hold, BTC→alt lags,
+  calendar ratios, FOMC scatter (r −0.39 reproduced), own-series MVRV, the size model's calibration, the 3-ATR tail, big
+  weeks per coin. Budget decision: the $20 self-published route (own figures, Pandoc typesetting, Amazon's ISBN).
+
+Research-layer only; no code change. `MANUSCRIPT.md` rebuilt. Remaining before an edition: a second pass, the PDF/EPUB
+build, a cover.
 
 ### 2026-10-19 — Weekly timeframe: SMA / RSI / MACD states, combinations and a model do not predict the next week or month; a contaminated control caught and replaced. Also: Coin Metrics re-sourced for the book
 

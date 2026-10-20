@@ -21,6 +21,8 @@ week, which keeps weekly volatility and destroys timing.
 | 6 / 12 | +0.003 / −0.003 | | | | | |
 | 24 | −0.031 | [−0.040, −0.022] | −0.030 | −0.032 | −0.018 | 0.003 |
 
+![Figure 12. Correlation between Bitcoin's hourly return and an alt's return at each lag (symmetric log scale); the band is the within-week shuffle. Contemporaneous co-movement, then a slight reversal.](figures/f19_xcorr.png)
+
 Just under half of an alt's hourly variance is Bitcoin's hour (a correlation of 0.68). The next hour is very slightly *anti*-correlated:
 −0.019, interval clear of zero, and no single alt is positive at lag one (the highest is UNI at −0.004). The
 illiquid half, where a lag would most plausibly hide, is no different. The lag-24 value is a daily-cycle

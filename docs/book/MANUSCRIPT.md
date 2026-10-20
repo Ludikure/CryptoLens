@@ -99,6 +99,8 @@ arbitrary price the same distance away. Every line the chart drew was then put t
 | rolling 24-hour VWAP | +1.10pp | 12 of 14 |
 | volume point of control | +1.44pp | 14 of 14 |
 
+![Figure 1. Hold rate of each chart line minus a random price at the same distance, with 95% week-cluster intervals. Nothing clears the two-point bar; the most-watched lines sit below zero.](figures/f01_levels_vs_random.png)
+
 The two positives are real and under two points, which is below the bar any of them would need to be
 worth drawing. And the number that explains all of them: price "rejects" — bounces half an ATR before
 closing half an ATR through — **about nine times in ten at any horizontal line**. That is what a volatile
@@ -338,6 +340,8 @@ at high confidence, held through the 2022 bear market, and passed a leakage audi
 feature-to-label correlation was 0.27, accuracy decayed smoothly as the label was shifted later in time
 (79.6 → 70.3 → 62.7 → 52.6 → 50.8%), and a shuffled-label control returned 50.1%. Three kill tests, all
 clean. The result reached the live system before it was caught.
+
+![Figure 2. The leaked model's accuracy decays smoothly as the label is shifted later, the fingerprint of a real signal reproduced by a leak. The clean model sits at 50% at every shift.](figures/f03_leak_decay.png)
 
 The backtest sliced the daily candles "up to the evaluation time", which at a 4-hour bar in the middle of
 the day *included the current, unfinished daily candle*. Daily RSI, daily stochastic, daily Bollinger
@@ -595,6 +599,8 @@ The question most traders ask is the short one: what does price do in the hours 
 | 7 days | **41.7%** [33.2, 49.8] | 53.8% | 51 / 54% |
 | 30 days | **40.3%** [30.9, 50.2] | 63.8% | 47 / **60%** |
 
+![Figure 3. Probability that price moves in the cross's direction, by horizon, against the same coin's base rate for the half-year (daily SMA 50/200, 77 coins).](figures/f06_cross_by_horizon.png)
+
 At four hours, the market goes the *other* way more often than not after a golden cross: 44% up. The
 difference from the base rate is 5.7 points with a raw p of 0.045 and a Holm-adjusted 0.41 across the ten
 cells; nothing to trade, and the wrong sign for the folklore. The week after a golden cross is down 58% of
@@ -830,6 +836,8 @@ pivot — the incumbent the app already drew.
 | sloped line vs a *random* slope through the same pivot | −0.21pp [−0.48, +0.07] | +0.03pp [−0.40, +0.45] |
 | sloped line vs a random line (how the books measure it; a control later retracted, Chapter 1) | **+4.09pp** | **+4.23pp** |
 
+![Figure 4. The trendline trap: a sloped line beats a random line by four points and loses to a flat line through its own pivot, and its fitted slope does no better than a random one.](figures/f09_channel_trap.png)
+
 The last row is the trap in its purest form: measured against nothing, the trendline is a large,
 consistent effect, which is presumably why the technique is universally believed. Against the right
 control it loses, in 19 of 20 periods on two markets. The fitted slope carries no information at all —
@@ -977,6 +985,8 @@ Chicago, and so on), graded identically, matched to the weekend gaps by size.
 ETH is the same shape (+10.4 and +10.5 points at 24 and 72 hours, +7.1 at a week, +3.1 at a month). The
 raw "95%" is not reached at 30 days on either coin; 86% is.
 
+![Figure 5. Share of gaps revisited within each horizon: the CME weekend gap against a weekday move of the same size (BTC and ETH, gaps of at least 0.5%). The folklore's 95% is not reached in a month.](figures/f11_gap_fill.png)
+
 So the folklore has a true half and a useless half. True: the first days of the week revisit the Friday
 close about ten points more often than a weekday move of the same size — a thin weekend move has a
 reverting component in its *path*. Useless: by a week the difference is two points on BTC and seven on
@@ -1065,6 +1075,8 @@ more liquidation dollars per hour in its hot zones than its cold zones — and 2
 different coin. The model knows positions liquidate at one-over-leverage from recent price. It knows
 nothing about this coin. A one-line rule, the prior seven days' high and low, scored 2.75 times and beat it.
 
+![Figure 6. Skill of a forward liquidation heatmap: the coin's own map, another coin's map pasted onto it, and a one-line rule. Liquidation dollars per hour in the predicted buckets relative to the rest.](figures/f12_heatmap_skill.png)
+
 ## Cascades predict big moves: no — they *are* the move
 
 Do liquidation clusters predict a big move either way, regardless of direction? On 25 coins over six
@@ -1142,6 +1154,8 @@ is Chapter 11's fair-value gap, and had its answer there.)
 | Reality Check across the battery | p = 0.068 |
 | raw arm vs Nison's in-context arm, mean hit rate | 50.3% vs 50.1% |
 | verdicts | 90 inconclusive, 1 not supported, **0 supported** |
+
+![Figure 7. Probability of the pattern's direction across the judged candlestick cells: a distribution centred on a coin flip, none past the 55% bar.](figures/f13_candles_hist.png)
 
 The common patterns are at chance on tens of thousands of events each, on both timeframes, raw and in
 context, by direction and through a stop:
@@ -1255,6 +1269,8 @@ the difference. A cell that carries a battery maximum is, by construction, a sel
 exists for cells that passed on their own, and these did not. They go to the lead list in Chapter 28 for
 a forward look on new data, where they may well evaporate. That rule was written into the methodology on
 the day this battery ran.
+
+![Figure 8. Chart patterns as objects: net R per trade minus the momentum-matched control, with 95% intervals. Four of 38 intervals clear zero, which is what 38 cells produce by chance; none clears the correction.](figures/f14_patterns_forest.png)
 
 ## Bulkowski's method, reconsidered
 
@@ -1395,6 +1411,8 @@ Every hit rate between 46.5% and 52.7%; Reality Check across the 26 cells p = 0.
 is a cell that loses. The Donchian-55 downside break leaning to *reversal* (46.5%) is the only
 direction lean worth a line, and it is Holm 0.62.
 
+![Figure 9. The leftover indicator entries at 72 hours, with intervals; the shaded band is five points either side of chance.](figures/f16_leftovers.png)
+
 ## Bollinger Bands
 
 The one indicator result with a clear sign, from earlier in the project: fading a touch of the outer band
@@ -1428,6 +1446,8 @@ alignment with the price path (the circular shift of Chapter 3).
 | 50–60 | 52% (53%) | 48% (49%) |
 | 60–70 | 51% (55%) | 51% (49%) |
 | above 70, "overbought" | **60% (54%)** | 50% (48%) |
+
+![Figure 10. Weekly RSI zones: probability that the next week is up, against the shifted-state null, on both panels. Overbought continues rather than reverses.](figures/f16b_weekly_rsi.png)
 
 Overbought continues; it does not reverse, on either panel or at either horizon. The MACD sign, the
 stochastic RSI cross, Bollinger %B, one- and twelve-week momentum and every pairwise combination sit within
@@ -1528,6 +1548,8 @@ The golden cross is among the worst named rules on every asset, at or below buy-
 has a *negative* return over six years with a 94% drawdown: on a coin that spends years below its 200-day
 average and rallies through it in weeks, the slow rules buy every top. A long/short version of the best
 rule, gross of funding, is below the long/cash version on every coin before funding is even charged.
+
+![Figure 11. Sharpe ratio of 33 trend-following holding rules on each asset against buy-and-hold, with the Reality Check p-value across the 33. Most rules beat the line on Bitcoin; the best of 33 is not distinguishable from luck.](figures/f17_trend_rules.png)
 
 ## Kaufman's noise gate
 
@@ -1639,6 +1661,8 @@ week, which keeps weekly volatility and destroys timing.
 | 6 / 12 | +0.003 / −0.003 | | | | | |
 | 24 | −0.031 | [−0.040, −0.022] | −0.030 | −0.032 | −0.018 | 0.003 |
 
+![Figure 12. Correlation between Bitcoin's hourly return and an alt's return at each lag (symmetric log scale); the band is the within-week shuffle. Contemporaneous co-movement, then a slight reversal.](figures/f19_xcorr.png)
+
 Just under half of an alt's hourly variance is Bitcoin's hour (a correlation of 0.68). The next hour is very slightly *anti*-correlated:
 −0.019, interval clear of zero, and no single alt is positive at lag one (the highest is UNI at −0.004). The
 illiquid half, where a lag would most plausibly hide, is no different. The lag-24 value is a daily-cycle
@@ -1711,6 +1735,8 @@ seasonality (six observations of "October").
 | **the Thursday before expiry (the "pin")** | **0.73 [0.56, 0.92]** | 0.58 [0.47, 0.69] / 0.42 |
 | the 24 hours from the Deribit expiry hour | 0.93 [0.68, 1.20]; the 24h before 0.83 [0.59, 1.16] | 0.56 [0.44, 0.67] |
 | the 24 hours from the CME expiry hour | 1.00 [0.76, 1.29]; the 24h before 1.00 | 0.57 [0.46, 0.68] |
+
+![Figure 13. Daily range on calendar days relative to ordinary days, BTC and ETH, with 95% intervals. Quieter before expiry and on US holidays, inside the size bar.](figures/f20_calendar.png)
 
 Ether is the same shape (expiry day 0.81, the day before 0.74 [0.56, 0.94]). Expiry day itself and the
 hours after it are ordinary. The day before is about a quarter quieter than other Thursdays on both coins
@@ -1789,6 +1815,8 @@ path.
 | dovish (n 12) | +0.70% / +1.29% |
 | the S&P 500, as a positive control | −0.73 |
 | Ether | −0.52 |
+
+![Figure 14. FOMC policy surprises and Bitcoin's two-hour reaction, 52 scheduled meetings since 2020: hawkish down, dovish up, r −0.39.](figures/f21_fomc.png)
 
 Every prediction the author made about the size of this effect was too timid; direction was expected to
 be inconclusive at 53 events and it was not. This is the one place in the book where a macro variable
@@ -1947,6 +1975,8 @@ lines of arithmetic on public data, not proprietary insight.
 | **MVRV < 1** | 319 | **3 bear markets** (5 runs) | +36.3% | **+91.7%** | **0.89** | +111% |
 | MVRV > 3 | 203 | 8 runs | +18.6% | +54.4% | 0.46 | +16.4% |
 
+![Figure 15. Bitcoin's price and MVRV from our own computation on the public ledger, shaded where MVRV is below 1.](figures/f23_mvrv.png)
+
 MVRV below 1 has marked the bottom of every cycle in the sample. Three bear markets (the 319 days fall
 into five runs separated by more than a month, but the independent events are three) is a description,
 not a test. It is a holding-scale signal that fires for weeks every three or four years, and
@@ -1988,6 +2018,8 @@ chosen separately — from 110 features. Out of sample:
 | 60–70% | 64.1% | 66.5% |
 | **70–85%** | **75.9%** | **73.8%** |
 
+![Figure 16. Calibration of the size model (v14 crypto, out of fold): predicted against realized probability of a 1.5-ATR move within 24 hours.](figures/f24_calibration.png)
+
 The calibration is monotone and held up in live forward grading over its first quarter. This is a real, exploitable regularity.
 
 ## And it says nothing about the side
@@ -2025,6 +2057,8 @@ on 77 coins:
 | probability of at least +30% | about 4% (mean of that tail +60%, maximum +260%) |
 | probability of at least −30% | under 1% (mean of that tail −40%) |
 
+![Figure 17. Returns over the 72 hours after a four-hour close three ATR up: a negative median, a positive mean, and a long right tail.](figures/f07_s3_distribution.png)
+
 The frequencies of big moves are not symmetric — the right tail is six times as common and half again as
 large — and the *average* outcome is under one percent, because most squeezes are followed by a small
 giveback. (The first four rows are the search's own numbers; the tails are from a reproduction of the
@@ -2044,6 +2078,8 @@ return crossed each threshold, 2020 through 2025:
 | ≥ +50% | **none** | none | 1.1 | 1.3 |
 | ≤ −30%, for scale | 0.2 | 0.3 | 0.6 | 0.3 |
 | best week in six years | +27% | +43% | +67% | +113% |
+
+![Figure 18. Calendar weeks per year beyond each return threshold, 2020 through 2025. Bitcoin has had no 30% week.](figures/f27_big_weeks.png)
 
 Bitcoin has not had a 30% week in six years; Solana and XRP have two or three a year and a 50% week about
 once a year, at one and a half to two times Bitcoin's volatility (4-hour ATR 1.8% of price on Bitcoin,
