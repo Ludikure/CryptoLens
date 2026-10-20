@@ -47,24 +47,30 @@ For a trader who holds Bitcoin, Ether, Solana and XRP:
   misleading (the 200-day rule had a negative six-year return on XRP) and where the alt-bleed is worst
   (the universe is up in 43% of 30-day windows).
 
-## What to actually do
+## What the evidence supports
 
-Stated as the measurements support it, not as advice:
+A summary of what the measurements in this book found, in the order of how firmly. It describes results
+on past data; it is not a recommendation to any reader, whose circumstances the book does not know.
 
-1. **Own the asset whose drift you believe in, and stop trying to time it.** Every timing rule in this
-   book is at chance or under its fee, and the one holding rule that beat buy-and-hold's drawdown cost
-   29% of its return.
-2. **If you want yield on coins you hold, the carry is the one measured positive.** Covered, at a venue
-   with cross-margining or a cash cushion, above the capital floor where the operations are worth it.
-3. **If you want to trade, trade a structure that does not need a direction, mechanically, on a venue
-   under 0.2% round trip, on the coins with tails.** The convex trailing trade with pyramiding. Accept a
-   31% win rate and a median trade of −1R. Do not skip signals; the project's own test of an AI judge
-   choosing which signals to take found that neither judge added anything: one matched taking every signal, the other did worse.
-4. **Stand aside through FOMC.** The one macro event with a measured direction effect, over before it can
-   be acted on, at 2.8 times the volatility.
-5. **Do not put your stop where the books say to.** Forced liquidations cluster 20–45 times more densely (about 30 on the median coin)
-   just beyond the previous week's high and low, and the visible levels are touched less than random.
-6. **Treat everything else on the chart as decoration**, which is what the measurement says it is.
+1. **Timing.** Every timing rule tested was at chance or under its fee. Over this period, holding the
+   asset outperformed every timing rule tested, and the one holding rule that reduced buy-and-hold's
+   drawdown gave up 29% of its return to do it.
+2. **Carry.** The covered cash-and-carry was the one strategy measured positive after costs that does not
+   depend on direction. It required cross-margining or a cash cushion, and above a certain account size
+   for the operations to be worthwhile.
+3. **Structures without direction.** The convex trailing structure with pyramiding was positive in the
+   backtests only on venues under about 0.2% round trip and on coins with fat tails, with a win rate near
+   31% and a median trade of −1R. In the project's own test, an AI judge choosing which signals to take
+   added nothing: one judge matched taking every signal, the other did worse.
+4. **FOMC.** The one macro event with a measured direction effect; the effect was largely over within
+   hours and came with 2.8 times the usual volatility.
+5. **Stops.** Forced liquidations clustered 20–45 times more densely (about 30 on the median coin) just
+   beyond the previous week's high and low, and the most visible levels were touched less often than
+   random prices the same distance away.
+6. **Everything else on the chart** measured as decoration: no rule tested here predicted direction.
+
+*The results summarized above are hypothetical or simulated; see the notice at the front of the book and
+the limitations stated in each chapter.*
 
 ## The cheapest thing in this project
 

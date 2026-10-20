@@ -2,7 +2,7 @@
 
 The 50-day average crossing above the 200-day is the most-reported technical event in financial media.
 It had never been tested in this project as an *event* — the regime it defines had (Chapter 5), and a
-price-versus-EMA count had — so it was run on 77 coins, 2020 through 2025, with the last six months held
+price-versus-EMA count had — so it was run on 77 coins, 2020 through 2025, with the last six to seven months (from 29 December 2025) held
 back. 360 golden crosses and 396 death crosses on development, in 119 and 123 independent weeks.
 
 ## The first bars lean against the cross

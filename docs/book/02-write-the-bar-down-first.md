@@ -70,7 +70,7 @@ way.
 
 ## The frozen holdout, opened once
 
-The most recent six months of data were set aside before any test was designed and are opened only for a
+The most recent six to seven months of data (from 29 December 2025) were set aside before any test was designed and are opened only for a
 result that passed on the development period, once, to report a single number. A result that fails on
 development never touches the holdout. In the hundreds of cells reported in this book, the holdout was
 opened for a handful: three intraday-geometry cells carried from development, all of which failed it; and

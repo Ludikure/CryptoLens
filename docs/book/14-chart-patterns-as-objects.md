@@ -66,8 +66,10 @@ the day this battery ran.
 
 ## Bulkowski's method, reconsidered
 
-Bulkowski computed, for each of 76 patterns, the average rise after an upward breakout. This chapter's
-numbers say what that statistic is: the average rise after a strong bar. The matched-bar control — an
+Bulkowski computed, for each of 76 patterns, the average rise after an upward breakout, on US stocks. On
+this book's crypto sample, with mechanically detected patterns, that statistic behaves like the average
+rise after a strong bar. Whether the same holds on his equity data is a question for that data; this book
+does not test it. The matched-bar control — an
 equally displaced bar from the same coin in the same half-year, the take-all mean of its momentum cell — removes the
 pattern's apparent edge in every case but four: the five-bar up streak, the downside rectangle break, and
 two daily cells on a few dozen events each (a broadening top shorted, +0.32R [+0.01, +0.58]; a triangle

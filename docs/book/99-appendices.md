@@ -2,7 +2,7 @@
 
 ## A. Data, code and the reproducibility record
 
-**Data.** Binance spot and USDⓈ-M perpetual klines (hourly for 24 symbols, 4-hour with 110 engineered
+**Data.** Binance spot and USD-margined perpetual klines (hourly for 24 symbols, 4-hour with 110 engineered
 features for 77 crypto symbols and 159 US stocks), 2020-01 → 2026-06/07; Binance Vision daily archives
 (aggregated trades, open interest, funding); Bybit and OKX spot trades (five-minute aggregates);
 Coinbase Exchange hourly BTC-USD (2020 → 2026); Upbit KRW-BTC and KRW-USDT hourly; Bitstamp and Coinbase Exchange daily BTC, ETH and XRP (2011 →, for the weekly panel and for valuing
@@ -10,8 +10,8 @@ realized cap); the Bitcoin hash rate from block headers (mempool.space's chain-d
 computed from Google's public copy of the Bitcoin ledger (`bigquery-public-data.crypto_bitcoin`), both ours (Chapter 23);
 Coin Metrics community daily exchange-flow estimates (used for analysis only, none reproduced; Chapter 22); the SF Fed's Monetary
 Policy Event-Study Database (FOMC surprises); the project's own forced-liquidation feed (ten symbols,
-from 2026-08-23) and paper-trading log. Development ends 2025-12-29; the holdout is 2025-12-29 →
-2026-07-31 and was opened once (Chapter 7).
+from 2026-08-23) and paper-trading log. Development ends 2025-12-29; the holdout runs from 2025-12-29 to the end of each
+data set (six to seven months, through 2026-06 or 2026-07) and was opened only for cells that passed development.
 
 **Method.** Every test is a Python script in `ml-training/` reading those files, with a research note in
 `docs/research/` committed *before* the script ran. Shared machinery: `_payoff.py` (the trade simulator —
@@ -120,7 +120,7 @@ every verdict the book reports:
   of cells, the next by one fewer, and so on.
 - **White's Reality Check** — a correction for picking the best rule from a universe: resample the data,
   recompute every rule, and ask how often the best of the resampled universe beats the real best.
-- **Holdout** — the last six months of data, set aside before any test was designed and opened once, for a
+- **Holdout** — the last six to seven months of data (from 29 December 2025), set aside before any test was designed and opened once, for a
   result that already passed on the earlier data.
 - **Supported / not supported / inconclusive** — the three verdicts, against bars written down before the
   test ran. *Inconclusive* means the data could not tell at this sample size; it never means "maybe".

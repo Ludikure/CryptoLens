@@ -52,8 +52,10 @@ context, by direction and through a stop:
 | doji after a down leg / up leg | 4,891 / 4,708 | 48.5% / 51.1% | −0.5 / +1.2pp | −0.01 / 0.00R |
 | harami, bullish / bearish | 1,857 / 1,856 | 52.5% / 51.8% | +3.6 / +2.3pp | +0.05 / −0.02R |
 
-Nison's context rule — the thing his Part II is entirely about — changes nothing. Patterns after a leg of
-two ATR in the required direction are right 50.1% of the time; patterns anywhere, 50.3%.
+Nison's context rule is central to his method. In this crypto sample, a mechanical version of it — a
+prior leg of two ATR in the required direction — did not improve the hit rate: patterns with that context
+were right 50.1% of the time, patterns anywhere 50.3%. A discretionary reader applying context by eye was
+not tested and could do differently.
 
 ## The two cells that stand out, and what the battery says about them
 

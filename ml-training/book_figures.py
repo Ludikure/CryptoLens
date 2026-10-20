@@ -62,7 +62,7 @@ def f03():
 
 # ---------------------------------------------------------------- F06 golden / death cross by horizon (ma_cross_cells.csv)
 def f06():
-    c = pd.read_csv(f'{FD}/ma_cross_cells.csv'); c = c[c.set.str.lower().str.contains('sma')]
+    c = pd.read_csv(f'{FD}/ma_cross_cells.csv'); c = c[(c['set'] == 'dev') & (c['mode'] == 'sma')]
     order = ['4h', '24h', '72h', '7d', '30d']
     fig, axes = plt.subplots(1, 2, figsize=(4.8, 2.6), sharey=True)
     for ax, side in zip(axes, sorted(c.side.unique())):
@@ -70,7 +70,7 @@ def f06():
         x = np.arange(len(d)); errbar(ax, x, d.p_correct * 100, d.p_lo * 100, d.p_hi * 100)
         ax.plot(x, d.base * 100, 's', color=G['g'], ms=3.5, label='base rate, same coin-half-year')
         ax.axhline(50, color=G['l'], lw=0.6); ax.set_xticks(x); ax.set_xticklabels(d.horizon); ax.set_title(f'{side} cross', fontsize=8)
-    axes[0].set_ylabel('P(the cross\'s direction), %'); axes[1].legend(loc='lower right', fontsize=6.5)
+    axes[0].set_ylabel('P(the cross\'s direction), %'); axes[0].legend(loc='upper left', fontsize=6.5)
     save(fig, 'f06_cross_by_horizon')
 
 

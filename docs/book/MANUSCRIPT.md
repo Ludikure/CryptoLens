@@ -12,7 +12,14 @@
 hold any asset, or to use any trading strategy. The author is not a licensed financial adviser. Trading
 cryptocurrencies and their derivatives can lose more than the money committed.
 
-**Hypothetical results.** Most results in this book are backtests and simulated (paper) trades.
+**Hypothetical results.** HYPOTHETICAL OR SIMULATED PERFORMANCE RESULTS HAVE CERTAIN LIMITATIONS. UNLIKE
+AN ACTUAL PERFORMANCE RECORD, SIMULATED RESULTS DO NOT REPRESENT ACTUAL TRADING. ALSO, SINCE THE TRADES
+HAVE NOT BEEN EXECUTED, THE RESULTS MAY HAVE UNDER- OR OVER-COMPENSATED FOR THE IMPACT, IF ANY, OF CERTAIN
+MARKET FACTORS, SUCH AS LACK OF LIQUIDITY. SIMULATED TRADING PROGRAMS IN GENERAL ARE ALSO SUBJECT TO THE
+FACT THAT THEY ARE DESIGNED WITH THE BENEFIT OF HINDSIGHT. NO REPRESENTATION IS BEING MADE THAT ANY ACCOUNT
+WILL OR IS LIKELY TO ACHIEVE PROFIT OR LOSSES SIMILAR TO THOSE SHOWN.
+
+Most results in this book are backtests and simulated (paper) trades.
 Hypothetical results have inherent limitations: they are computed with hindsight, they do not reflect the
 financial risk or the psychology of actual trading, and they depend on assumptions about fees, fills and
 slippage that real markets may not honour. No representation is made that any account will or is likely to
@@ -59,7 +66,7 @@ the method this book uses. It is a measurement, and measurements have edges.
 
 - **Market:** cryptocurrency spot and perpetual futures, mainly Binance prices, 24 to 77 coins depending on
   the test, Bitcoin through the mid-cap alts of 2020.
-- **Period:** January 2020 through June 2026 for most tests, with the last six months held back and opened
+- **Period:** January 2020 through June 2026 for most tests, with the last six to seven months (from 29 December 2025) held back and opened
   once. Six years is one bull market, two bear markets and a lot of chop. It is not a century.
 - **Survivors only:** the coins in the dataset are the ones that were still trading in 2026. A coin that
   went to zero is not in the sample. This flatters every long-biased result and the book says so where it
@@ -83,9 +90,10 @@ and a 20-cent alt can be compared. The glossary has the rest.
 
 ### The record
 
-Each chapter's numbers trace to a research note and a script in a public repository, and each test's
-design was committed to a version-control log before the test ran. The hashes are in Appendix A. A reader
-who distrusts a number can re-run it. That is the only credential the book claims.
+Each chapter's numbers trace to a research note and a script, and each test's design was committed to a
+version-control log before the test ran; Appendix A lists them with their commit hashes. The research
+notes and code are available from the author on request (the market data itself cannot be redistributed),
+so a reader who distrusts a number can ask how it was made and re-run it on data they obtain themselves. That is the only credential the book claims.
 
 
 # Chapter 1 — What would a random price do?
@@ -261,7 +269,7 @@ way.
 
 ## The frozen holdout, opened once
 
-The most recent six months of data were set aside before any test was designed and are opened only for a
+The most recent six to seven months of data (from 29 December 2025) were set aside before any test was designed and are opened only for a
 result that passed on the development period, once, to report a single number. A result that fails on
 development never touches the holdout. In the hundreds of cells reported in this book, the holdout was
 opened for a handful: three intraday-geometry cells carried from development, all of which failed it; and
@@ -622,7 +630,7 @@ nothing about *tomorrow*.
 
 The 50-day average crossing above the 200-day is the most-reported technical event in financial media.
 It had never been tested in this project as an *event* — the regime it defines had (Chapter 5), and a
-price-versus-EMA count had — so it was run on 77 coins, 2020 through 2025, with the last six months held
+price-versus-EMA count had — so it was run on 77 coins, 2020 through 2025, with the last six to seven months (from 29 December 2025) held
 back. 360 golden crosses and 396 death crosses on development, in 119 and 123 independent weeks.
 
 ## The first bars lean against the cross
@@ -1222,8 +1230,10 @@ context, by direction and through a stop:
 | doji after a down leg / up leg | 4,891 / 4,708 | 48.5% / 51.1% | −0.5 / +1.2pp | −0.01 / 0.00R |
 | harami, bullish / bearish | 1,857 / 1,856 | 52.5% / 51.8% | +3.6 / +2.3pp | +0.05 / −0.02R |
 
-Nison's context rule — the thing his Part II is entirely about — changes nothing. Patterns after a leg of
-two ATR in the required direction are right 50.1% of the time; patterns anywhere, 50.3%.
+Nison's context rule is central to his method. In this crypto sample, a mechanical version of it — a
+prior leg of two ATR in the required direction — did not improve the hit rate: patterns with that context
+were right 50.1% of the time, patterns anywhere 50.3%. A discretionary reader applying context by eye was
+not tested and could do differently.
 
 ## The two cells that stand out, and what the battery says about them
 
@@ -1328,8 +1338,10 @@ the day this battery ran.
 
 ## Bulkowski's method, reconsidered
 
-Bulkowski computed, for each of 76 patterns, the average rise after an upward breakout. This chapter's
-numbers say what that statistic is: the average rise after a strong bar. The matched-bar control — an
+Bulkowski computed, for each of 76 patterns, the average rise after an upward breakout, on US stocks. On
+this book's crypto sample, with mechanically detected patterns, that statistic behaves like the average
+rise after a strong bar. Whether the same holds on his equity data is a question for that data; this book
+does not test it. The matched-bar control — an
 equally displaced bar from the same coin in the same half-year, the take-all mean of its momentum cell — removes the
 pattern's apparent edge in every case but four: the five-bar up streak, the downside rectangle break, and
 two daily cells on a few dozen events each (a broadening top shorted, +0.32R [+0.01, +0.58]; a triangle
@@ -2383,24 +2395,30 @@ For a trader who holds Bitcoin, Ether, Solana and XRP:
   misleading (the 200-day rule had a negative six-year return on XRP) and where the alt-bleed is worst
   (the universe is up in 43% of 30-day windows).
 
-## What to actually do
+## What the evidence supports
 
-Stated as the measurements support it, not as advice:
+A summary of what the measurements in this book found, in the order of how firmly. It describes results
+on past data; it is not a recommendation to any reader, whose circumstances the book does not know.
 
-1. **Own the asset whose drift you believe in, and stop trying to time it.** Every timing rule in this
-   book is at chance or under its fee, and the one holding rule that beat buy-and-hold's drawdown cost
-   29% of its return.
-2. **If you want yield on coins you hold, the carry is the one measured positive.** Covered, at a venue
-   with cross-margining or a cash cushion, above the capital floor where the operations are worth it.
-3. **If you want to trade, trade a structure that does not need a direction, mechanically, on a venue
-   under 0.2% round trip, on the coins with tails.** The convex trailing trade with pyramiding. Accept a
-   31% win rate and a median trade of −1R. Do not skip signals; the project's own test of an AI judge
-   choosing which signals to take found that neither judge added anything: one matched taking every signal, the other did worse.
-4. **Stand aside through FOMC.** The one macro event with a measured direction effect, over before it can
-   be acted on, at 2.8 times the volatility.
-5. **Do not put your stop where the books say to.** Forced liquidations cluster 20–45 times more densely (about 30 on the median coin)
-   just beyond the previous week's high and low, and the visible levels are touched less than random.
-6. **Treat everything else on the chart as decoration**, which is what the measurement says it is.
+1. **Timing.** Every timing rule tested was at chance or under its fee. Over this period, holding the
+   asset outperformed every timing rule tested, and the one holding rule that reduced buy-and-hold's
+   drawdown gave up 29% of its return to do it.
+2. **Carry.** The covered cash-and-carry was the one strategy measured positive after costs that does not
+   depend on direction. It required cross-margining or a cash cushion, and above a certain account size
+   for the operations to be worthwhile.
+3. **Structures without direction.** The convex trailing structure with pyramiding was positive in the
+   backtests only on venues under about 0.2% round trip and on coins with fat tails, with a win rate near
+   31% and a median trade of −1R. In the project's own test, an AI judge choosing which signals to take
+   added nothing: one judge matched taking every signal, the other did worse.
+4. **FOMC.** The one macro event with a measured direction effect; the effect was largely over within
+   hours and came with 2.8 times the usual volatility.
+5. **Stops.** Forced liquidations clustered 20–45 times more densely (about 30 on the median coin) just
+   beyond the previous week's high and low, and the most visible levels were touched less often than
+   random prices the same distance away.
+6. **Everything else on the chart** measured as decoration: no rule tested here predicted direction.
+
+*The results summarized above are hypothetical or simulated; see the notice at the front of the book and
+the limitations stated in each chapter.*
 
 ## The cheapest thing in this project
 
@@ -2462,7 +2480,7 @@ log, not another backtest.
 
 ## A. Data, code and the reproducibility record
 
-**Data.** Binance spot and USDⓈ-M perpetual klines (hourly for 24 symbols, 4-hour with 110 engineered
+**Data.** Binance spot and USD-margined perpetual klines (hourly for 24 symbols, 4-hour with 110 engineered
 features for 77 crypto symbols and 159 US stocks), 2020-01 → 2026-06/07; Binance Vision daily archives
 (aggregated trades, open interest, funding); Bybit and OKX spot trades (five-minute aggregates);
 Coinbase Exchange hourly BTC-USD (2020 → 2026); Upbit KRW-BTC and KRW-USDT hourly; Bitstamp and Coinbase Exchange daily BTC, ETH and XRP (2011 →, for the weekly panel and for valuing
@@ -2470,8 +2488,8 @@ realized cap); the Bitcoin hash rate from block headers (mempool.space's chain-d
 computed from Google's public copy of the Bitcoin ledger (`bigquery-public-data.crypto_bitcoin`), both ours (Chapter 23);
 Coin Metrics community daily exchange-flow estimates (used for analysis only, none reproduced; Chapter 22); the SF Fed's Monetary
 Policy Event-Study Database (FOMC surprises); the project's own forced-liquidation feed (ten symbols,
-from 2026-08-23) and paper-trading log. Development ends 2025-12-29; the holdout is 2025-12-29 →
-2026-07-31 and was opened once (Chapter 7).
+from 2026-08-23) and paper-trading log. Development ends 2025-12-29; the holdout runs from 2025-12-29 to the end of each
+data set (six to seven months, through 2026-06 or 2026-07) and was opened only for cells that passed development.
 
 **Method.** Every test is a Python script in `ml-training/` reading those files, with a research note in
 `docs/research/` committed *before* the script ran. Shared machinery: `_payoff.py` (the trade simulator —
@@ -2580,7 +2598,7 @@ every verdict the book reports:
   of cells, the next by one fewer, and so on.
 - **White's Reality Check** — a correction for picking the best rule from a universe: resample the data,
   recompute every rule, and ask how often the best of the resampled universe beats the real best.
-- **Holdout** — the last six months of data, set aside before any test was designed and opened once, for a
+- **Holdout** — the last six to seven months of data (from 29 December 2025), set aside before any test was designed and opened once, for a
   result that already passed on the earlier data.
 - **Supported / not supported / inconclusive** — the three verdicts, against bars written down before the
   test ran. *Inconclusive* means the data could not tell at this sample size; it never means "maybe".

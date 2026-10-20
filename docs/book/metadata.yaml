@@ -3,6 +3,10 @@ subtitle: "Six hundred thousand candles, fifty myths, zero that survived a contr
 author: "Bojan Mihovilovic"
 date: "2026"
 lang: en-US
+mainfont: "STIX Two Text"
+mathfont: "STIX Two Math"
+monofont: "Menlo"
+monofontoptions: [Scale=0.85]
 documentclass: book
 classoption: [11pt, openany]
 geometry: [paperwidth=6in, paperheight=9in, inner=0.8in, outer=0.6in, top=0.75in, bottom=0.8in]
@@ -11,6 +15,11 @@ toc-title: Contents
 colorlinks: false
 links-as-notes: true
 header-includes:
+  - \usepackage{newunicodechar}
+  - \newunicodechar{→}{\ensuremath{\rightarrow}}
+  - \newunicodechar{≥}{\ensuremath{\geq}}
+  - \newunicodechar{≤}{\ensuremath{\leq}}
+  - \newunicodechar{≈}{\ensuremath{\approx}}
   - \usepackage{longtable,booktabs}
   - \setlength{\LTcapwidth}{\linewidth}
   - \renewcommand{\arraystretch}{1.15}

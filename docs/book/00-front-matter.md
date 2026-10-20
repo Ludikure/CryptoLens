@@ -12,7 +12,14 @@
 hold any asset, or to use any trading strategy. The author is not a licensed financial adviser. Trading
 cryptocurrencies and their derivatives can lose more than the money committed.
 
-**Hypothetical results.** Most results in this book are backtests and simulated (paper) trades.
+**Hypothetical results.** HYPOTHETICAL OR SIMULATED PERFORMANCE RESULTS HAVE CERTAIN LIMITATIONS. UNLIKE
+AN ACTUAL PERFORMANCE RECORD, SIMULATED RESULTS DO NOT REPRESENT ACTUAL TRADING. ALSO, SINCE THE TRADES
+HAVE NOT BEEN EXECUTED, THE RESULTS MAY HAVE UNDER- OR OVER-COMPENSATED FOR THE IMPACT, IF ANY, OF CERTAIN
+MARKET FACTORS, SUCH AS LACK OF LIQUIDITY. SIMULATED TRADING PROGRAMS IN GENERAL ARE ALSO SUBJECT TO THE
+FACT THAT THEY ARE DESIGNED WITH THE BENEFIT OF HINDSIGHT. NO REPRESENTATION IS BEING MADE THAT ANY ACCOUNT
+WILL OR IS LIKELY TO ACHIEVE PROFIT OR LOSSES SIMILAR TO THOSE SHOWN.
+
+Most results in this book are backtests and simulated (paper) trades.
 Hypothetical results have inherent limitations: they are computed with hindsight, they do not reflect the
 financial risk or the psychology of actual trading, and they depend on assumptions about fees, fills and
 slippage that real markets may not honour. No representation is made that any account will or is likely to
@@ -59,7 +66,7 @@ the method this book uses. It is a measurement, and measurements have edges.
 
 - **Market:** cryptocurrency spot and perpetual futures, mainly Binance prices, 24 to 77 coins depending on
   the test, Bitcoin through the mid-cap alts of 2020.
-- **Period:** January 2020 through June 2026 for most tests, with the last six months held back and opened
+- **Period:** January 2020 through June 2026 for most tests, with the last six to seven months (from 29 December 2025) held back and opened
   once. Six years is one bull market, two bear markets and a lot of chop. It is not a century.
 - **Survivors only:** the coins in the dataset are the ones that were still trading in 2026. A coin that
   went to zero is not in the sample. This flatters every long-biased result and the book says so where it
@@ -83,6 +90,7 @@ and a 20-cent alt can be compared. The glossary has the rest.
 
 ### The record
 
-Each chapter's numbers trace to a research note and a script in a public repository, and each test's
-design was committed to a version-control log before the test ran. The hashes are in Appendix A. A reader
-who distrusts a number can re-run it. That is the only credential the book claims.
+Each chapter's numbers trace to a research note and a script, and each test's design was committed to a
+version-control log before the test ran; Appendix A lists them with their commit hashes. The research
+notes and code are available from the author on request (the market data itself cannot be redistributed),
+so a reader who distrusts a number can ask how it was made and re-run it on data they obtain themselves. That is the only credential the book claims.
