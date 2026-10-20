@@ -76,11 +76,12 @@ every verdict the book reports:
 ## C. Reading the eight books: a verdict each
 
 - **Murphy, *Technical Analysis of the Financial Markets* (1999).** The encyclopedia of the chart canon.
-  Every chapter maps to a tested result here and none of its signal chapters survives; its risk chapter is
+  Every chapter maps to a tested result here and none of its signal rules survives on crypto; its risk chapter is
   fine; its open-interest rule 1 is contradicted on perpetuals. Read it to know what everyone else is
   looking at.
-- **Bulkowski, *Encyclopedia of Chart Patterns* (3rd ed., 2021).** The most statistical book in the field
-  and it has no control group; its "average rise after a pattern" is the average rise after a strong bar.
+- **Bulkowski, *Encyclopedia of Chart Patterns* (3rd ed., 2021).** The most statistical book in the field.
+  Its statistics have no control group, and on crypto its "average rise after a pattern" measures as the
+  average rise after a strong bar.
   Chapter 14.
 - **Nison, *Japanese Candlestick Charting Techniques* (2nd ed., 2001).** Twenty-two patterns at 50.06% on
   111,314 events; his context rule adds nothing; a third of his patterns need gaps a 24-hour market does
@@ -94,9 +95,9 @@ every verdict the book reports:
 - **Aronson, *Evidence-Based Technical Analysis* (2007).** The methodology the field ignored: objective
   rules, controls, data-mining bias, White's Reality Check, 6,402 rules on the S&P with zero survivors. The
   book this one is a crypto appendix to.
-- **Douglas, *Trading in the Zone* (2000).** No rules to test. One true prescription at length — run the
-  edge mechanically and stop judging trades — and a sample size (twenty trades) an order of magnitude too
-  small.
+- **Douglas, *Trading in the Zone* (2000).** No rules to test. Its central prescription — run the edge
+  mechanically and stop judging trades — is consistent with this book's results; its suggested twenty-trade
+  sample is, by this book's arithmetic, too small to tell an edge from luck.
 - **López de Prado, *Advances in Financial Machine Learning* (2018).** Not technical analysis; the method
   of the volatility model. Triple-barrier labels, meta-labeling and purged cross-validation are already
   his; two concrete notes for the next retrain.

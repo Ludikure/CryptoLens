@@ -3,8 +3,8 @@
 Head and shoulders, double tops, triangles, rectangles, broadening formations. Schabacker named them in
 1930, Edwards and Magee codified them in 1948, and Thomas Bulkowski's *Encyclopedia of Chart Patterns* —
 76 of them in the third edition, each with failure rates, average moves and "busted pattern" statistics on
-twenty-eight years of US stocks (1991–2019) — is the most statistical book in the canon. It has no control group. Not one
-of its thousands of numbers asks how a same-size breakout from no pattern behaves.
+twenty-eight years of US stocks (1991–2019) — is the most statistical book in the canon. What its statistics do not include is a control group: a comparison with how a same-size breakout
+from no pattern behaves. That comparison is what this chapter adds.
 
 Testing patterns requires detecting them objectively. The method here is Lo, Mamaysky and Wang's (2000):
 smooth the closes with a kernel regression over a rolling 35-bar window, find the local extrema of the

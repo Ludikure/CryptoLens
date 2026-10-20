@@ -4,8 +4,8 @@ Crypto added one genuinely new object to the canon: the liquidation heatmap. Per
 traded on leverage, leveraged positions are force-closed at known distances from their entry, and
 services sell maps of where those forced closes would cluster. The claims are that price is *drawn* to
 the clusters (they are magnets), that the maps predict where cascades will happen, and that a cascade,
-once started, continues. This project had something the map vendors do not: a feed of the actual forced
-liquidations on ten coins, so the maps could be graded against reality.
+once started, continues. This project had a feed of the actual forced liquidations on ten coins, so a map built the
+same way could be graded against what really happened.
 
 ## Magnets: inconclusive, and nothing to trade
 

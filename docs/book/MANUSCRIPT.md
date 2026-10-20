@@ -224,8 +224,8 @@ one on the page. A reader of a pre-registered test knows exactly one thing was t
 Test twenty rules at the 5% level and one will pass by chance. Test 7,846 and the best will look
 spectacular. Sullivan, Timmermann and White showed in 1999 that the entire body of moving-average and
 breakout results on the Dow was consistent with that: pick the best rule from a large universe and it
-always looks good, in-sample. Nobody in the trading-book trade adopted the correction, and the books
-kept publishing the best rule.
+always looks good, in-sample. The correction is still rarely applied in the trading literature, which
+goes on reporting the best rule.
 
 This book uses two corrections, at two levels:
 
@@ -1009,8 +1009,8 @@ two points that would make a limit order at it break even.
 
 Three generations have said it. Schabacker named the gap types in 1930; Nison wrote that
 "windows become support and resistance"; the ICT school's fair-value gap is the same claim with a
-three-candle definition; and crypto traders repeat that "95% of CME gaps fill" without anyone having
-sourced the study, because there is none. Both crypto forms were tested with the same question: does
+three-candle definition; and crypto traders repeat that "95% of CME gaps fill", a figure for which this
+book could find no published source. Both crypto forms were tested with the same question: does
 price return to the gap more often than it returns to a level of the same size that nobody is watching?
 
 ## The CME weekend gap
@@ -1098,8 +1098,8 @@ Crypto added one genuinely new object to the canon: the liquidation heatmap. Per
 traded on leverage, leveraged positions are force-closed at known distances from their entry, and
 services sell maps of where those forced closes would cluster. The claims are that price is *drawn* to
 the clusters (they are magnets), that the maps predict where cascades will happen, and that a cascade,
-once started, continues. This project had something the map vendors do not: a feed of the actual forced
-liquidations on ten coins, so the maps could be graded against reality.
+once started, continues. This project had a feed of the actual forced liquidations on ten coins, so a map built the
+same way could be graded against what really happened.
 
 ## Magnets: inconclusive, and nothing to trade
 
@@ -1265,8 +1265,8 @@ all they are.
 Head and shoulders, double tops, triangles, rectangles, broadening formations. Schabacker named them in
 1930, Edwards and Magee codified them in 1948, and Thomas Bulkowski's *Encyclopedia of Chart Patterns* —
 76 of them in the third edition, each with failure rates, average moves and "busted pattern" statistics on
-twenty-eight years of US stocks (1991–2019) — is the most statistical book in the canon. It has no control group. Not one
-of its thousands of numbers asks how a same-size breakout from no pattern behaves.
+twenty-eight years of US stocks (1991–2019) — is the most statistical book in the canon. What its statistics do not include is a control group: a comparison with how a same-size breakout
+from no pattern behaves. That comparison is what this chapter adds.
 
 Testing patterns requires detecting them objectively. The method here is Lo, Mamaysky and Wang's (2000):
 smooth the closes with a kernel regression over a rolling 35-bar window, find the local extrema of the
@@ -1341,7 +1341,8 @@ and none clears Holm. The patterns are real as shapes. Their breakouts behave li
 
 Three modern pattern claims, tested alongside the classics in the same battery. They matter because each
 has a champion who, unusually for the field, tested his own work: Adam Grimes against a random-entry
-baseline, Thomas Bulkowski with thirty years of statistics, Linda Raschke with a career.
+baseline, Thomas Bulkowski with decades of pattern statistics, Linda Raschke with a long professional
+trading record.
 
 ## Grimes' pullback template
 
@@ -1374,12 +1375,12 @@ long and 7,187 short events on 4H: 49.6% and 50.4% right, +0.02R and +0.03R over
 
 ## Bulkowski's flag
 
-The high-and-tight flag is Bulkowski's best-ranked pattern: a rise of 90% or more in under two months,
+The high-and-tight flag is among the patterns Bulkowski rates most highly: a rise of 90% or more in under two months,
 then a short consolidation, then a breakout above it. On 4H crypto (threshold 25% over 40 bars, a 3–15
 bar consolidation with range under a quarter of the pole): 105 events, 51.4% right, **−0.14R** [−0.39,
-+0.12] against the matched bar. On daily bars with the 90% threshold there were eight. Negative where the
-encyclopedia says it is the best, which is what a top-ranked pattern with no control looks like out of
-sample.
++0.12] against the matched bar. On daily bars with the 90% threshold there were eight. Negative on this market, where the
+encyclopedia's stock statistics rank it near the top; a ranking without a control group need not carry
+over to a different market.
 
 ## Streaks
 
@@ -1407,7 +1408,7 @@ direction.
 ## What this chapter adds to the pattern verdict
 
 The modern, tested, baseline-corrected practitioners fare no better than the classics on this market:
-Grimes' template at zero, Raschke's Anti at zero, Bulkowski's best pattern negative. The two things with
+Grimes' template at zero, Raschke's Anti at zero, Bulkowski's highly rated flag negative. The two things with
 life in them — a resting bid inside a strong bar, and the continuation of a long streak of strong bars —
 are both momentum-of-the-bar phenomena with no chart shape required, and both are too rare to be
 established on six years.
@@ -2535,11 +2536,12 @@ every verdict the book reports:
 ## C. Reading the eight books: a verdict each
 
 - **Murphy, *Technical Analysis of the Financial Markets* (1999).** The encyclopedia of the chart canon.
-  Every chapter maps to a tested result here and none of its signal chapters survives; its risk chapter is
+  Every chapter maps to a tested result here and none of its signal rules survives on crypto; its risk chapter is
   fine; its open-interest rule 1 is contradicted on perpetuals. Read it to know what everyone else is
   looking at.
-- **Bulkowski, *Encyclopedia of Chart Patterns* (3rd ed., 2021).** The most statistical book in the field
-  and it has no control group; its "average rise after a pattern" is the average rise after a strong bar.
+- **Bulkowski, *Encyclopedia of Chart Patterns* (3rd ed., 2021).** The most statistical book in the field.
+  Its statistics have no control group, and on crypto its "average rise after a pattern" measures as the
+  average rise after a strong bar.
   Chapter 14.
 - **Nison, *Japanese Candlestick Charting Techniques* (2nd ed., 2001).** Twenty-two patterns at 50.06% on
   111,314 events; his context rule adds nothing; a third of his patterns need gaps a 24-hour market does
@@ -2553,9 +2555,9 @@ every verdict the book reports:
 - **Aronson, *Evidence-Based Technical Analysis* (2007).** The methodology the field ignored: objective
   rules, controls, data-mining bias, White's Reality Check, 6,402 rules on the S&P with zero survivors. The
   book this one is a crypto appendix to.
-- **Douglas, *Trading in the Zone* (2000).** No rules to test. One true prescription at length — run the
-  edge mechanically and stop judging trades — and a sample size (twenty trades) an order of magnitude too
-  small.
+- **Douglas, *Trading in the Zone* (2000).** No rules to test. Its central prescription — run the edge
+  mechanically and stop judging trades — is consistent with this book's results; its suggested twenty-trade
+  sample is, by this book's arithmetic, too small to tell an edge from luck.
 - **López de Prado, *Advances in Financial Machine Learning* (2018).** Not technical analysis; the method
   of the volatility model. Triple-barrier labels, meta-labeling and purged cross-validation are already
   his; two concrete notes for the next retrain.

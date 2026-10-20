@@ -2,7 +2,8 @@
 
 Three modern pattern claims, tested alongside the classics in the same battery. They matter because each
 has a champion who, unusually for the field, tested his own work: Adam Grimes against a random-entry
-baseline, Thomas Bulkowski with thirty years of statistics, Linda Raschke with a career.
+baseline, Thomas Bulkowski with decades of pattern statistics, Linda Raschke with a long professional
+trading record.
 
 ## Grimes' pullback template
 
@@ -35,12 +36,12 @@ long and 7,187 short events on 4H: 49.6% and 50.4% right, +0.02R and +0.03R over
 
 ## Bulkowski's flag
 
-The high-and-tight flag is Bulkowski's best-ranked pattern: a rise of 90% or more in under two months,
+The high-and-tight flag is among the patterns Bulkowski rates most highly: a rise of 90% or more in under two months,
 then a short consolidation, then a breakout above it. On 4H crypto (threshold 25% over 40 bars, a 3–15
 bar consolidation with range under a quarter of the pole): 105 events, 51.4% right, **−0.14R** [−0.39,
-+0.12] against the matched bar. On daily bars with the 90% threshold there were eight. Negative where the
-encyclopedia says it is the best, which is what a top-ranked pattern with no control looks like out of
-sample.
++0.12] against the matched bar. On daily bars with the 90% threshold there were eight. Negative on this market, where the
+encyclopedia's stock statistics rank it near the top; a ranking without a control group need not carry
+over to a different market.
 
 ## Streaks
 
@@ -68,7 +69,7 @@ direction.
 ## What this chapter adds to the pattern verdict
 
 The modern, tested, baseline-corrected practitioners fare no better than the classics on this market:
-Grimes' template at zero, Raschke's Anti at zero, Bulkowski's best pattern negative. The two things with
+Grimes' template at zero, Raschke's Anti at zero, Bulkowski's highly rated flag negative. The two things with
 life in them — a resting bid inside a strong bar, and the continuation of a long streak of strong bars —
 are both momentum-of-the-bar phenomena with no chart shape required, and both are too rare to be
 established on six years.

@@ -2,8 +2,8 @@
 
 Three generations have said it. Schabacker named the gap types in 1930; Nison wrote that
 "windows become support and resistance"; the ICT school's fair-value gap is the same claim with a
-three-candle definition; and crypto traders repeat that "95% of CME gaps fill" without anyone having
-sourced the study, because there is none. Both crypto forms were tested with the same question: does
+three-candle definition; and crypto traders repeat that "95% of CME gaps fill", a figure for which this
+book could find no published source. Both crypto forms were tested with the same question: does
 price return to the gap more often than it returns to a level of the same size that nobody is watching?
 
 ## The CME weekend gap

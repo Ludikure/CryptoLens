@@ -33,8 +33,8 @@ one on the page. A reader of a pre-registered test knows exactly one thing was t
 Test twenty rules at the 5% level and one will pass by chance. Test 7,846 and the best will look
 spectacular. Sullivan, Timmermann and White showed in 1999 that the entire body of moving-average and
 breakout results on the Dow was consistent with that: pick the best rule from a large universe and it
-always looks good, in-sample. Nobody in the trading-book trade adopted the correction, and the books
-kept publishing the best rule.
+always looks good, in-sample. The correction is still rarely applied in the trading literature, which
+goes on reporting the best rule.
 
 This book uses two corrections, at two levels:
 
