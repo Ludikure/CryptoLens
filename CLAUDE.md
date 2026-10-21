@@ -415,6 +415,9 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/tail_frequency_by_coin.py` | Descriptive: calendar weeks per year beyond ±10/20/30/50% and 3-day moves on BTC/ETH/SOL/XRP, 4H ATR%, and the 24h/72h return distribution after a 3-ATR up bar on the 77-symbol universe; the source for two book tables (`docs/research/tail-frequency-by-coin.md`) |
 | `ml-training/weekly_direction.py` | Weekly direction battery: 84 indicator states and combinations × next 1 / 4 weeks on BTC/ETH/XRP since 2011 and 24 coins since 2020, shift-null and WRC controls, walk-forward model — 0 SUPPORTED; see `docs/research/weekly-direction.md` |
 | `ml-training/stock_replication.py` | Bulkowski patterns, Grimes template / Anti / streaks, Nison candlesticks incl. true-gap patterns on daily bars of 63 US stocks 2009-2025 (+68-stock replication panel), next-open entry, gap-aware stops, 0.05% cost; Bulkowski-style ultimate-move vs same-momentum day — 1 of 88 SUPPORTED (broadening bottom LONG, holdout too small); see `docs/research/stock-replication.md` |
+| `ml-training/planted_signal_test.py` | Planted-signal power test of the stock pipeline: placebo false-positive rate (0-3.5%), price-level planted drifts through the real simulator and control, 88-cell placebo families — v1 understates edges ~22% and has an asymmetric direction bar. See `docs/research/planted-signal-test.md` |
+| `ml-training/cleanroom_stock/` | Clean-room rebuild of the stock study from its pre-registration only (own detectors from published sources). See `docs/research/cleanroom-stock-replication.md` |
+| `ml-training/verdict_v2.py` | Verdict rule v2 (δ = P − base ≥ +0.05, Holm in SUPPORTED, forward-purged control, MDE80), calibrated on planted signals and applied to both stock implementations — 0 SUPPORTED. See `docs/research/verdict-rule-v2.md` |
 | `ml-training/earnings_backfill.py` | Downloads historical earnings via yfinance |
 
 ### ML in Live Predictions
@@ -646,6 +649,20 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-10-21 — The stock study verified two ways; the verdict rule had three defects; under v2 nothing is SUPPORTED
+
+User: *"no publishing something like this without really knowing if we are correct"* (book on hold), then *"use two
+agents"*. A **clean-room rebuild** from the pre-registration alone (`cleanroom-stock-replication`) reproduced Nison at
+chance, Bulkowski's ultimate move = a same-momentum day (0.92–1.15) and Grimes below control — but passed inverse H&S and
+triangles instead of the broadening bottom. A **planted-signal test** (`planted-signal-test`) found the machinery honest
+(false positives 0–3.5%) and three defects in the shared rule: the absolute 0.55 direction bar (free for LONG on drifting
+stocks, blind SHORT), Holm never applied, and an unpurged control (edges reported at ~78%). **Verdict rule v2**
+(pre-declared `3e10369`): δ = P − base > +0.05, Holm-adjusted exR p in SUPPORTED, forward-only purge, MDE80 per cell;
+calibration passed (false positives ≤ 1%, bias 0.91–0.99). **Under v2: 0 SUPPORTED in both implementations**; the
+broadening bottom fails the direction leg only (δ lower bound +3.8pp; purged exR +0.24R, Holm 0.021); Grimes LONG becomes
+NOT SUPPORTED. v2 costs LONG power: 80% detection at n 800 is 0.45R (20s LONG) / 0.34R (SHORT). Crypto batteries share
+defects 2–3 and are not yet re-scored. Book stays on hold. Research-layer only.
 
 ### 2026-10-20b — The book's authors tested on their own market: US stocks, 2009–2025
 
