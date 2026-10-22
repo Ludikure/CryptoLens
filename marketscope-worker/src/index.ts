@@ -2613,7 +2613,18 @@ export default {
         const recent = await env.DB.prepare(
           'SELECT ts, side, price, qty, notional FROM liquidations WHERE symbol = ? AND ts >= ? ORDER BY ts DESC LIMIT 20'
         ).bind(symbol, since).all();
-        return json({ symbol, hours, aggregates: agg.results ?? [], recent: recent.results ?? [] });
+        // ?bands=1 — the OBSERVED heat map: notional per 0.25%-wide price bucket. This is recorded
+        // fact, not the OI-derived forward estimate, which measured at nothing beyond a generic
+        // distance profile (docs/research/liquidation-heatmap-forward.md). Sampled feed ⇒ the
+        // amounts are lower bounds; the SHAPE is what the chart draws.
+        let bands: LiqBand[] | undefined;
+        if (url.searchParams.get('bands') === '1') {
+          const rows = await env.DB.prepare(
+            'SELECT side, price, notional FROM liquidations WHERE symbol = ? AND ts >= ?'
+          ).bind(symbol, since).all();
+          bands = bucketLiquidations((rows.results ?? []) as unknown as LiqPoint[]);
+        }
+        return json({ symbol, hours, aggregates: agg.results ?? [], recent: recent.results ?? [], ...(bands ? { bands } : {}) });
       } catch {
         return json({ symbol, hours, aggregates: [], recent: [] });   // table not created yet
       }
@@ -3185,6 +3196,29 @@ async function archiveShortInterest(env: Env) {
   }
   await env.ALERTS.put('short_arch:last_date', today);
   console.log(`[short_arch] ${today}: ${inserted}/${ARCHIVE_STOCKS.length} symbols archived`);
+}
+
+// === Observed liquidation heat map ===
+export interface LiqPoint { side: string; price: number; notional: number }
+export interface LiqBand { low: number; high: number; long: number; short: number; usd: number }
+
+/** Aggregate observed liquidations into 0.25%-wide price buckets, hottest first (top 60).
+ *  `low`/`high` are absolute prices so the chart can draw them without knowing the bucket rule. */
+export function bucketLiquidations(rows: LiqPoint[], widthPct = 0.0025, keep = 60): LiqBand[] {
+  const pts = rows.filter(r => Number.isFinite(r.price) && r.price > 0 && Number.isFinite(r.notional));
+  if (!pts.length) return [];
+  const prices = pts.map(r => r.price).sort((a, b) => a - b);
+  const ref = prices[Math.floor(prices.length / 2)];               // median: immune to a fat-finger print
+  const w = ref * widthPct;
+  const by = new Map<number, LiqBand>();
+  for (const r of pts) {
+    const k = Math.floor(r.price / w);
+    let b = by.get(k);
+    if (!b) { b = { low: k * w, high: (k + 1) * w, long: 0, short: 0, usd: 0 }; by.set(k, b); }
+    if (r.side === 'long') b.long += r.notional; else b.short += r.notional;
+    b.usd += r.notional;
+  }
+  return [...by.values()].sort((a, b) => b.usd - a.usd).slice(0, keep);
 }
 
 // === Input Validation ===
