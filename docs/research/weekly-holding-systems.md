@@ -119,4 +119,92 @@ The honest ceiling for the headline rule is therefore INCONCLUSIVE: a descriptiv
 
 ## Results
 
-*(to be appended after the run)*
+Run 2026-10-24, `ml-training/weekly_holding_systems.py`, one run at 0.0855% per side plus the pre-declared 0.25% check.
+Output: `flow_data/weekly_holding_run1.txt` and `weekly_holding_fee025.txt`. **0 of 30 SUPPORTED. The holdout was not
+opened.** Fees change nothing: every random-timing percentile is identical at 0.25%, and Sharpe moves by ≤ 0.02.
+
+### The user's rule on BTC: every trade won, and the rule still lost to holding
+
+Development window 2012-08 → 2025-12. B&H: CAGR +94.6%, Sharpe 0.85, max DD −85%.
+
+| BTC rule | trades | wins | CAGR | Sharpe | max DD | time in market | random-timing pct |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| RSI < 30 → sell > 60 | 3 | 3 | +10.2% | 0.46 | −36% | 14% | 51.0 |
+| RSI < 30 → sell > 70 | 3 | 3 | +15.0% | 0.59 | −36% | 19% | 62.5 |
+| RSI < 30 → sell > 80 | 3 | 3 | +30.2% | 0.70 | −63% | 36% | 54.5 |
+| buy and hold | — | — | +94.6% | 0.85 | −85% | 100% | — |
+
+The trades, RSI < 30 → sell > 70:
+
+| entry | price | exit | price | return |
+|---|---:|---:|---:|---:|
+| 2015-01-19 | 216 | 2015-11-09 | 378 | +74% |
+| 2018-12-17 | 3,497 | 2019-05-13 | 7,810 | +123% |
+| 2022-06-20 | 20,555 | 2023-10-30 | 34,495 | +67% |
+
+**Why winning trades are not enough:**
+
+- **The entries are excellent.** All three are within weeks of a cycle low. Held to 2025-12-28 ($87,870), the
+  entries are 406×, 25× and 4.3×.
+- **The exits throw most of that away.** RSI passes 60–70 early in the recovery, and the rule then sits in cash
+  through 2016–17, 2020–21 and 2024–25, waiting for an oversold reading that came only three times in thirteen years.
+- **Timing adds nothing measurable.** The same holding periods placed at random times earn about the same
+  (51st–62nd percentile).
+- **What the rule does buy is a smaller drawdown:** −36% vs −85%. The price is giving up four-fifths of the return.
+
+**Wider entries are worse.** RSI < 35 and < 40 fall to the 14th–37th random percentile on BTC: the extra entries come
+in mid-decline, and four of them lose.
+
+**M3 (exit on a close under SMA20 once RSI has passed 50).** Its first BTC trade (+609%) was carried into the window
+from a late-2011 entry made before the indicators' warm-up ended. The three trades inside the window are −3%, +137% and
++26%; percentile 68.8.
+
+### Replication
+
+| | |
+|---|---|
+| ETH (2 trades) | RSI < 30 → > 60 / 70: percentile 75 / 59, Sharpe ≈ B&H |
+| XRP (1 trade) | percentile 64–68 |
+| 24-coin panel | 83% of the 18 coins with a trade sit above the random median (median Sharpe +0.44 over B&H) |
+
+**The panel is one event.** Its 14 completed trades are almost all the same 2022 bear-market bottom, so the panel is
+one cycle seen 18 times, not 18 tests. That was stated in advance.
+
+### Weekly trend rules: the daily G3 result, again
+
+On BTC the trend rules sit at the 93rd–99th random percentile, with Sharpe +0.11 to +0.24 over B&H and max drawdown
+−71% to −79% vs −85%.
+
+| | best rule | p (Holm) | WRC p |
+|---|---|---:|---:|
+| BTC | close > SMA10 | 0.25 | 0.76 |
+| ETH | close > SMA20 | 0.34 | 0.70 |
+| XRP | — | — | 0.77 |
+
+- On XRP the same trend rules sit at the 9th–76th percentile; MACD > signal is −15% a year.
+- The SMA10/30 and SMA10/40 crosses are below the random median on the panel (29–33% of coins).
+- All INCONCLUSIVE or NOT SUPPORTED. The best of 30 correlated rules on one path is not evidence.
+
+### Predictions
+
+| # | Prediction | Outcome |
+|---|---|---|
+| 1 | BTC E30/X70 at the ≥ 80th percentile | **Failed: 62.5.** The entries are as good as expected; the exit gives it back. |
+| 2 | Panel near the random median | **Failed: 83% above.** It is the 2022 bottom, once. |
+| 3 | Trend rules: better drawdown, fail WRC | Held |
+| 4 | X 70 earns more per trade than X 60 | Held |
+| 4 | X 60 has more trades than X 70 | **Failed:** both have 3 |
+| 5 | Nothing SUPPORTED | Held |
+
+### What it means
+
+**Weekly RSI < 30 on BTC is a good place to start buying. Selling at RSI 60–70 is a bad place to stop holding.**
+Three cycle lows cannot carry a verdict either way. As a timing rule with that exit, it has not beaten holding through
+the cycle.
+
+Two directions are untested and are the user's call:
+
+- an exit that keeps the cycle, such as a trailing exit or a long-term moving average;
+- a DCA-on-oversold accumulation rule with no exit.
+
+Neither would get more than four BTC entries.

@@ -414,6 +414,7 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/onchain_own_series.py` | Builds our own BTC hash rate / realized cap / MVRV series from public data (mempool.space headers, Bitstamp + Coinbase prices, BigQuery public bitcoin dataset); `sql` writes the realized-cap query, `build` assembles and compares against Coin Metrics |
 | `ml-training/tail_frequency_by_coin.py` | Descriptive: calendar weeks per year beyond ±10/20/30/50% and 3-day moves on BTC/ETH/SOL/XRP, 4H ATR%, and the 24h/72h return distribution after a 3-ATR up bar on the 77-symbol universe; the source for two book tables (`docs/research/tail-frequency-by-coin.md`) |
 | `ml-training/weekly_direction.py` | Weekly direction battery: 84 indicator states and combinations × next 1 / 4 weeks on BTC/ETH/XRP since 2011 and 24 coins since 2020, shift-null and WRC controls, walk-forward model — 0 SUPPORTED; see `docs/research/weekly-direction.md` |
+| `ml-training/weekly_holding_systems.py` | Weekly RSI oversold→recovered and weekly trend rules as long/cash holding systems (BTC 2012+, ETH, XRP, 24 coins) vs B&H and a circular-shift random-timing null — 0 of 30 SUPPORTED; BTC RSI<30→>70 wins 3/3 trades yet earns +15%/yr vs B&H +95%. See `docs/research/weekly-holding-systems.md` |
 | `ml-training/stock_replication.py` | Bulkowski patterns, Grimes template / Anti / streaks, Nison candlesticks incl. true-gap patterns on daily bars of 63 US stocks 2009-2025 (+68-stock replication panel), next-open entry, gap-aware stops, 0.05% cost; Bulkowski-style ultimate-move vs same-momentum day — 1 of 88 SUPPORTED (broadening bottom LONG, holdout too small); see `docs/research/stock-replication.md` |
 | `ml-training/planted_signal_test.py` | Planted-signal power test of the stock pipeline: placebo false-positive rate (0-3.5%), price-level planted drifts through the real simulator and control, 88-cell placebo families — v1 understates edges ~22% and has an asymmetric direction bar. See `docs/research/planted-signal-test.md` |
 | `ml-training/cleanroom_stock/` | Clean-room rebuild of the stock study from its pre-registration only (own detectors from published sources). See `docs/research/cleanroom-stock-replication.md` |
@@ -649,6 +650,40 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-10-24 — Weekly RSI < 30 → sell at 60/70 on BTC: three winning trades and a losing strategy
+
+User: *"buy below 30 rsi and sell when above 60 or 70 … analyze weekly timeframe against rsi, sma and other
+indicators and see if holding afterwards can lead to profitable trades."* Every earlier holding test ran on daily
+bars. The only weekly test before this, [[weekly-direction]], scored states on the next 1 and 4 weeks and never held
+a trade to an exit.
+
+Pre-declared at `334c48d` (`docs/research/weekly-holding-systems.md`):
+
+- **Rules:** 30 long/cash rules. 21 are mean-reversion (buy RSI < 25–40, exit at RSI > 50–80; up-cross variants; an
+  SMA20 exit) and 9 are trend.
+- **Execution:** the weekly signal is traded at the next daily close.
+- **Data:** BTC from 2012, ETH, XRP, and the 24-coin panel.
+- **Control:** a circular-shift random-timing null that keeps each rule's exposure, trade count and durations, plus
+  Holm, WRC, and at least 5 trades to be SUPPORTED.
+
+**Results:**
+
+- **0 SUPPORTED.**
+- **The user's rule (RSI < 30 → > 70):** 3 BTC trades, all winners (+74%, +123%, +67%), entered within weeks of the
+  2015, 2018 and 2022 lows. Yet **CAGR +15% against B&H +95%**, Sharpe 0.59 vs 0.85, random-timing percentile 62.5.
+  The exit at RSI 70 comes early in each recovery, and the rule then sits in cash through 2016–17, 2020–21 and
+  2024–25. What it buys is a −36% max drawdown against −85%.
+- **Wider entries are worse:** RSI < 35 or < 40 falls to the 14th–37th percentile, with entries mid-decline.
+- **Weekly trend rules repeat the daily G3 result:** 93rd–99th percentile and better drawdown on BTC, WRC p 0.70–0.77,
+  and they fail on XRP.
+- **The 24-coin panel's 83% above random is one event:** the 2022 bottom, seen 18 times.
+- **Fees:** 0.25% per side changes nothing.
+
+**Predictions:** 3 held. 2 failed (BTC percentile 62.5 against ≥ 80, and the panel), plus half of prediction 4.
+
+**No code change.** Untested and the user's call: the same entry with a cycle-keeping exit, or DCA-on-oversold. Neither
+can reach 5 BTC entries.
 
 ### 2026-10-21 — The stock study verified two ways; the verdict rule had three defects; under v2 nothing is SUPPORTED
 
