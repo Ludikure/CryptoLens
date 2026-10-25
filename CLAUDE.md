@@ -419,6 +419,8 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/weekly_rsi_ma_combos.py` | Weekly RSI + SMA/EMA combinations (AND filters, dip-in-uptrend, asymmetric in/out, cross + RSI) as holding systems, judged on exposure-matched timing alpha, random timing, halving-cycle windows and the falling 24-coin panel instead of B&H — 0 of 32 SUPPORTED; BTC trend timing alpha +16–25%/yr (WRC p 0.035) but fails Holm, XRP and the panel; RSI adds nothing to an MA rule. See `docs/research/weekly-rsi-ma-combos.md` |
 | `ml-training/weekly_indicator_battery.py` | Weekly indicator battery as holding systems: 26 trend/state rules (momentum, Donchian, Supertrend, Ichimoku, SAR, DMI, Aroon, Hull/KAMA, TRIX, Coppock, KST, Heikin-Ashi, band breakouts, OBV/VWMA, vol target), 4 oscillator rules, 5 BTC valuation rules (Mayer, MVRV, 200-week) on timing alpha — 0 of 35 SUPPORTED; close > Hull MA 20 passes every replication leg (ETH, XRP, 78% of falling panel coins) and fails only Holm 0.28 / WRC 0.11. See `docs/research/weekly-indicator-holding-battery.md` |
 | `ml-training/weekly_hma20_holdout.py` | Single-rule holdout / forward test of weekly close > Hull MA 20 from 2025-12-29; re-run when price data is extended (final reading 2027-12-27). Reading 1: MIXED. See `docs/research/weekly-hma20-holdout.md` |
+| `ml-training/longhist_download.py` | Downloads 132 long-history instruments (Yahoo via yfinance: 23 indices incl. S&P 500 from 1927, 49 US stocks from 1962, 18 funds, 22 front-month futures; FRED: 20 FX pairs from 1971) → `flow_data/ext/longhist/` |
+| `ml-training/weekly_trend_ood.py` | Weekly trend rules out of domain on those 152 series (FX both ways), rules fixed from crypto — HMA20 DOES NOT GENERALISE (1/5 groups, S&P 1/10 decades); SMA40 PARTIAL (~+1%/yr on indices and FX, drawdown −46% vs −65%). See `docs/research/weekly-trend-out-of-domain.md` |
 | `ml-training/stock_replication.py` | Bulkowski patterns, Grimes template / Anti / streaks, Nison candlesticks incl. true-gap patterns on daily bars of 63 US stocks 2009-2025 (+68-stock replication panel), next-open entry, gap-aware stops, 0.05% cost; Bulkowski-style ultimate-move vs same-momentum day — 1 of 88 SUPPORTED (broadening bottom LONG, holdout too small); see `docs/research/stock-replication.md` |
 | `ml-training/planted_signal_test.py` | Planted-signal power test of the stock pipeline: placebo false-positive rate (0-3.5%), price-level planted drifts through the real simulator and control, 88-cell placebo families — v1 understates edges ~22% and has an asymmetric direction bar. See `docs/research/planted-signal-test.md` |
 | `ml-training/cleanroom_stock/` | Clean-room rebuild of the stock study from its pre-registration only (own detectors from published sources). See `docs/research/cleanroom-stock-replication.md` |
@@ -654,6 +656,21 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-10-25c — Weekly trend rules out of domain: the Hull MA lead is crypto-only; slow trend is a small, general drawdown tool
+
+User: *"Download any instrument that has many years of data."* 132 instruments (S&P 500 from 1927, 23 indices, 49 US
+stocks from 1962, 18 funds, 22 futures, 20 FX pairs both ways = 152 series). Pre-declared at `5533f68`
+(`docs/research/weekly-trend-out-of-domain.md`), rules fixed from crypto, 0.05%/side.
+
+- **close > Hull MA 20: DOES NOT GENERALISE** — median timing alpha > 0 in 1 of 5 groups, S&P 500 negative in 9 of 10
+  decades; behind SMA40 in every group. The crypto lead does not travel (its forward test continues).
+- **close > SMA40: PARTIAL** — +0.85%/yr indices, +0.94% FX, ~0 funds, negative single stocks and futures; S&P 8/10
+  decades; 62% of series above random. Median max drawdown −46% vs −65%. At 0.25%/side it drops to 2/5.
+- Off crypto every rule's group median is within ±3%/yr; the 2010s were bad for all trend rules; FX trends both ways
+  (85–95% above random). RSI < 30 → > 70 is positive in 4 groups (it lost on crypto); survivor stocks inflate it.
+
+Predictions: 3 held, 1 mostly, 1 failed. **No code change.**
 
 ### 2026-10-25b — Weekly close > Hull MA 20 scored on the holdout: MIXED
 
