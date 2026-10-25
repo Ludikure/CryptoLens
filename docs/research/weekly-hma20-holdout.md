@@ -57,3 +57,32 @@ of CONFIRMED.
 ---
 
 ## Results
+
+### Reading 1 — 2026-10-25 (`flow_data/weekly_hma20_holdout_2026-10-25.txt`)
+
+**Implementation fix before any result was read:** the first run built the position column from a pandas Series
+whose index did not match the weekly dates, so every position was NaN → 0 (0% exposure everywhere; the printed
+"result" was empty, not a reading). Fixed with `.to_numpy()`; the script now asserts nothing new, but the rule was
+checked to be **identical, week for week, to the parent battery's `A8 close>HMA20`** on BTC's full history.
+
+**Verdict: MIXED.** Timing alpha > 0 on 2 of 3 long assets; panel median timing alpha −1.7%, 48% of coins positive.
+
+| Holdout 2025-12-29 → 2026-10-19 | rule return | B&H | rule max DD | B&H max DD | invested | trades | timing alpha | random % |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| BTC | **+15.2%** | −6.3% | −29% | −40% | 64% | 3 | +22.7% | 79.8 |
+| ETH | −2.7% | −18.6% | −41% | −53% | 67% | 3 | +13.6% | 72.0 |
+| XRP | −51.2% | −30.2% | −53% | −58% | 59% | 4 | −62.3% | 8.8 |
+
+- **BTC:** −10.6% (out 2026-02-02 at $78.7k, before the fall to $65k), +3.0%, then in 2026-07-20 at $65.2k and out
+  2026-10-12 at $81.8k (+25.1%).
+- **XRP:** four losing trades, each entry after a bounce that failed within weeks. The fast rule's cost is visible:
+  a coin that whipsaws around its average gets bought high and sold low repeatedly.
+- **Panel (23 coins, data to 2026-07-27 — before the August–October rally):** median return −26.8% against B&H −41.5%,
+  smaller max drawdown on 23 of 23. But median timing alpha −1.7% and 48% positive: in a falling market, being in cash
+  ~45% of the time cuts the loss by itself; the timing of those weeks was a coin flip. That is exactly what timing
+  alpha was built to separate.
+- Prediction (MIXED or CONFIRMED, BTC alpha positive but below +15%/yr): **half held** — MIXED, but BTC's +22.7% is
+  above the bound. As pre-declared, 3–4 trades per coin carry little weight either way.
+
+Next reading: when the price files are next extended (the panel is three months behind the long series); final
+reading 2027-12-27.

@@ -418,6 +418,7 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/weekly_oversold_followup.py` | Follow-up: weekly RSI<30 entries with 10 cycle-keeping exits (trail, SMA, RSI-80, time) and a $100/week saver deploying cash only on oversold vs plain DCA — exits close about half the gap to B&H (best: hold 156w, 3 trades); saving for oversold loses to DCA in 11/11 BTC start years. See `docs/research/weekly-oversold-followup.md` |
 | `ml-training/weekly_rsi_ma_combos.py` | Weekly RSI + SMA/EMA combinations (AND filters, dip-in-uptrend, asymmetric in/out, cross + RSI) as holding systems, judged on exposure-matched timing alpha, random timing, halving-cycle windows and the falling 24-coin panel instead of B&H — 0 of 32 SUPPORTED; BTC trend timing alpha +16–25%/yr (WRC p 0.035) but fails Holm, XRP and the panel; RSI adds nothing to an MA rule. See `docs/research/weekly-rsi-ma-combos.md` |
 | `ml-training/weekly_indicator_battery.py` | Weekly indicator battery as holding systems: 26 trend/state rules (momentum, Donchian, Supertrend, Ichimoku, SAR, DMI, Aroon, Hull/KAMA, TRIX, Coppock, KST, Heikin-Ashi, band breakouts, OBV/VWMA, vol target), 4 oscillator rules, 5 BTC valuation rules (Mayer, MVRV, 200-week) on timing alpha — 0 of 35 SUPPORTED; close > Hull MA 20 passes every replication leg (ETH, XRP, 78% of falling panel coins) and fails only Holm 0.28 / WRC 0.11. See `docs/research/weekly-indicator-holding-battery.md` |
+| `ml-training/weekly_hma20_holdout.py` | Single-rule holdout / forward test of weekly close > Hull MA 20 from 2025-12-29; re-run when price data is extended (final reading 2027-12-27). Reading 1: MIXED. See `docs/research/weekly-hma20-holdout.md` |
 | `ml-training/stock_replication.py` | Bulkowski patterns, Grimes template / Anti / streaks, Nison candlesticks incl. true-gap patterns on daily bars of 63 US stocks 2009-2025 (+68-stock replication panel), next-open entry, gap-aware stops, 0.05% cost; Bulkowski-style ultimate-move vs same-momentum day — 1 of 88 SUPPORTED (broadening bottom LONG, holdout too small); see `docs/research/stock-replication.md` |
 | `ml-training/planted_signal_test.py` | Planted-signal power test of the stock pipeline: placebo false-positive rate (0-3.5%), price-level planted drifts through the real simulator and control, 88-cell placebo families — v1 understates edges ~22% and has an asymmetric direction bar. See `docs/research/planted-signal-test.md` |
 | `ml-training/cleanroom_stock/` | Clean-room rebuild of the stock study from its pre-registration only (own detectors from published sources). See `docs/research/cleanroom-stock-replication.md` |
@@ -653,6 +654,15 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-10-25b — Weekly close > Hull MA 20 scored on the holdout: MIXED
+
+User: *"Yes, go ahead"* to scoring the battery's best-replicating rule forward. Pre-declared at `3808caa`
+(`docs/research/weekly-hma20-holdout.md`) as a single confirmatory test, rule and verdict fixed. Holdout 2025-12-29 →
+2026-10-19 (panel to 2026-07-27). **BTC +15.2% vs B&H −6.3%** (timing alpha +22.7%, DD −29% vs −40%), ETH −2.7% vs
+−18.6%, **XRP −51% vs −30%** (four whipsaw losses). Panel: loss cut from −41.5% to −26.8% and drawdown smaller on 23/23,
+but median timing alpha −1.7% (48% positive) — being out half the time did the work, not the timing. **MIXED.** 3–4
+trades per coin, as pre-declared weak either way. Forward readings as data extends; final 2027-12-27. No code change.
 
 ### 2026-10-25 — Weekly indicator battery: fast trend rules carry over to falling coins, slow ones do not; close > Hull MA 20 is a lead
 
