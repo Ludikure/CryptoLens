@@ -421,6 +421,7 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/weekly_hma20_holdout.py` | Single-rule holdout / forward test of weekly close > Hull MA 20 from 2025-12-29; re-run when price data is extended (final reading 2027-12-27). Reading 1: MIXED. See `docs/research/weekly-hma20-holdout.md` |
 | `ml-training/longhist_download.py` | Downloads 132 long-history instruments (Yahoo via yfinance: 23 indices incl. S&P 500 from 1927, 49 US stocks from 1962, 18 funds, 22 front-month futures; FRED: 20 FX pairs from 1971) → `flow_data/ext/longhist/` |
 | `ml-training/weekly_trend_ood.py` | Weekly trend rules out of domain on those 152 series (FX both ways), rules fixed from crypto — HMA20 DOES NOT GENERALISE (1/5 groups, S&P 1/10 decades); SMA40 PARTIAL (~+1%/yr on indices and FX, drawdown −46% vs −65%). See `docs/research/weekly-trend-out-of-domain.md` |
+| `ml-training/weekly_rsi_grid.py` | Weekly RSI buy-below-E / sell-above-X grid (E 20–45 × X 50–80, 42 cells) on the 152 long-history series with a grid-level max-statistic null, plus crypto descriptive — 0 of 42 work; all-series medians within ±0.4%/yr, grid p 0.454; FX negative in every cell; RSI < 40 → > 60 −0.25% (BTC −12%). See `docs/research/weekly-rsi-threshold-grid.md` |
 | `ml-training/stock_replication.py` | Bulkowski patterns, Grimes template / Anti / streaks, Nison candlesticks incl. true-gap patterns on daily bars of 63 US stocks 2009-2025 (+68-stock replication panel), next-open entry, gap-aware stops, 0.05% cost; Bulkowski-style ultimate-move vs same-momentum day — 1 of 88 SUPPORTED (broadening bottom LONG, holdout too small); see `docs/research/stock-replication.md` |
 | `ml-training/planted_signal_test.py` | Planted-signal power test of the stock pipeline: placebo false-positive rate (0-3.5%), price-level planted drifts through the real simulator and control, 88-cell placebo families — v1 understates edges ~22% and has an asymmetric direction bar. See `docs/research/planted-signal-test.md` |
 | `ml-training/cleanroom_stock/` | Clean-room rebuild of the stock study from its pre-registration only (own detectors from published sources). See `docs/research/cleanroom-stock-replication.md` |
@@ -656,6 +657,22 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-10-25d — Weekly RSI thresholds, every pair from 20–45 × 50–80: none times the market
+
+User: *"test different ratios like rsi < 40 and > 60, or any other combination."* Pre-declared at `75db3a5`
+(`docs/research/weekly-rsi-threshold-grid.md`): 42 cells on the 152 long-history series, grid-level max-statistic
+null (common circular shifts across cells and series), plateau and survivorship criteria.
+
+- **0 of 42 work out of domain** (16 INCONCLUSIVE, 26 NOT SUPPORTED). All-series median timing alpha within ±0.4%/yr;
+  best cell RSI < 25 → > 75 +0.32% vs a random-best of +0.30% (95th +0.49%), **grid p 0.454**. No cell has 60% of
+  series above random.
+- Groups cancel: stocks and futures slightly positive in nearly every cell, indices positive for entries ≤ 30,
+  **FX negative in all 42**. Shallow entries (40, 45) are the worst cells; **RSI < 40 → > 60: −0.25%, NOT SUPPORTED;
+  on BTC −12.3%/yr** (14th percentile).
+- Closed trades win 60–85% (exit-driven; the timing alpha is zero).
+
+Predictions: 4 held, 1 half, 1 mostly. **No code change.**
 
 ### 2026-10-25c — Weekly trend rules out of domain: the Hull MA lead is crypto-only; slow trend is a small, general drawdown tool
 
