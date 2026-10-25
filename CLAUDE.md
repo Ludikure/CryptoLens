@@ -415,6 +415,7 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/tail_frequency_by_coin.py` | Descriptive: calendar weeks per year beyond ±10/20/30/50% and 3-day moves on BTC/ETH/SOL/XRP, 4H ATR%, and the 24h/72h return distribution after a 3-ATR up bar on the 77-symbol universe; the source for two book tables (`docs/research/tail-frequency-by-coin.md`) |
 | `ml-training/weekly_direction.py` | Weekly direction battery: 84 indicator states and combinations × next 1 / 4 weeks on BTC/ETH/XRP since 2011 and 24 coins since 2020, shift-null and WRC controls, walk-forward model — 0 SUPPORTED; see `docs/research/weekly-direction.md` |
 | `ml-training/weekly_holding_systems.py` | Weekly RSI oversold→recovered and weekly trend rules as long/cash holding systems (BTC 2012+, ETH, XRP, 24 coins) vs B&H and a circular-shift random-timing null — 0 of 30 SUPPORTED; BTC RSI<30→>70 wins 3/3 trades yet earns +15%/yr vs B&H +95%. See `docs/research/weekly-holding-systems.md` |
+| `ml-training/weekly_oversold_followup.py` | Follow-up: weekly RSI<30 entries with 10 cycle-keeping exits (trail, SMA, RSI-80, time) and a $100/week saver deploying cash only on oversold vs plain DCA — exits close about half the gap to B&H (best: hold 156w, 3 trades); saving for oversold loses to DCA in 11/11 BTC start years. See `docs/research/weekly-oversold-followup.md` |
 | `ml-training/stock_replication.py` | Bulkowski patterns, Grimes template / Anti / streaks, Nison candlesticks incl. true-gap patterns on daily bars of 63 US stocks 2009-2025 (+68-stock replication panel), next-open entry, gap-aware stops, 0.05% cost; Bulkowski-style ultimate-move vs same-momentum day — 1 of 88 SUPPORTED (broadening bottom LONG, holdout too small); see `docs/research/stock-replication.md` |
 | `ml-training/planted_signal_test.py` | Planted-signal power test of the stock pipeline: placebo false-positive rate (0-3.5%), price-level planted drifts through the real simulator and control, 88-cell placebo families — v1 understates edges ~22% and has an asymmetric direction bar. See `docs/research/planted-signal-test.md` |
 | `ml-training/cleanroom_stock/` | Clean-room rebuild of the stock study from its pre-registration only (own detectors from published sources). See `docs/research/cleanroom-stock-replication.md` |
@@ -650,6 +651,31 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-10-24b — Weekly oversold follow-up: better exits close about half the gap; saving cash for oversold loses to DCA every time
+
+User: *"Yes"* to both follow-ups. Pre-declared at `b1c9ebf` (`docs/research/weekly-oversold-followup.md`).
+
+**Arm X: the RSI < 30 entry with 10 cycle-keeping exits** (trailing stops, armed SMA breaks, RSI > 80 then a fall,
+time exits):
+- CAGR rises from +15% (the RSI 70 exit) to +40–53%, against B&H +95%. Sharpe about B&H's; drawdown −63% to −70%
+  against −85%.
+- The only rule ahead of B&H is **"hold 156 weeks"**: +87%, Sharpe 1.14, random percentile 91.5, and 88 to 92 on
+  ETH and XRP. It is the halving cycle picked with hindsight, on 3 trades, the best of 20 rules (WRC p 0.82).
+  INCONCLUSIVE.
+
+**Arm D: a $100/week saver deploying the whole cash pile at weekly RSI < 30**
+- **Loses to plain DCA in all 11 BTC start years** (0.24–0.92×), all 7 on XRP, and 6 of 7 on ETH.
+- The oversold weeks themselves are better than random weeks (median percentile 87). Two things sink it: the cash
+  waits a whole cycle and then buys at a higher price than DCA paid (2.95× for a 2015 start), and nothing was
+  deployed after June 2022.
+- The 24-coin panel's 79% is the 2021 top against the 2022 bottom, one episode.
+- **NOT SUPPORTED.**
+
+Fixes: A1 removed carried-in positions; A2 fixed a panel/long-panel merge in the display (arm X output byte-identical).
+Predictions: 2 held, 2 failed, 1 half.
+
+**No code change.** Untested: oversold as a trigger to add OUTSIDE money on top of DCA.
 
 ### 2026-10-24 — Weekly RSI < 30 → sell at 60/70 on BTC: three winning trades and a losing strategy
 
