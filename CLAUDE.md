@@ -416,6 +416,7 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/weekly_direction.py` | Weekly direction battery: 84 indicator states and combinations × next 1 / 4 weeks on BTC/ETH/XRP since 2011 and 24 coins since 2020, shift-null and WRC controls, walk-forward model — 0 SUPPORTED; see `docs/research/weekly-direction.md` |
 | `ml-training/weekly_holding_systems.py` | Weekly RSI oversold→recovered and weekly trend rules as long/cash holding systems (BTC 2012+, ETH, XRP, 24 coins) vs B&H and a circular-shift random-timing null — 0 of 30 SUPPORTED; BTC RSI<30→>70 wins 3/3 trades yet earns +15%/yr vs B&H +95%. See `docs/research/weekly-holding-systems.md` |
 | `ml-training/weekly_oversold_followup.py` | Follow-up: weekly RSI<30 entries with 10 cycle-keeping exits (trail, SMA, RSI-80, time) and a $100/week saver deploying cash only on oversold vs plain DCA — exits close about half the gap to B&H (best: hold 156w, 3 trades); saving for oversold loses to DCA in 11/11 BTC start years. See `docs/research/weekly-oversold-followup.md` |
+| `ml-training/weekly_rsi_ma_combos.py` | Weekly RSI + SMA/EMA combinations (AND filters, dip-in-uptrend, asymmetric in/out, cross + RSI) as holding systems, judged on exposure-matched timing alpha, random timing, halving-cycle windows and the falling 24-coin panel instead of B&H — 0 of 32 SUPPORTED; BTC trend timing alpha +16–25%/yr (WRC p 0.035) but fails Holm, XRP and the panel; RSI adds nothing to an MA rule. See `docs/research/weekly-rsi-ma-combos.md` |
 | `ml-training/stock_replication.py` | Bulkowski patterns, Grimes template / Anti / streaks, Nison candlesticks incl. true-gap patterns on daily bars of 63 US stocks 2009-2025 (+68-stock replication panel), next-open entry, gap-aware stops, 0.05% cost; Bulkowski-style ultimate-move vs same-momentum day — 1 of 88 SUPPORTED (broadening bottom LONG, holdout too small); see `docs/research/stock-replication.md` |
 | `ml-training/planted_signal_test.py` | Planted-signal power test of the stock pipeline: placebo false-positive rate (0-3.5%), price-level planted drifts through the real simulator and control, 88-cell placebo families — v1 understates edges ~22% and has an asymmetric direction bar. See `docs/research/planted-signal-test.md` |
 | `ml-training/cleanroom_stock/` | Clean-room rebuild of the stock study from its pre-registration only (own detectors from published sources). See `docs/research/cleanroom-stock-replication.md` |
@@ -651,6 +652,25 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-10-24c — Weekly RSI + MA combinations, judged with the drift removed: trend timing on BTC is real-looking, RSI adds nothing
+
+User: *"Does any combination of rsi and ema or sma on weekly provide any signal to buy and hold? … Measure it. Buying
+and holding is misleading because btc history is short and it was only going up for a long time."* Pre-declared at
+`3942ac3` (`docs/research/weekly-rsi-ma-combos.md`): 32 long/cash rules (8 components, 24 combinations), judged on
+**timing alpha** (net − average exposure × coin return: zero for B&H, positive only if the timing earns), the
+circular-shift random-timing null, BTC halving-cycle windows, and the 24-coin panel where B&H lost −26%/yr.
+
+- **0 SUPPORTED** (30 INCONCLUSIVE, 2 NOT SUPPORTED). Fees at 0.25% change nothing.
+- **BTC:** every trend rule and combination has timing alpha +16% to +25%/yr, positive in all three complete halving
+  cycles (negative in the 20-month 2024–25 window for most), random percentile 90–98, and **WRC across the 32 passes
+  (p 0.035)**. It fails Holm on the per-rule null (best 0.70), fails on XRP (WRC 0.51) and fails the panel: on 19 coins
+  that fell, the best rule's median CAGR was −3%/yr (B&H −30%), positive on a third. BTC's best rule (close > SMA40)
+  is among the panel's worst. The strongest timing result in the vault's holding tests, and still not a signal.
+- **Combining RSI with an MA adds nothing**: no combination beats its best component on BTC, ETH, XRP and the panel
+  together. "Buy weekly RSI < 40 while above the 40/50-week SMA" never fired; at < 45 it lost.
+
+Predictions: 4 held, 1 mostly. **No code change.**
 
 ### 2026-10-24b — Weekly oversold follow-up: better exits close about half the gap; saving cash for oversold loses to DCA every time
 
