@@ -668,7 +668,7 @@ stocks from 1962, 18 funds, 22 futures, 20 FX pairs both ways = 152 series). Pre
 - **close > SMA40: PARTIAL** — +0.85%/yr indices, +0.94% FX, ~0 funds, negative single stocks and futures; S&P 8/10
   decades; 62% of series above random. Median max drawdown −46% vs −65%. At 0.25%/side it drops to 2/5.
 - Off crypto every rule's group median is within ±3%/yr; the 2010s were bad for all trend rules; FX trends both ways
-  (85–95% above random). RSI < 30 → > 70 is positive in 4 groups (it lost on crypto); survivor stocks inflate it.
+  (85–95% above random). RSI < 30 → > 70 is positive in 4 groups (on crypto it made money but its timing was ~zero; it never lost, it trailed B&H); survivor stocks inflate it.
 
 Predictions: 3 held, 1 mostly, 1 failed. **No code change.**
 

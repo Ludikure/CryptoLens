@@ -121,7 +121,7 @@ No amendments. 152 series evaluated (132 instruments, FX both ways); no series f
 - **Currencies trend in both directions**: 85–95% of the 40 FX series above the random median for R2 / R6 / R7, with
   zero drift to ride, the cleanest timing evidence in the set.
 - **Mean reversion works off crypto and failed on it**: RSI < 30 → > 70 has positive timing alpha on indices, stocks,
-  funds and futures (it lost −4% to −19% on crypto). On a survivor list of 49 stocks that recovered from every dip,
+  funds and futures. (Correction 2026-10-25: an earlier draft said it "lost −4% to −19% on crypto"; that range belongs to the battery's other oscillator rules. RSI < 30 → > 70 itself made money on crypto — BTC +15%/yr, ETH +19%, XRP +11%, every trade a winner — with timing at the 62nd random percentile on BTC, i.e. about zero, and it trailed B&H only through exposure.) On a survivor list of 49 stocks that recovered from every dip,
   part of that is selection.
 
 ### Fees
