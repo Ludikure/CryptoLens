@@ -149,6 +149,7 @@ const RATE_LIMIT_ANALYZE = 30;   // AI calls per device per hour
 const MAX_ALERTS = 50;           // Max alerts per device
 const MAX_PROMPT_CHARS = 200_000; // ~50K tokens per field; fits within 1M context beta with room for thinking + output
 const MAX_BODY_BYTES = 600_000;   // Max request body size (600KB) — covers system + user prompt + JSON wrapper headroom
+const CHART_BARS = 200;           // Bars the /indicators display route serves (4H: ~33 days). The PROMPT keeps 50.
 const MAX_NOTE_LENGTH = 500;     // Max alert note length
 const DEVICE_ID_REGEX = /^[a-zA-Z0-9-]{1,128}$/;
 // The app's picker lists only the current generation (5 / 5.5). The 4.x ids stay accepted so a
@@ -1854,11 +1855,15 @@ export default {
           fetchLivePrice(symbol, isCrypto).catch(() => null),
         ]);
         if (!daily.length) return json({ error: 'No candles', symbol }, 404);
+        // Display window. 50 (the prompt's default) left the chart with ~8 days of 4H bars and
+        // nothing to scroll back to. `?bars=` lets a client ask for less; the ceiling is what the
+        // upstream fetch supplies (1d 260 / 4h 300 / 1h 300 closed bars, `fetchAllTimeframes`).
+        const chartBars = Math.max(50, Math.min(300, Number(url.searchParams.get('bars')) || CHART_BARS));
         return json({
           symbol, isCrypto, timestamp: Date.now(), livePrice,
-          daily: computeFullIndicators(daily as FullCandle[], { timeframe: '1d', label: 'Daily', isCrypto }),
-          fourH: fourH.length ? computeFullIndicators(fourH as FullCandle[], { timeframe: '4h', label: '4H', isCrypto }) : null,
-          oneH: oneH.length ? computeFullIndicators(oneH as FullCandle[], { timeframe: '1h', label: '1H', isCrypto }) : null,
+          daily: computeFullIndicators(daily as FullCandle[], { timeframe: '1d', label: 'Daily', isCrypto, chartBars }),
+          fourH: fourH.length ? computeFullIndicators(fourH as FullCandle[], { timeframe: '4h', label: '4H', isCrypto, chartBars }) : null,
+          oneH: oneH.length ? computeFullIndicators(oneH as FullCandle[], { timeframe: '1h', label: '1H', isCrypto, chartBars }) : null,
         });
       } catch (e) {
         return json({ error: `Indicator compute failed: ${e}`, symbol }, 502);

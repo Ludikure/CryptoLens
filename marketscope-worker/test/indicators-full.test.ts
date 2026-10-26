@@ -38,6 +38,26 @@ describe('computeFullIndicators', () => {
     expect(r.ema20Series.length).toBeLessThanOrEqual(50);
   });
 
+  it('chartBars widens the served window without touching the scalars', () => {
+    const c = synth(250, 0.3);
+    const o = { timeframe: '4h' as const, label: '4H', isCrypto: true };
+    const d = computeFullIndicators(c, o);                          // prompt default
+    const w = computeFullIndicators(c, { ...o, chartBars: 200 });   // /indicators display window
+    expect(d.candles.length).toBe(50);
+    expect(w.candles.length).toBe(200);
+    // Every series widens with the candles, so nothing goes short and mis-aligns on the chart.
+    for (const k of ['rsiSeries', 'macdLineSeries', 'ema20Series', 'stochKSeries', 'volumeRatioSeries'] as const) {
+      expect(w[k].length).toBeGreaterThan(d[k].length);
+      expect(w[k].length).toBeLessThanOrEqual(200);
+      expect(w[k].slice(-d[k].length)).toEqual(d[k]);               // same values, more of them
+    }
+    // Scalars are computed on the FULL array either way — the window must not move them.
+    expect(w.rsi).toBe(d.rsi);
+    expect(w.biasScore).toBe(d.biasScore);
+    expect(w.atr!.atr).toBe(d.atr!.atr);
+    expect(w.supportResistance).toEqual(d.supportResistance);
+  });
+
   it('uptrend series leans bullish, downtrend leans bearish', () => {
     const up = computeFullIndicators(synth(250, 0.8), { timeframe: '1d', label: 'Daily', isCrypto: true });
     const down = computeFullIndicators(synth(250, -0.8), { timeframe: '1d', label: 'Daily', isCrypto: true });

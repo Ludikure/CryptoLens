@@ -240,6 +240,11 @@ function bollingerBandsFull(closes: number[], period = 20, k = 2) {
 export interface FullIndicatorOpts {
   timeframe: string; label: string; isCrypto: boolean;
   crossAssetSignal?: number; derivativesCombinedSignal?: number; // default 0 (full-analysis supplies these)
+  /** How many trailing bars to serialize (candles + every series). Default 50 = what the PROMPT
+   *  sees, deliberately unchanged; the `/indicators` display route asks for more so the chart has
+   *  history to scroll back through. Scalars (rsi, adx, bias…) are computed on the FULL array
+   *  either way — this only trims what is sent. */
+  chartBars?: number;
 }
 
 // Compute the full display IndicatorResult for one timeframe's candles (already closed bars).
@@ -331,7 +336,7 @@ export function computeFullIndicators(candles: Candle[], opts: FullIndicatorOpts
   const vpLookback = is4H ? 60 : 30;
   const vp = (isDaily || is4H) ? computeVolumeProfile(candles.slice(-vpLookback), atrVal) : null;
 
-  const tail = <T>(a: T[], n = 50) => a.slice(-n);
+  const tail = <T>(a: T[], n = opts.chartBars ?? 50) => a.slice(-n);
   return {
     timeframe: opts.timeframe, label: opts.label, price: current,
     atrPercentile, atrPercentileLabel,
