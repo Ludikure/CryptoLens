@@ -356,3 +356,11 @@ export function computeFullIndicators(candles: Candle[], opts: FullIndicatorOpts
     volumeRatioSeries: (() => { const out: number[] = []; if (volumes.length >= 20) for (let i = 19; i < volumes.length; i++) { const avg = volumes.slice(i - 19, i + 1).reduce((a, b) => a + b, 0) / 20; out.push(avg > 0 ? volumes[i] / avg : 1); } return tail(out); })(),
   };
 }
+
+/** The chart's drawn history from a LONGER candle set, the scalars from the analysis set. Every
+ *  array field (candles and each series) is taken from `display`; everything else stays `base`. */
+export function withDisplaySeries<T extends Record<string, any>>(base: T, display: Record<string, any>): T {
+  const out: Record<string, any> = { ...base };
+  for (const k of Object.keys(base)) if (Array.isArray(base[k]) && Array.isArray(display[k]) && (k === 'candles' || k.endsWith('Series'))) out[k] = display[k];
+  return out as T;
+}

@@ -6,7 +6,7 @@ import { fitCalibrationCurve, applyCalibration, coverageCut, type CalBucket, typ
 import { mlPredict, mlPredictH72, mlPredictMeta, mlPredictQuantile, mlConfident, mlPredictDirection, mlPredictTail, tailRiskBucket, tailRiskInfo, buildMLInput } from './ml-predict';
 import { computeAllFeatures, sectorETFForSymbol, type Candle as FullCandle, type FullFeatures } from './scoring-full';
 import { aggregate1HTo4H_ET } from './aggregation';
-import { computeFullIndicators } from './indicators-full';
+import { computeFullIndicators, withDisplaySeries } from './indicators-full';
 import { buildUserPrompt, systemPrompt, parseSetups, type PromptIndicator, type PromptState } from './prompt';
 import { registerTrackedSetups, resolveTrackedSetups, readActiveSetupsForPrompt, readTrackedSetups, voidInvalidGeometrySetups } from './outcome-tracking';
 import { logOpportunities, resolveOpportunityLog, createJournalEntry, updateJournalEntry, deleteJournalEntry, computeAttribution } from './journal';
@@ -149,7 +149,8 @@ const RATE_LIMIT_ANALYZE = 30;   // AI calls per device per hour
 const MAX_ALERTS = 50;           // Max alerts per device
 const MAX_PROMPT_CHARS = 200_000; // ~50K tokens per field; fits within 1M context beta with room for thinking + output
 const MAX_BODY_BYTES = 600_000;   // Max request body size (600KB) — covers system + user prompt + JSON wrapper headroom
-const CHART_BARS = 200;           // Bars the /indicators display route serves (4H: ~33 days). The PROMPT keeps 50.
+const CHART_BARS = 500;           // Bars the /indicators display route serves (4H: ~83 days). The PROMPT keeps 50.
+const CHART_WARMUP = 200;         // Extra history fetched for the display so EMA200 is settled on the first bar shown.
 const MAX_NOTE_LENGTH = 500;     // Max alert note length
 const DEVICE_ID_REGEX = /^[a-zA-Z0-9-]{1,128}$/;
 // The app's picker lists only the current generation (5 / 5.5). The 4.x ids stay accepted so a
@@ -1850,20 +1851,29 @@ export default {
       if (!symbol) return json({ error: 'Missing symbol' }, 400);
       const isCrypto = symbol.endsWith('USDT');
       try {
-        const [{ daily, fourH, oneH }, livePrice] = await Promise.all([
+        const [{ daily, fourH, oneH }, long, livePrice] = await Promise.all([
           fetchAllTimeframesCached(env, symbol, isCrypto),
+          fetchDisplayTimeframesCached(env, symbol, isCrypto),
           fetchLivePrice(symbol, isCrypto).catch(() => null),
         ]);
         if (!daily.length) return json({ error: 'No candles', symbol }, 404);
         // Display window. 50 (the prompt's default) left the chart with ~8 days of 4H bars and
-        // nothing to scroll back to. `?bars=` lets a client ask for less; the ceiling is what the
-        // upstream fetch supplies (1d 260 / 4h 300 / 1h 300 closed bars, `fetchAllTimeframes`).
-        const chartBars = Math.max(50, Math.min(300, Number(url.searchParams.get('bars')) || CHART_BARS));
+        // nothing to scroll back to. The SCALARS (rsi, bias, levels…) come from the same candles the
+        // analysis uses, so the header and the prompt agree; only the drawn candles and series come
+        // from the longer display fetch. `?bars=` lets a client ask for less.
+        const chartBars = Math.max(50, Math.min(CHART_BARS, Number(url.searchParams.get('bars')) || CHART_BARS));
+        const tf = (std: ScoreCandle[], lng: ScoreCandle[], timeframe: '1d' | '4h' | '1h', label: string) => {
+          if (!std.length) return null;
+          const base = computeFullIndicators(std as FullCandle[], { timeframe, label, isCrypto, chartBars });
+          return lng.length > std.length
+            ? withDisplaySeries(base, computeFullIndicators(lng as FullCandle[], { timeframe, label, isCrypto, chartBars }))
+            : base;
+        };
         return json({
           symbol, isCrypto, timestamp: Date.now(), livePrice,
-          daily: computeFullIndicators(daily as FullCandle[], { timeframe: '1d', label: 'Daily', isCrypto, chartBars }),
-          fourH: fourH.length ? computeFullIndicators(fourH as FullCandle[], { timeframe: '4h', label: '4H', isCrypto, chartBars }) : null,
-          oneH: oneH.length ? computeFullIndicators(oneH as FullCandle[], { timeframe: '1h', label: '1H', isCrypto, chartBars }) : null,
+          daily: tf(daily, long.daily, '1d', 'Daily'),
+          fourH: tf(fourH, long.fourH, '4h', '4H'),
+          oneH: tf(oneH, long.oneH, '1h', '1H'),
         });
       } catch (e) {
         return json({ error: `Indicator compute failed: ${e}`, symbol }, 502);
@@ -5765,6 +5775,40 @@ async function fetchAllTimeframesCached(env: { ALERTS: KVNamespace }, symbol: st
     } catch { /* ignore */ }
   }
   return cached?.tf ?? tf;                                             // fetch blipped — serve last-good
+}
+
+// The /indicators chart's longer history: CHART_BARS shown + CHART_WARMUP so the long EMAs are
+// settled on the first bar drawn. Display-only — the prompt, the envelope precheck and the cron
+// keep `fetchAllTimeframes`, so no analysis input changes length.
+async function fetchDisplayTimeframes(symbol: string, isCrypto: boolean): Promise<{ daily: ScoreCandle[]; fourH: ScoreCandle[]; oneH: ScoreCandle[] }> {
+  const n = CHART_BARS + CHART_WARMUP;
+  if (isCrypto) {
+    const [daily, fourH, oneH] = await Promise.all([
+      fetchBinanceKlines(symbol, '1d', n), fetchBinanceKlines(symbol, '4h', n), fetchBinanceKlines(symbol, '1h', n),
+    ]);
+    return { daily, fourH, oneH };
+  }
+  // Stocks: 5y of daily; Yahoo serves 1h up to ~730 days, which aggregates to ~1,000 session 4H bars.
+  const [daily, oneH] = await Promise.all([fetchYahooCandlesTF(symbol, '1d', '5y'), fetchYahooCandlesTF(symbol, '1h', '2y')]);
+  const fourH = oneH.length ? dropInProgress(aggregate1HTo4H_ET(oneH as FullCandle[]), '4h') : [];
+  return { daily, fourH, oneH: oneH.slice(-n) };
+}
+
+async function fetchDisplayTimeframesCached(env: { ALERTS: KVNamespace }, symbol: string, isCrypto: boolean):
+    Promise<{ daily: ScoreCandle[]; fourH: ScoreCandle[]; oneH: ScoreCandle[] }> {
+  const key = `tfcache-display:${symbol}`;
+  let cached: { tf: any; ts: number } | null = null;
+  try { const raw = await env.ALERTS.get(key); if (raw) cached = JSON.parse(raw); } catch { /* ignore */ }
+  if (cached && Date.now() - cached.ts < 60_000) return cached.tf;
+  try {
+    const tf = await fetchDisplayTimeframes(symbol, isCrypto);
+    if (tf.daily.length) {
+      try { await env.ALERTS.put(key, JSON.stringify({ tf, ts: Date.now() }), { expirationTtl: 3600 }); } catch { /* ignore */ }
+      return tf;
+    }
+  } catch { /* fall through */ }
+  // Empty means "draw the standard window": the route falls back to the analysis candles.
+  return cached?.tf ?? { daily: [], fourH: [], oneH: [] };
 }
 
 async function fetchAllTimeframes(symbol: string, isCrypto: boolean): Promise<{ daily: ScoreCandle[]; fourH: ScoreCandle[]; oneH: ScoreCandle[] }> {

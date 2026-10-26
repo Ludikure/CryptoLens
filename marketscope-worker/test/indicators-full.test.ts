@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { computeFullIndicators } from '../src/indicators-full';
+import { computeFullIndicators, withDisplaySeries } from '../src/indicators-full';
 import type { Candle } from '../src/scoring-full';
 
 // Smoke test: confirms the full-indicator port compiles, runs on a realistic series, and emits
@@ -56,6 +56,26 @@ describe('computeFullIndicators', () => {
     expect(w.biasScore).toBe(d.biasScore);
     expect(w.atr!.atr).toBe(d.atr!.atr);
     expect(w.supportResistance).toEqual(d.supportResistance);
+  });
+
+  it('withDisplaySeries draws 500 bars from the long fetch and keeps the analysis scalars', () => {
+    const long = synth(700, 0.3);
+    const std = long.slice(-300);                                   // what the analysis fetch holds
+    const o = { timeframe: '4h' as const, label: '4H', isCrypto: true, chartBars: 500 };
+    const base = computeFullIndicators(std, o);
+    const disp = computeFullIndicators(long, o);
+    const m = withDisplaySeries(base, disp);
+    expect(base.candles.length).toBe(300);
+    expect(m.candles.length).toBe(500);
+    expect(m.candles.at(-1)).toEqual(std.at(-1));                   // same last bar
+    for (const k of ['rsiSeries', 'ema200Series', 'macdLineSeries', 'stochKSeries', 'volumeRatioSeries'] as const) {
+      expect(m[k].length).toBe(500);                                // 200 bars of warm-up: no short series
+    }
+    // Scalars and levels are the analysis's, not the long fetch's.
+    expect(m.rsi).toBe(base.rsi);
+    expect(m.biasScore).toBe(base.biasScore);
+    expect(m.supportResistance).toEqual(base.supportResistance);
+    expect(m.ema200).toEqual(base.ema200);
   });
 
   it('uptrend series leans bullish, downtrend leans bearish', () => {
