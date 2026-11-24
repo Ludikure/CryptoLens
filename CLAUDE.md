@@ -674,7 +674,15 @@ User: *"entering a short after a price bounced after 90 day low is unrealistic."
 **Development passed every SUPPORTED criterion** (−0.22R vs −0.00R, all 24 coins, 9/11 half-years,
 9/9 grid cells, −0.26R vs momentum-matched; shorting AT the low with no bounce +0.31R). **The one
 holdout look (2026 H1, 21 weeks) did not confirm: +0.14R [−0.41, +0.83] → INCONCLUSIVE.** All five
-of my predictions failed. No change to the bot; a forward tag on paper shorts is the next step.
+of my predictions failed. No change to the bot's entries.
+
+**Forward tag deployed** (`4796d9e` on `cal-grader-fix`, `/health` serves it; mirrored into the
+working tree): every new paper short records the state at its signal bar in `entryTags.bounceLow90`
+(`src/paper/bounce-low.ts`, computed after the fill, read by no rule), and `GET /paper` returns
+`forwardTests.bounceLow90` — in-state vs not, with the 30 earlier trades counted as untagged because
+the hypothesis came from them. `bounceLowState` is pinned against `bounce_low_short.py`'s own output
+on 1,160 bars. A gap in the 90-day 4H series records `null` with the reason (Binance.US has one on
+2026-08-31; the box's Binance.com series has none). At deploy all five coins were IN the state.
 
 ### 2026-10-25d — Weekly RSI thresholds, every pair from 20–45 × 50–80: none times the market
 

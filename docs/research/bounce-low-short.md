@@ -160,3 +160,9 @@ points AGAINST skipping these shorts in the current market.
 
 **No change to the bot.** The cheap next step is forward: tag each paper short with this state and
 compare after a few months; the holdout cannot be reused.
+
+**Forward tag live since 2026-11-24** (`4796d9e`): every new paper short carries
+`entryTags.bounceLow90`, and `GET /paper` returns `forwardTests.bounceLow90` (in-state vs not;
+the 30 earlier trades stay untagged because they are where the hypothesis came from). At deploy all
+five bot coins were in the state (low 2.7 days earlier, bounce 3.5–4.8 ATR). Expect it to take many
+months: the state covers ~8% of bars, so the in-state count will grow by a trade or two a month.
