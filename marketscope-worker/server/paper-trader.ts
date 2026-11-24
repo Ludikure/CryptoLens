@@ -14,7 +14,8 @@
 import WsClient from 'ws';
 import cron from 'node-cron';
 import type { Env } from '../src/index';
-import { buildOpportunityBook, pushToActiveDevices } from '../src/index';
+import { buildOpportunityBook, pushToActiveDevices, fetchBinanceKlines } from '../src/index';
+import { bounceLowState, BOUNCE_LOW_DEF } from '../src/paper/bounce-low';
 import { DEFAULT_STRUCTURE } from '../src/trading/generator';
 import { DEFAULT_LIMITS } from '../src/trading/sizing';
 import { OrderBook } from '../src/paper/book';
@@ -67,6 +68,21 @@ async function upsert(env: Env, p: Position): Promise<void> {
       realized_r = excluded.realized_r, pnl_usd = excluded.pnl_usd, data = excluded.data`)
     .bind(p.id, p.symbol, p.productId, p.status, p.openedAt, p.exitAt ?? null, p.exitReason ?? null,
           p.realizedR ?? null, p.pnlUsd ?? null, JSON.stringify(p)).run();
+}
+
+/** The state at the 4H close that produced the signal. Best-effort: a failure is recorded, never thrown. */
+async function entryTags(symbol: string, nowMs: number): Promise<NonNullable<Position['entryTags']>> {
+  try {
+    const k = await fetchBinanceKlines(symbol, '4h', 600);          // completed bars only (dropInProgress)
+    const tag = bounceLowState(k.map(c => ({ time: c.time, high: c.high, low: c.low, close: c.close })));
+    if (!tag) return { bounceLow90: null, error: `fewer than ${BOUNCE_LOW_DEF.windowBars} contiguous 4H bars (got ${k.length})` };
+    // The signal bar is the one that closed at the latest 4H boundary; anything older is stale data.
+    const expected = Math.floor(nowMs / BOUNCE_LOW_DEF.barMs) * BOUNCE_LOW_DEF.barMs - BOUNCE_LOW_DEF.barMs;
+    if (tag.barTime !== expected) return { bounceLow90: null, error: `stale 4H data: last bar ${new Date(tag.barTime).toISOString()}` };
+    return { bounceLow90: tag };
+  } catch (e) {
+    return { bounceLow90: null, error: String(e).slice(0, 200) };
+  }
 }
 
 async function logEvent(env: Env, kind: string, symbol: string | null, detail: any): Promise<void> {
@@ -232,6 +248,8 @@ export function startPaperTrader(env: Env): void {
         const b = books.get(c.productId);
         if (!b) { outcomes.push(`${it.symbol}: no book`); await logEvent(env, 'rejected', it.symbol, { reason: 'no book' }); continue; }
         const ev = sim.openShort(it, c.productId, c.contractSize, b, nowMs);
+        // Recorded AFTER the fill, so it cannot influence the entry (forward test, bounce-low-short.md).
+        if (ev.kind === 'opened') ev.position.entryTags = await entryTags(it.symbol, nowMs);
         await handle(ev);
         outcomes.push(ev.kind === 'opened' ? `${it.symbol}: opened ${ev.position.contracts}x` : `${it.symbol}: ${ev.kind === 'rejected' ? ev.reason : ev.kind}`);
       }

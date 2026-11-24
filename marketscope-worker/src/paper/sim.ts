@@ -14,6 +14,8 @@
 //           contracts.
 // What it cannot model, stated: the paper order removes no liquidity and holds no queue priority.
 
+import type { BounceLowTag } from './bounce-low';
+
 export interface Intent {
   symbol: string;
   direction: 'SHORT';
@@ -49,6 +51,8 @@ export interface Position {
   pnlUsd?: number;             // net of fees
   realizedR?: number;          // pnlUsd / riskUsd
   intent: Intent;
+  /** Market state at entry, RECORDED for forward tests; never read by any entry or exit rule. */
+  entryTags?: { bounceLow90?: BounceLowTag | null; error?: string };
 }
 
 export interface Fees { takerRate: number; perContractUsd: number }

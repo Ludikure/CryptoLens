@@ -11,6 +11,7 @@ import { buildUserPrompt, systemPrompt, parseSetups, type PromptIndicator, type 
 import { registerTrackedSetups, resolveTrackedSetups, readActiveSetupsForPrompt, readTrackedSetups, voidInvalidGeometrySetups } from './outcome-tracking';
 import { logOpportunities, resolveOpportunityLog, createJournalEntry, updateJournalEntry, deleteJournalEntry, computeAttribution } from './journal';
 import { paperStats } from './paper/sim';
+import { bounceLowSplit } from './paper/bounce-low';
 import { forecastVol, bandMultipliers } from './vol';
 import { positionRisk } from './risk-engine';
 import { computeRiskStates } from './risk-states';
@@ -2527,6 +2528,7 @@ export default {
           books: g?.books?.() ?? {},
           closed: closed.slice(0, 100),
           stats,
+          forwardTests: { bounceLow90: bounceLowSplit(closed) },
           backtestReference: { meanR: 0.22, note: 'walk-forward backtest on these symbols, max 3 open, 2021-2026H1 — the reference the paper line is drawn beside, not a promise' },
           events: ((events as any).results || []).map((e: any) => ({ ...e, detail: safeParse(e.detail) })),
         });
@@ -5683,7 +5685,7 @@ async function fetchFapiCloses(symbol: string, limit: number): Promise<number[]>
   return (await fetchBybitKlines(symbol, '1h', limit)).map(c => c.close);
 }
 
-async function fetchBinanceKlines(symbol: string, interval: string, limit: number): Promise<ScoreCandle[]> {
+export async function fetchBinanceKlines(symbol: string, interval: string, limit: number): Promise<ScoreCandle[]> {
   const proxied = await fetchProxyKlines(symbol, interval, limit);    // TrueNAS (Binance-native) first
   if (proxied) return dropInProgress(proxied.map((k: any) => ({ time: k[0], open: +k[1], high: +k[2], low: +k[3], close: +k[4], volume: +k[5] })), interval);
   try {
