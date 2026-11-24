@@ -421,6 +421,7 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/weekly_hma20_holdout.py` | Single-rule holdout / forward test of weekly close > Hull MA 20 from 2025-12-29; re-run when price data is extended (final reading 2027-12-27). Reading 1: MIXED. See `docs/research/weekly-hma20-holdout.md` |
 | `ml-training/longhist_download.py` | Downloads 132 long-history instruments (Yahoo via yfinance: 23 indices incl. S&P 500 from 1927, 49 US stocks from 1962, 18 funds, 22 front-month futures; FRED: 20 FX pairs from 1971) → `flow_data/ext/longhist/` |
 | `ml-training/weekly_trend_ood.py` | Weekly trend rules out of domain on those 152 series (FX both ways), rules fixed from crypto — HMA20 DOES NOT GENERALISE (1/5 groups, S&P 1/10 decades); SMA40 PARTIAL (~+1%/yr on indices and FX, drawdown −46% vs −65%). See `docs/research/weekly-trend-out-of-domain.md` |
+| `ml-training/bounce_low_short.py` | The paper bot's short (1 ATR / 5R / 72h, `_payoff`) after a bounce off a fresh 90-day low, 24 symbols, `power` / `dev` / `holdout` — development SUPPORTED (−0.22R vs −0.00R, 24/24 coins), holdout not confirmed (+0.14R, 21 weeks) → INCONCLUSIVE. See `docs/research/bounce-low-short.md` |
 | `ml-training/weekly_rsi_grid.py` | Weekly RSI buy-below-E / sell-above-X grid (E 20–45 × X 50–80, 42 cells) on the 152 long-history series with a grid-level max-statistic null, plus crypto descriptive — 0 of 42 work; all-series medians within ±0.4%/yr, grid p 0.454; FX negative in every cell; RSI < 40 → > 60 −0.25% (BTC −12%). See `docs/research/weekly-rsi-threshold-grid.md` |
 | `ml-training/stock_replication.py` | Bulkowski patterns, Grimes template / Anti / streaks, Nison candlesticks incl. true-gap patterns on daily bars of 63 US stocks 2009-2025 (+68-stock replication panel), next-open entry, gap-aware stops, 0.05% cost; Bulkowski-style ultimate-move vs same-momentum day — 1 of 88 SUPPORTED (broadening bottom LONG, holdout too small); see `docs/research/stock-replication.md` |
 | `ml-training/planted_signal_test.py` | Planted-signal power test of the stock pipeline: placebo false-positive rate (0-3.5%), price-level planted drifts through the real simulator and control, 88-cell placebo families — v1 understates edges ~22% and has an asymmetric direction bar. See `docs/research/planted-signal-test.md` |
@@ -657,6 +658,23 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-11-23 — Paper trader review, and "skip shorts after a bounce off a 90-day low": INCONCLUSIVE
+
+Paper bot as of 2026-11-21 (read from the box's D1): 30 real trades, all shorts, +18.5R, **+0.62R
+per trade** (95% CI −0.24 to +1.47), equity **$28,077 (+12.3%)**; 5 of the 30 reached the 5R target,
+including the first BTC trade. The bogus stale-print XRP row (−$169.85) was deleted at the user's
+request. Post-mortem: winners and losers are indistinguishable at entry; 0 of 17 stopped trades
+would have reached target later; shorting every 4H close on the same coins in the same weeks made
++0.29R, and the bot beat random same-coin same-week shorts by only +0.15R (67% of draws). The bear
+market did most of the work.
+
+User: *"entering a short after a price bounced after 90 day low is unrealistic."* Pre-declared at
+`fd6558a` ([[bounce-low-short]]): the bot's 1 ATR / 5R / 72h short through `_payoff`, 24 symbols.
+**Development passed every SUPPORTED criterion** (−0.22R vs −0.00R, all 24 coins, 9/11 half-years,
+9/9 grid cells, −0.26R vs momentum-matched; shorting AT the low with no bounce +0.31R). **The one
+holdout look (2026 H1, 21 weeks) did not confirm: +0.14R [−0.41, +0.83] → INCONCLUSIVE.** All five
+of my predictions failed. No change to the bot; a forward tag on paper shorts is the next step.
 
 ### 2026-10-25d — Weekly RSI thresholds, every pair from 20–45 × 50–80: none times the market
 

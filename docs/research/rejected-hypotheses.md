@@ -5,6 +5,20 @@ re-proposing anything** — "did we try X?" lives here. Methodology for all of t
 [[edge-methodology]]. When something here gets revived and works, move it to its own note
 and link back.
 
+## Skip shorts entered after a bounce off a fresh 90-day low — INCONCLUSIVE 2026-11-23
+[[bounce-low-short]], pre-declared `fd6558a`. The paper bot's 1 ATR / 5R / 72h short, take-all on
+24 symbols; state = 90-day low set ≤ 7 days ago and close ≥ 2 ATR above it.
+```
+development 2020-2025   state -0.216R [-0.349, -0.077]  rest -0.001R   24/24 coins, 9/11 half-years, 9/9 grid
+                        vs momentum-matched -0.258R   at the low, no bounce +0.305R   target hit 5.7% vs 10.4%
+holdout 2026 H1 (once)  state +0.143R [-0.405, +0.834]  rest +0.077R   21 weeks           <- did not confirm
+```
+Development passed every SUPPORTED criterion; the holdout did not confirm, so INCONCLUSIVE by the
+rule. Not a rejection: a strong development result that a short holdout could neither confirm nor
+contradict. The periods where it did not lose (2022H2, 2025H2, 2026 H1) were falling markets, and
+so is the current one; 2022H1 also fell and it lost there. Do not gate the bot on it; a forward tag
+on paper shorts is the next step.
+
 ## Liquidation clusters as MAGNETS (price is drawn to liquidity) — NO SUPPORT 2026-09-20
 [[liquidation-magnet]], pre-declared `e75ecf8`. Does price REACH a cluster more often than a
 same-distance, same-occupancy visited price? 1,070 events, 25,974 candidate buckets, 10 symbols.

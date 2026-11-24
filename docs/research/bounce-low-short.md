@@ -1,6 +1,10 @@
 # Pre-declared: shorting after a bounce off a fresh 90-day low
 
-**Status: PRE-DECLARED 2026-11-23, not yet run.**
+**Status: DONE 2026-11-23. Pre-declared and committed at `fd6558a`; no amendments. Result:
+INCONCLUSIVE. Development (2020–2025) passed every SUPPORTED criterion: shorts after a bounce off a
+fresh 90-day low −0.22R vs −0.00R for other shorts, all 24 coins negative, 9 of 11 half-years, 9 of
+9 grid cells. The one holdout look (2026 H1, 21 weeks) did not confirm: +0.14R [−0.41, +0.83]. All
+five of my predictions failed. No change to the paper bot.**
 
 Related: [[live-validation]] (the paper trader), [[flow-presample-h3-h4]] (H3: price recovers after
 a liquidation cascade, the most consistent directional lead here), [[conditional-direction-search]],
@@ -97,3 +101,62 @@ Only SUPPORTED plus a confirming holdout would justify a gate in the paper bot, 
 be a separate decision for the user. Any other verdict leaves the bot's entry rule as it is.
 
 `ml-training/bounce_low_short.py` (`power` / `dev` / `holdout`).
+
+## Results
+
+### Development, 2020-01 → 2025-12-28 (24 symbols)
+
+| | n | weeks | mean net R | 95% CI | median | target hit |
+|---|---:|---:|---:|---|---:|---:|
+| **state** (low ≤ 7d, bounce ≥ 2 ATR) | 19,700 | 139 | **−0.216** | [−0.349, −0.077] | −1.04 | 5.7% |
+| rest | 240,742 | | −0.001 | | −1.05 | 10.4% |
+| **state − rest** | | | **−0.215** | [−0.350, −0.075] | | |
+
+| criterion | needed | got |
+|---|---|---|
+| E_state CI upper < 0 | yes | −0.077 ✔ |
+| Δ ≤ −0.10R, CI upper < 0 | yes | −0.215, −0.075 ✔ |
+| half-years negative (≥ 20 events) | ≥ 8 of 11 | **9 of 11** ✔ (2022H2 +0.04, 2025H2 +0.08) |
+| bot's 5 coins negative | yes | −0.214 [−0.384, −0.048] vs rest −0.057 ✔ |
+| grid cells negative | ≥ 7 of 9 | **9 of 9** (−0.14 to −0.25R) ✔ |
+
+**Development verdict: SUPPORTED.** Diagnostics run after the verdict, before the holdout,
+development only: all 24 symbols negative (−0.05 to −0.59R); leave-one-symbol-out −0.20 to
+−0.23R; excluding ICP's flat-filled 2022 stretch changes nothing (−0.216).
+
+- **Control 2**, state minus the momentum-matched cell: **−0.258R** [−0.393, −0.115]. The 90-day-low
+  context matters beyond the bounce's own momentum.
+- **Control 3**, shorting a fresh low with no bounce (< 1 ATR): **+0.305R** (n 2,709). Shorting AT the
+  low paid; shorting after the bounce lost.
+- **Mechanism:** the stop is hit equally often (67.6% vs 67.5%). What differs is the target: 5.7% vs
+  10.4%. After a bounce, the 5R target sits beyond the fresh low, and price rarely gets there within
+  72h.
+
+### Holdout, 2025-12-29 → 2026-07-28 (one look)
+
+| | n | weeks | mean net R | 95% CI | target hit |
+|---|---:|---:|---:|---|---:|
+| state | 3,403 | 21 | **+0.143** | [−0.405, +0.834] | 10.9% |
+| rest | 25,830 | | +0.077 | | 10.6% |
+| state − rest | | | +0.066 | [−0.393, +0.637] | |
+
+Bot's 5 coins +0.134R (rest +0.078); 10 of 23 symbols negative. **Not confirmed → final verdict
+INCONCLUSIVE**, as the rule states.
+
+### Predictions
+
+All five failed: (1) not INCONCLUSIVE on development; (2) Δ was negative, not positive; (3) control 2
+was −0.26R, not ~0; (4) shorting at the low did BETTER than after the bounce; (5) the half-years
+agreed (9 of 11).
+
+### Reading
+
+Six years of development data say these shorts lose about 0.2R each, consistently, on every coin.
+Seven months of holdout say they did not in 2026 H1, with a CI too wide (±0.6R, 21 weeks) to
+contradict development either. Note the periods where the state did NOT lose: 2022H2, 2025H2, the
+2026 holdout and the Sep–Nov 2026 Coinbase look are all falling markets. But 2022H1 also fell and the
+state lost there (−0.22R). So "it only fails in bears" is a post-hoc reading, not a finding, and it
+points AGAINST skipping these shorts in the current market.
+
+**No change to the bot.** The cheap next step is forward: tag each paper short with this state and
+compare after a few months; the holdout cannot be reused.
