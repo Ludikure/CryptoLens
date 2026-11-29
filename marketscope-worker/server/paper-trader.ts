@@ -25,7 +25,11 @@ import { intentsFromBook, DEFAULT_INTENT_GATE } from '../src/paper/intents';
 
 const WS_URL = 'wss://advanced-trade-ws.coinbase.com';
 const PRODUCTS_URL = 'https://api.coinbase.com/api/v3/brokerage/market/products?product_type=FUTURE&limit=250';
-const SYMBOLS = (process.env.PAPER_SYMBOLS || 'BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT,ADAUSDT').split(',').map(s => s.trim()).filter(Boolean);
+// ADA dropped 2026-11-29 (user's call on measured execution): its five stops filled on average 0.144R
+// past the stop on the thin ADA-*-CDE book, against ~0.03R on BTC/ETH/SOL/XRP, so losses ran −1.26R
+// vs −1.13R — a cost the backtest never charged ADA. An ADA position already open keeps its feed
+// (wantedProducts includes open positions) and is managed to its exit.
+const SYMBOLS = (process.env.PAPER_SYMBOLS || 'BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT').split(',').map(s => s.trim()).filter(Boolean);
 const START_EQUITY = Number(process.env.PAPER_EQUITY || 25_000);
 const RISK = Number(process.env.PAPER_RISK || 0.02);
 const HALT_DRAWDOWN = Number(process.env.PAPER_HALT_DD || 0.25);      // halt new entries past −25%
