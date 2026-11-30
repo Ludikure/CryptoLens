@@ -659,6 +659,19 @@ Reverse-chronological log of major architectural changes. New sessions should sc
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
 
+### 2026-11-29 — Paper trader drops ADA: its stops fill worse than the backtest charges
+
+User: *"Ok drop ada"*, after the paper bot gave back ~$2.8k in 12 straight stops since Nov 21
+(3 correlated bursts, inside the backtest's −$17k drawdown). Measured on the box's closed stops:
+ADA fills **0.144R past the stop** on the thin `ADA-*-CDE` book against ~0.03R on BTC/ETH/SOL/XRP,
+so its losses run −1.26R vs −1.13R, a cost no backtest charged. `server/paper-trader.ts` default
+`PAPER_SYMBOLS` is now `BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT` (no box env override exists). An open
+position keeps its feed after a restart (`wantedProducts` includes open positions). The one open
+ADA short had already been closed manually at 18:52 UTC, +0.91R / +$213, before the deploy.
+**Deployed `97be9e9` (cal-grader-fix)** by the user's command; `/health` serves it and the log reads
+`started: BTCUSDT,ETHUSDT,SOLUSDT,XRPUSDT … 0 open restored`. Record at deploy: 43 closed,
+equity **$25,515 (+2.1%)**. Mirrored into the working tree.
+
 ### 2026-11-23 — Paper trader review, and "skip shorts after a bounce off a 90-day low": INCONCLUSIVE
 
 Paper bot as of 2026-11-21 (read from the box's D1): 30 real trades, all shorts, +18.5R, **+0.62R
