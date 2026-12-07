@@ -1,6 +1,10 @@
 # Pre-declared: large BTC inflows into offshore exchanges → BTC over the next 4h / 24h / 72h
 
-**Status: pre-declared 2026-12-07, not yet run.** Results will follow this section unedited.
+**Status: DONE 2026-12-07. Pre-declared and committed at `7915d39`; no amendments. Result:
+INCONCLUSIVE; the holdout was not opened. The pooled development excess (24h −0.88% [−1.31, −0.46])
+comes from 2020–22 only; 2023–25 runs the other way (+0.35%), the SHORT's net median is negative, and
+a post-hoc same-week control shrinks the 2020–22 effect to −0.1/−0.2% with every CI across zero.
+Large inflows mark bad WEEKS; the inflow hour is not a better short than any other hour that week.**
 
 Related: [[whale-exchange-flows-feasibility]] (step 1, how the series was built),
 [[exchange-flow-direction]] and [[exchange-flow-mechanism]] (the daily vendor-aggregate tests),
@@ -108,3 +112,77 @@ median 0.30%** (0.23–0.47%), MDE at 80% ≈ 0.43%. So:
 5. 2020–22 shows a larger effect than 2023–25 (coverage was better then).
 
 `ml-training/whale_inflow_test.py` (`events` / `power` / `dev` / `holdout`).
+
+## Results
+
+### Development, 2020-01-01 → 2025-12-28 (primary: major nine, exchange-hours ≥ 1,000 BTC)
+
+1,644 event hours, 270 weeks. Control pool mean fwd24 +0.110% vs all hours +0.114% (sanity passes);
+the events' matched cells average +0.559% (events sit in strong half-years, 2020–21).
+
+| h | mean excess | 95% CI | median excess | P(down) vs control | SHORT net mean / median |
+|---|---:|---|---:|---|---|
+| 4h | −0.147% | [−0.284, −0.016] | −0.060% | 0.515 vs 0.469 | −0.068% / −0.138% |
+| **24h** | **−0.878%** | **[−1.305, −0.455]** | −0.463% | 0.492 vs 0.435 | +0.148% / **−0.204%** |
+| 72h | −1.489% | [−2.515, −0.458] | −0.638% | 0.501 vs 0.410 | +0.234% / −0.162% |
+
+| criterion | needed | got |
+|---|---|---|
+| 24h excess ≤ −0.20%, CI upper < 0 | yes | −0.878, −0.455 ✔ |
+| median 24h excess < 0 | yes | −0.463 ✔ |
+| SHORT net mean AND median > 0 | yes | +0.148 / **−0.204 ✘** |
+| 24h excess < 0 in both halves | yes | 2020–22 −1.126 ✔, **2023–25 +0.346 ✘** |
+| 4h and 72h excess < 0 | yes | ✔ |
+
+**Development verdict: INCONCLUSIVE** (not NOT SUPPORTED: the CI lower bound is far below −0.20%).
+Holdout not opened, as the rule states.
+
+By year (24h excess): 2020 −0.56%, 2021 −1.53%, 2022 −1.15%, **2023 +0.65%, 2024 +0.14%, 2025 +0.08%**.
+
+| half | hours / weeks | 4h | 24h | 72h |
+|---|---|---:|---:|---:|
+| 2020–22 | 1,367 / 153 | −0.184% | −1.126% [−1.627, −0.633] | −2.004% |
+| 2023–25 | 277 / 117 | +0.033% | +0.346% [−0.050, +0.746] | +1.055% [+0.307, +1.881] |
+
+In the 2020–22 half the control pool's mean is +0.424% against +0.076% for all hours. Events are so
+dense there (1,367 hours in 153 weeks) that excluding 72h after each removes much of the sample, and
+what it removes had low returns. Per the standing rule, a control that far from take-all is a warning;
+the post-hoc check below is what it called for.
+
+**Secondary (reported, not judged):**
+- ≥ 5,000 BTC: 186 hours / 79 weeks, 24h −0.996% [−1.722, −0.204], P(down) 0.597 vs 0.484, SHORT net
+  +0.79% mean / +0.46% median — but 171 of the 186 hours are 2020–22.
+- Sender-cluster unit: 1,415 hours, 24h −0.852% [−1.309, −0.418], the same as the primary.
+- Kraken alone (2023–25 only): 24h +0.385% [−0.094, +0.916], the same sign as the major nine in 2023–25.
+
+### Post-hoc diagnostic (after the verdict; development only; not part of the rule)
+
+The half-year × momentum control cannot absorb inflows bunching inside crash weeks. Compare each event
+hour with the other hours of the SAME calendar week instead. This control also absorbs any slow effect the
+inflow itself has on its week, so it is conservative.
+
+| control | 4h | 24h | 72h |
+|---|---:|---:|---:|
+| same week | −0.073% [−0.206, +0.050] | −0.112% [−0.511, +0.239], median +0.023% | +0.070% |
+| same week × past-24h tercile | −0.099% [−0.237, +0.033] | −0.202% [−0.634, +0.199], median −0.032% | −0.166% |
+| … 2020–22 only, same week × tercile | −0.115% | −0.210% [−0.701, +0.239] | −0.180% |
+
+Within its week, an inflow hour is followed by ordinary returns. The −0.9% came from WHICH weeks
+whales deposited in (the 2021 and 2022 sell-offs), not from the hour they did it.
+
+### Predictions
+
+1. INCONCLUSIVE — held.
+2. 24h excess between −0.05% and −0.25% — failed (−0.88%; within-week it is −0.11 to −0.20%).
+3. SHORT net mean negative — failed on the mean (+0.15%), held on the median (−0.20%).
+4. ≥ 5,000 more negative than ≥ 1,000 — held at 4h and 24h, not at 72h.
+5. 2020–22 larger than 2023–25 — held, and the sign flipped.
+
+### Reading
+
+Watching large offshore deposits does not time BTC. In 2020–22 they arrived during sell-offs that
+kept going for days, so they read as bearish against a coarse control; within the week they arrived
+in, they carry nothing, and since 2023 they have been followed by slightly BETTER returns. Coverage
+has fallen from 57% to 19% of vendor inflow volume while Coinbase and the ETFs took over the flow, so
+the instrument is also going blind. Closed as a lead. Untested and not recommended: outflows (the
+change trap), Coinbase (no public addresses).

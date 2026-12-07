@@ -421,6 +421,8 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/weekly_hma20_holdout.py` | Single-rule holdout / forward test of weekly close > Hull MA 20 from 2025-12-29; re-run when price data is extended (final reading 2027-12-27). Reading 1: MIXED. See `docs/research/weekly-hma20-holdout.md` |
 | `ml-training/longhist_download.py` | Downloads 132 long-history instruments (Yahoo via yfinance: 23 indices incl. S&P 500 from 1927, 49 US stocks from 1962, 18 funds, 22 front-month futures; FRED: 20 FX pairs from 1971) → `flow_data/ext/longhist/` |
 | `ml-training/weekly_trend_ood.py` | Weekly trend rules out of domain on those 152 series (FX both ways), rules fixed from crypto — HMA20 DOES NOT GENERALISE (1/5 groups, S&P 1/10 decades); SMA40 PARTIAL (~+1%/yr on indices and FX, drawdown −46% vs −65%). See `docs/research/weekly-trend-out-of-domain.md` |
+| `ml-training/whale_*.py` | Whale exchange flows from the public chain (`whale_bq` / `whale_extract` / `whale_download` BigQuery extract into dataset `whale_flows`; `whale_labels` PoR seeds + co-spend + deposit sweeps, full-history and point-in-time; `whale_events` / `whale_episodes` / `whale_coverage` / `whale_pit_compare` / `whale_we_check` diagnostics); data in `flow_data/ext/whale/`. See `docs/research/whale-exchange-flows-feasibility.md` |
+| `ml-training/whale_inflow_test.py` | Offshore exchange-hours ≥ 1,000 BTC (point-in-time) → BTC 4h/24h/72h vs momentum-matched hours, `events` / `power` / `dev` / `holdout` — INCONCLUSIVE (2020–22 −1.1%, 2023–25 +0.35%; within-week ≈ 0). See `docs/research/whale-inflow-test.md` |
 | `ml-training/bounce_low_short.py` | The paper bot's short (1 ATR / 5R / 72h, `_payoff`) after a bounce off a fresh 90-day low, 24 symbols, `power` / `dev` / `holdout` — development SUPPORTED (−0.22R vs −0.00R, 24/24 coins), holdout not confirmed (+0.14R, 21 weeks) → INCONCLUSIVE. See `docs/research/bounce-low-short.md` |
 | `ml-training/weekly_rsi_grid.py` | Weekly RSI buy-below-E / sell-above-X grid (E 20–45 × X 50–80, 42 cells) on the 152 long-history series with a grid-level max-statistic null, plus crypto descriptive — 0 of 42 work; all-series medians within ±0.4%/yr, grid p 0.454; FX negative in every cell; RSI < 40 → > 60 −0.25% (BTC −12%). See `docs/research/weekly-rsi-threshold-grid.md` |
 | `ml-training/stock_replication.py` | Bulkowski patterns, Grimes template / Anti / streaks, Nison candlesticks incl. true-gap patterns on daily bars of 63 US stocks 2009-2025 (+68-stock replication panel), next-open entry, gap-aware stops, 0.05% cost; Bulkowski-style ultimate-move vs same-momentum day — 1 of 88 SUPPORTED (broadening bottom LONG, holdout too small); see `docs/research/stock-replication.md` |
@@ -658,6 +660,26 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-12-07 — Whale deposits into offshore exchanges, from our own chain labels: INCONCLUSIVE, and the effect was which week
+
+User: *"explore if we can figure from blockchain if certain whales moved a lot of BTC to or away from
+exchanges."* Step 1 (`docs/research/whale-exchange-flows-feasibility.md`, a subagent, no prices read):
+every 2020+ transaction moving ≥ 99 BTC extracted from `bigquery-public-data.crypto_bitcoin` into the
+user's project (dataset `whale_flows`, 3.67M tx, 400 GB billed, inside December's free TB); exchange
+labels from published proof-of-reserves lists (OKX 6,724, Bitstamp 482, Binance 106, Bybit, HTX) plus
+DefiLlama and Bitwise ETF wallets, expanded by co-spending to ~1.57M addresses (WalletExplorer agrees
+59–60/60). **Coinbase publishes no addresses, so Coinbase and every spot-ETF flow are invisible**;
+coverage of Coin Metrics' inflow volume falls from 57% (2022) to 19% (2026). Outflows are unusable (22%
+of apparent large withdrawals are the exchange's own change).
+
+Step 2, pre-declared at `7915d39` (`docs/research/whale-inflow-test.md`): point-in-time inflows into
+the nine big offshore exchanges, exchange-hours ≥ 1,000 BTC, recognised within 24h, exchange-to-exchange
+hops dropped, entry 1–2h after recognition, vs half-year × momentum-matched hours. Development 2020–25:
+24h excess **−0.88% [−1.31, −0.46]** on 1,644 hours / 270 weeks, but 2020–22 only (−1.13%); **2023–25
++0.35%**, and the short's net median is negative → **INCONCLUSIVE**, holdout not opened. Post-hoc
+same-week control: −0.11% / −0.20%, CIs across zero. Whales deposited during the 2021–22 sell-offs;
+the hour itself times nothing. Closed. No code change.
 
 ### 2026-11-29 — Paper trader drops ADA: its stops fill worse than the backtest charges
 

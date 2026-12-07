@@ -5,6 +5,21 @@ re-proposing anything** — "did we try X?" lives here. Methodology for all of t
 [[edge-methodology]]. When something here gets revived and works, move it to its own note
 and link back.
 
+## Large BTC inflows into offshore exchanges predict declines (whale deposits) — INCONCLUSIVE 2026-12-07
+[[whale-inflow-test]], pre-declared `7915d39`; series built from the public chain with our own
+point-in-time exchange labels ([[whale-exchange-flows-feasibility]]: OKX/Binance/Bybit/Bitstamp/HTX
+reserve lists + co-spend expansion, 400 GB BigQuery). Exchange-hours ≥ 1,000 BTC, major nine
+offshore exchanges, entry 1–2h after recognition, vs half-year × momentum-matched hours.
+```
+development 2020-2025   24h excess -0.878% [-1.305, -0.455]  median -0.463%  1,644 hours / 270 weeks
+  2020-22               -1.126%     2023-25  +0.346% [-0.050, +0.746]   <- sign flips
+  SHORT net             mean +0.148%  median -0.204%                     <- fails the net bar
+post-hoc same-week ctl  24h -0.112% [-0.511, +0.239]   4h -0.073%        <- the effect was WHICH WEEK
+```
+Inflows bunch in sell-off weeks; the hour itself carries nothing within its week, and since 2023 the
+sign is positive. Coverage has fallen to 19% of vendor inflow volume (Coinbase/ETFs unobservable).
+Holdout not opened. Closed; don't re-propose whale-alert style inflow signals without Coinbase data.
+
 ## Skip shorts entered after a bounce off a fresh 90-day low — INCONCLUSIVE 2026-11-23
 [[bounce-low-short]], pre-declared `fd6558a`. The paper bot's 1 ATR / 5R / 72h short, take-all on
 24 symbols; state = 90-day low set ≤ 7 days ago and close ≥ 2 ATR above it.
