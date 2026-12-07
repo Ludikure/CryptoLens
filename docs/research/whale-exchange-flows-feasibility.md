@@ -1,5 +1,7 @@
 # Whale exchange flows from the public chain — FEASIBILITY (step 1 of 2)
 
+> **2026-12-07: the BigQuery dataset `whale_flows` has been DELETED** (the user wants zero cloud cost). The flattened copies of every table are local in `ml-training/flow_data/ext/whale/local/` (`flat_*.csv.gz`) and `cache/`, and the whole pipeline runs from them. Re-extracting would scan ~400 GB.
+
 **Status: feasibility only, 2026-12-07. No price data was read at any point** — no returns, no price joins,
 no "does it work" look. The Coin Metrics file used for coverage was fetched with the flow columns only.
 Step 2 (a pre-declared test of whether these events predict BTC) has not been written.
