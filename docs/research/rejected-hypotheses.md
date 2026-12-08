@@ -5,6 +5,19 @@ re-proposing anything** — "did we try X?" lives here. Methodology for all of t
 [[edge-methodology]]. When something here gets revived and works, move it to its own note
 and link back.
 
+## Daily order-book depth (Vision bookDepth, lagged 2 days) as crypto-model features (v16) — REJECTED 2026-12-08
+[[ml-v16-depth-taker]], pre-declared `ab50e8a`. v14's exact configuration (B) vs the same plus five depth
+features (D: log depth within ±1% / ±5%, imbalance at 1% / 5%, depth vs its 30-day median), three
+walk-forward folds 2024-07 → 2026-09, ~20k rows each.
+```
+mean dAUC D - B   -0.0012 [-0.0031, +0.0005]   folds -0.0018 / +0.0001 / -0.0020   (noise columns: +0.0005)
+depth share of D's splits  1.0%
+taker/clamp fix, B(v16) - B(v15)   +0.0007 / +0.0005 / +0.0000
+```
+Indistinguishable from Gaussian noise columns. Liquidity and size are already in volume and ATR. Don't
+re-propose daily or lagged depth; intraday depth at ±1% cannot be served (the live book is too shallow on
+BTC/ETH). The taker fix stays as a correctness fix.
+
 ## Retrain v14's configuration on fresh data to fix its Oct–Nov shortfall (v15) — REJECTED 2026-12-08
 [[ml-v15-retrain-2026-12]], pre-declared `4cd7bee`, Amendment A1 (run 1 invalid: stale Vision 404 cache
 dropped June 2026; fixed `dbf8b1f`, full regen, same test re-run). Held-out 2026-10-01 → 12-05, 4,745 rows.

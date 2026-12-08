@@ -282,7 +282,7 @@ Economic events split into RECENTLY RELEASED (with actuals, beat/miss) and UPCOM
 
 `goodR = fwdMaxFavR >= 1.5` — probability of a ≥1.5 ATR favorable move within the forward window. **The label is direction-aware** (`computeFwdMaxFavRDirectional`, BacktestEngine.swift:1022-1026): bias-aligned bars score the excursion in the bias direction, neutral / conflict bars the max of both. (Documented as "direction-agnostic" until 2026-10-11, when the live grader was found scoring max-of-both for every row.) **That window is counted in BARS, not hours, and the two markets differ by 5× (measured 2026-08-26, plan step 4.4):** 6 bars is exactly **24h on crypto** but a median of **120h (5 days) on stocks**, because a stock 4H bar is ET-session aggregated. The 72h persistence head is likewise 72h on crypto and **312h (13 days) on stocks**. Consequences: the stock model predicts a ~5-day excursion, and **no crypto↔stock comparison of any forward metric is valid** — which independently invalidates Part 8's cross-market replication claim. Not converted (that would change every stock label and force a retrain); `fwdSpanHours` now records the actual elapsed hours per row so the units are a fact rather than an inference. The LLM determines direction from momentum; ML answers "trade or not?"
 
-- **Crypto model (v14, retrained 2026-07-06):** LightGBM depth=4, 150 trees — 77 symbols, 145,045 daily-downsampled bars from the full-coverage derivatives regen (`csv_exports_v14`), **WF AUC 0.674** (folds 0.672/0.670/0.678), top-decile precision 76.6%. Config challengers (d5/d6-class) and the pruned-71 feature set all failed the pre-declared ship bar → incumbent config on the FULL (110-feature) set shipped. **A v15 retrain (same config, fresh regen to 2026-09-29) failed its pre-declared bar on Oct–Dec 2026 (2026-12-08, −0.0085 AUC); v14 stays.**
+- **Crypto model (v14, retrained 2026-07-06):** LightGBM depth=4, 150 trees — 77 symbols, 145,045 daily-downsampled bars from the full-coverage derivatives regen (`csv_exports_v14`), **WF AUC 0.674** (folds 0.672/0.670/0.678), top-decile precision 76.6%. Config challengers (d5/d6-class) and the pruned-71 feature set all failed the pre-declared ship bar → incumbent config on the FULL (110-feature) set shipped. **A v15 retrain (same config, fresh regen to 2026-09-29) failed its pre-declared bar on Oct–Dec 2026 (2026-12-08, −0.0085 AUC); v14 stays.** **Daily order-book depth as five extra features (v16) is NOT INFORMATIVE (−0.0012 AUC); training's taker ratio now comes from the 4h futures kline, which serving does not yet match.**
 - **Stock model (v14, retrained 2026-07-06):** XGBoost depth=5, 100 trees — 159 symbols, 252,215 bars (`csv_exports_v14_stocks`), **WF AUC 0.686** (folds 0.678/0.687/0.693), top-decile 78.3%. d6-class challengers again beat prod in 3/3 folds (Δ+0.0042..+0.0043 — second consecutive retrain) but stayed under the +0.005 ship bar → incumbent shipped. If a third retrain repeats this, consider revising the bar.
 - **Features:** 110 (111-feature serving contract minus `volScalarML`, an r=1.000 duplicate of `atrPercentile`; the worker evaluates trees by feature name, so the trimmed training list is serving-safe)
 - **Target:** `goodR = fwdMaxFavR >= 1.5` (max favorable excursion in ATR multiples)
@@ -365,6 +365,8 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `marketscope-worker/test/fixtures/backtest-canonical/*.json` | I/O snapshots produced by `BacktestEngine` "Capture Parity Fixture" button |
 | `ml-training/calibrate_v14.py` | Active training script (both markets) — `crypto\|stocks [--ship]`, challenger evaluation under the audit ship bar, staging in `models_v14/`, ship copies to worker + iOS |
 | `ml-training/retrain_v15.py` | v15 retrain test (`verify` / `run`): Python port of `ml-predict.ts` (must reproduce `drift-auc.ts` first), candidate vs shipped v14 on a held-out window with a day-cluster bootstrap, stages to `models_v15/` only on PASS. 2026-12-08: FAIL. See `docs/research/ml-v15-retrain-2026-12.md` |
+| `ml-training/bookdepth_backfill.py` | Binance Vision futures `bookDepth` → one row per symbol per UTC day (median bid/ask notional within ±1..5%, imbalance at 1% / 5%), 2023-01-01 onward, parsed in memory → `flow_data/ext/bookdepth/` (gitignored). PEPE reads `1000PEPEUSDT` |
+| `ml-training/retrain_v16.py` | v16 test (`selftest` / `run`): v14's config with vs without five lagged depth features, three walk-forward folds, day-cluster bootstrap; reuses `retrain_v15`'s evaluator port. 2026-12-08: NOT INFORMATIVE. See `docs/research/ml-v16-depth-taker.md` |
 | `ml-training/calibrate_horizon.py` | 72h persistence retrain — writes worker `ml-model-{market}-h72t25.json` DIRECTLY (running it IS shipping) |
 | `ml-training/train_tail_head.py` | Tail head (crypto big-move) — embeds `heads.tail` into the shipped ml-model-crypto.json; run AFTER the main --ship |
 | `ml-training/calibrate_v13_stocks.py` / `calibrate_v11_crypto.py` / `calibrate_v12_stocks.py` | Predecessor scripts (kept for reference) |
@@ -661,6 +663,27 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-12-08b — Order-book depth adds nothing to the crypto model (v16); the taker ratio is now the same quantity in training and serving
+
+User: *"can this be added?"* (historical depth; the taker train/serve mismatch), then *"Go"*. Pre-declared at
+`ab50e8a` (`docs/research/ml-v16-depth-taker.md`), no amendments.
+
+- **Taker ratio, training side fixed (`scripts/fetchers/vision.ts`):** it is now taker-buy / (volume − taker-buy)
+  of the bar's own 4h futures kline, which matches the box's settled `takerlongshortRatio` (`period=4h`)
+  within 0.5% on 99.9% of 6,179 archived rows; the old source was one arbitrary 5-minute row of the daily
+  metrics file (corr 0.015). `derivativesCombined` is clamped ±3 in training as in serving (was ±2; 12.5%
+  of rows). **Serving is still wrong at the decision:** in the first 5 minutes after a 4h close fapi returns
+  a partial window 81% of the time, and the cron scores then. Fix before any new model ships: read the
+  closed 4h fapi kline's taker-buy volume. Not done; v14 uses taker in 2 of 2,187 splits.
+- **Depth:** Vision `bookDepth` daily medians for 77 symbols from 2023 (`bookdepth_backfill.py`), five
+  features lagged two days so serving could build them from the same files (the live 500-level book
+  spans only ±0.14% on BTC). **Mean ΔAUC D − B −0.0012 [−0.0031, +0.0005], 1/3 folds positive** — the size
+  of the noise-column selftest; 1.0% of splits. Nothing staged.
+- The taker/clamp fix moves offline AUC by +0.0000..+0.0007. Full regen `csv_exports_v16` (77/77, 7.8h)
+  is row-identical to v15 except the three taker-derived columns. Predictions: 4 of 5 held.
+
+No model, worker or app change.
 
 ### 2026-12-08 — v15 retrain fails: fresh data does not fix v14's Oct–Nov shortfall; a Vision cache bug had dropped June 2026
 

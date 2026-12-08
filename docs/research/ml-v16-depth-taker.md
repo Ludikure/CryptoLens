@@ -1,6 +1,9 @@
-# v16: does historical order-book depth add information to the crypto model? — PRE-DECLARED 2026-12-08
+# v16: does historical order-book depth add information to the crypto model? — NOT INFORMATIVE 2026-12-08
 
-**Status: pre-declared; data being built. Nothing below has been run on real depth data.**
+**Status: NOT INFORMATIVE (run 2026-12-08, pre-declared at `ab50e8a`, no amendments).** Mean ΔAUC D − B
+**−0.0012 [−0.0031, +0.0005]**, 1 of 3 folds positive. Depth is dropped; nothing is staged; v14 stays.
+The taker and clamp fixes stay in the training pipeline as correctness fixes (+0.0000 to +0.0007 AUC).
+Sections above "Results" are the pre-declaration, unchanged.
 
 Related: [[ml-v15-retrain-2026-12]] (the retrain that failed and motivated this), [[ml-v14-drift-2026-10]],
 [[edge-methodology]].
@@ -105,3 +108,63 @@ closed-kline taker ratio) and the user's command.
 3. B vs B_old: |Δ| < 0.002 in every fold.
 4. sd of log(taker) on 2022+ rows between 0.08 and 0.25 (Vision's 5-minute value: 0.98).
 5. On H, D − I < 0.
+
+## Results (run 2026-12-08)
+
+Data: `csv_exports_v16` complete, 77/77 symbols, 7.8h regen, no errors. Row-for-row identical to v15
+(same timestamps per symbol, June 2026 present, 13,500 rows); the only columns that differ are
+`takerRatioRaw` (915,562 rows), `takerSignal` (600,760) and `derivativesCombined` (570,529). Depth: 77
+files, 2023-01-01 → 2026-12-06; most symbols miss 3–7 days, three of them archive-wide (2023-02-08/09,
+2026-10-08); listings and delistings account for the rest (MATIC/POL, JUP, TIA, SEI, PENDLE, ICX/STORJ).
+BTC sanity: 2,880 snapshots a day, median $269M within ±1%, $1.0B within ±5%; ZRX $0.38M within ±1%.
+Depth coverage on 2023+ rows after the two-day lag: 99.7% (`bdDepthChg` 98.5%). `verify()` passed (the
+port reproduces `drift-auc.ts` to 4 decimals in every month).
+
+**Primary (the rule):**
+
+| fold | B | D | Δ D − B | top decile B / D |
+|---|---:|---:|---:|---|
+| 2024-07-01 → 2025-04-01 | 0.6874 | 0.6857 | −0.0018 | 0.782 / 0.788 |
+| 2025-04-01 → 2026-01-01 | 0.6940 | 0.6941 | +0.0001 | 0.789 / 0.789 |
+| 2026-01-01 → 2026-09-29 | 0.6568 | 0.6548 | −0.0020 | 0.785 / 0.785 |
+| **mean** | | | **−0.0012 [−0.0031, +0.0005]** | |
+
+Mean ≥ +0.005 ✘ · CI lower > 0 ✘ · ≥ 2/3 folds ✘ → **NOT INFORMATIVE.** The result sits inside the
+noise selftest's range (−0.0006 / +0.0010 / +0.0010): depth is indistinguishable from Gaussian noise
+columns. Nothing staged.
+
+**Reported:**
+- Depth's share of D's splits in a full refit: **1.0%** (`bdImb5` 7, `bdDepth1` 6, `bdImb1` 5,
+  `bdDepth5` 2, `bdDepthChg` 2: 22 splits of ~2,200). The trees barely use it.
+- The taker/clamp fix, B (v16) − B_old (v15): **+0.0007 / +0.0005 / +0.0000** per fold. Offline it is
+  worth nothing measurable, as expected from 2 of 2,187 v14 splits on taker. It stays because training
+  now matches what serving computes.
+- `takerRatioRaw` sd(log) on 2022+ rows: **0.138** (Vision's 5-minute value: 0.98). 1.25% of 2022+ rows
+  carry the neutral 1 because no futures kline exists for the window: all of PEPE (the kline fetch asks for
+  `PEPEUSDT`, not `1000PEPEUSDT`, as every PEPE derivative already did in training and live), INJ
+  2022-01 → 08 and ICP 2022-06 → 09 (gaps in the futures archive), and ~35 scattered rows per symbol.
+- H (already seen, no weight): I 0.5912 · B 0.5838 · D 0.5883; D − I −0.0029. B on v16 data matches
+  v15's C (0.5827) within 0.001.
+
+## Predictions scored
+
+1. NOT INFORMATIVE, Δ in [−0.002, +0.004]: **held** (−0.0012).
+2. Depth 3–8% of splits, mostly `bdDepth1`/`bdDepth5` as coin size: **failed** — 1.0%, and the
+   imbalance features took more splits than the size features.
+3. |B − B_old| < 0.002 in every fold: **held** (max 0.0007).
+4. Taker sd(log) in [0.08, 0.25]: **held** (0.138).
+5. D − I < 0 on H: **held** (−0.0029).
+
+4 of 5. The one that failed failed toward "less information", not more.
+
+## What this closes
+
+Daily order-book depth from Vision, as a slow lagged liquidity feature, carries nothing the 110 features
+lack: what it could say about a coin's size and liquidity is already in volume, ATR and the coin's own
+history. **Don't re-propose daily or lagged depth features.** Untested and not testable from this
+archive: intraday depth at the decision (Vision publishes it, but the live book cannot reach ±1% on
+BTC/ETH, so serving could not reproduce it).
+
+The serving-side taker fix (read the closed 4h kline instead of `takerlongshortRatio`) is still needed
+before ANY future model ships, because training now computes the closed-window ratio. It is not urgent
+for v14: v14 uses taker in 2 of 2,187 splits.
