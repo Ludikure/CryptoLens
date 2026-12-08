@@ -18,7 +18,7 @@
 // Timestamp gotcha: 2025+ Vision files use MICROSECOND timestamps (was ms) — normalize.
 
 import { spawn } from 'node:child_process';
-import { createWriteStream, existsSync, mkdirSync } from 'node:fs';
+import { createWriteStream, existsSync, mkdirSync, statSync, unlinkSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -35,15 +35,35 @@ const DAY_MS = 86_400_000;
 
 // ---------- download + cache + unzip ----------
 
+/// When a Vision file for this URL's period can be relied on to exist if it ever will:
+/// a monthly zip 15 days after its month ends, a daily zip 3 days after its day.
+/// Undated URLs: immediately.
+export function publishedByMs(url: string): number {
+    const d = url.match(/-(\d{4})-(\d{2})-(\d{2})\.zip$/);
+    if (d) return Date.UTC(+d[1], +d[2] - 1, +d[3]) + 4 * DAY_MS;
+    const m = url.match(/-(\d{4})-(\d{2})\.zip$/);
+    if (m) return Date.UTC(+m[1], +m[2], 1) + 15 * DAY_MS;   // month index +m[2] = the NEXT month
+    return 0;
+}
+
 /// Download a Vision zip to the cache (atomic). Returns the cached path, or null on 404
 /// (symbol/month not listed — normal for pre-listing dates). A 404 is cached as an empty
 /// marker file so reruns don't re-request it. Retries transport errors.
+///
+/// A marker written before the file was due (`publishedByMs`) is NOT trusted: it records
+/// "not published yet", not "never exists". Before 2026-12-08 every such marker was kept
+/// forever, which silently dropped June 2026 from every regen after the July one (its
+/// monthly zip 404'd on Jul 5, and the daily-stitch fallback only covers the last 75 days)
+/// and left October 2026 funding forward-filled and its basisPct at 0.
 async function cached(url: string): Promise<string | null> {
     const rel = url.slice(BASE.length + 1).replace(/\//g, '__');
     const dest = join(CACHE, rel);
     const miss = dest + '.404';
     if (existsSync(dest)) return dest;
-    if (existsSync(miss)) return null;
+    if (existsSync(miss)) {
+        if (statSync(miss).mtimeMs >= publishedByMs(url)) return null;
+        unlinkSync(miss);   // premature 404: ask again
+    }
     mkdirSync(dirname(dest), { recursive: true });
     for (let attempt = 0; ; attempt++) {
         try {
