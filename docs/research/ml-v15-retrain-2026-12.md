@@ -166,3 +166,21 @@ Ship rule: FAIL on all three legs. Full-data refit folds 0.666 / 0.677 / 0.666 (
 - Dropping the 2,175 v14-only rows from v14's data takes its retrain from 0.5936 to 0.5838: one missing
   month, the most recent and most heavily weighted before the cutoff, accounts for about two thirds of
   the C0 − I gap.
+
+## Post-hoc note on finding 1 (2026-12-08, live data only, not affected by the cache defect)
+
+13,320 graded live crypto rows Jul 6 → Dec 5 (box `ml_calibration`, the corrected direction-aware
+label), day-cluster bootstrap:
+
+- **Underperformance is established:** AUC **0.623 [0.582, 0.662]** over 152 days against 0.674
+  expected from walk-forward. Jul–Aug 0.659 [0.599, 0.715] was consistent with expectation; Oct–Nov
+  **0.590 [0.519, 0.666]** is not.
+- **A trend is NOT established:** Jul–Aug minus Oct–Nov = +0.069 [−0.017, +0.157]. Single months carry
+  ±0.07–0.10 (Nov 0.570 [0.474, 0.673]). "Decaying" overstated it; "below its estimate since October" is
+  what the data supports.
+- **It is not one part of the model failing.** Splitting each month's AUC into ranking coins against each
+  other on the same day vs timing which days move (day-mean prediction): October lost the timing (0.503)
+  and kept the ranking (0.649); November kept the timing (0.595) and lost the ranking (**0.478**, below
+  chance). 46% of v14's splits (1,006 of 2,187: day of week, ETH/BTC ratio and its 6-bar change, Fear &
+  Greed, VIX, VIX term structure, DXY momentum) are on features identical for every coin at a timestamp,
+  so they can only time days. November's base rate (0.45) was the lowest of the period.
