@@ -1,6 +1,8 @@
 # v15 crypto retrain: does five months of fresh data beat the decaying v14? — PRE-DECLARED 2026-12-07
 
-**Status: pre-declared, not yet run.** Results will follow this section unedited.
+**Status: run 1 INVALID (data defect found after it ran: June 2026 missing from every symbol; October
+funding and basis wrong). Amendment A1 fixes the fetcher and re-runs the same test unchanged on a
+fresh regeneration. Run 1 is recorded below; the pre-declared section is unedited.**
 
 Related: [[ml-v14-drift-2026-10]] (the October diagnostic, "no retrain"), [[ml-model-versions]],
 [[edge-methodology]].
@@ -108,3 +110,59 @@ No configuration or feature-set challengers in this run.
 5. The refit's walk-forward folds are within ±0.005 of v14's.
 
 `ml-training/retrain_v15.py` (`verify` / `run`).
+
+## Amendment A1 (2026-12-08, after run 1 had been read)
+
+**Defect.** `scripts/fetchers/vision.ts` cached every Vision 404 as a permanent "never exists" marker,
+including 404s for files not yet published. The July 5 regen recorded June 2026's spot monthly klines
+as 404; the daily-file fallback covers only the last 75 days, so this regeneration silently dropped
+**2026-05-31 20:00 → 2026-07-01 00:00 for all 75 symbols** with data then. The October regen did the same to
+October 2026 funding (forward-filled from September 30) and premium-index klines (`basisPct` = 0, the
+"Vision files missing" noted above: they exist). 1,334 premature markers in the cache; the files return
+HTTP 200 now. Every daily indicator with a lookback across June (EMA200, ATR percentile, regime age) is
+also off for the months after the gap, which includes all of H.
+
+**Found by** a post-hoc check of why C0 lost to I (below): the 2,175 rows in v14's data and not in
+v15's were all June 2026.
+
+**Fix** `dbf8b1f`: a marker written before the file was due (monthly: 15 days after month end; daily:
+3 days after the day) is re-requested. Verified: BTC 4H May 25 → Jul 5 returns 246 bars (180 in June)
+where it returned 66.
+
+**Re-run:** the full regeneration again into `csv_exports_v15/` (run 1's data kept as
+`csv_exports_v15_run1_cachebug/`), then `retrain_v15.py run` with nothing else changed: same window,
+cutoffs, configuration, seed, bootstrap and ship rule. Run 1's numbers were seen before this amendment;
+the re-run's verdict is final whichever way it goes.
+
+**Also affected, not re-run:** the "regen AUC (v14)" column in the first table came from
+`csv_exports_v15_tail2/`, built with the same cache, so its features carry the same June hole in their
+lookback and the October funding/basis defect. The live column is independent and shows the same decay
+(Oct 0.60, Nov 0.57), so finding 1 stands; the regen numbers by month will be re-read from the corrected
+data (the run prints I by month on H).
+
+## Run 1 (INVALID: defective data; kept for the record)
+
+H: 4,745 rows, 73 symbols, 65 days, base rate 0.493. C trained on 149,568 rows, C0 on 142,870.
+Evaluator verified (all seven drift-auc values to ±0.001); C's JSON export equals native LightGBM.
+
+| model | AUC on H | top-decile precision |
+|---|---:|---:|
+| I (v14) | 0.5953 | 0.624 |
+| C0 (< Jun 30) | 0.5781 | 0.595 |
+| C (< Sep 29) | 0.5779 | 0.610 |
+
+ΔAUC C − I **−0.0175 [−0.0382, +0.0014]**; C0 − I −0.0172 [−0.0309, −0.0040]; C − C0 −0.0003.
+By month (I / C0 / C): Oct 0.624 / 0.619 / 0.616 · Nov 0.573 / 0.544 / 0.542 · Dec 0.533 / 0.501 / 0.475.
+Ship rule: FAIL on all three legs. Full-data refit folds 0.666 / 0.677 / 0.666 (v14 0.672 / 0.670 / 0.678).
+
+**Post-hoc checks (labelled; they found the defect):**
+- Seed spread (5 seeds): C 0.5764 ± 0.0039, C0 0.5815 ± 0.0036. The gap to I is not seed noise.
+- v14's configuration retrained on the stored `csv_exports_v14/` reproduces I exactly (0.5953 at seed 42).
+  So v14 IS reproducible from its stored data; what this environment cannot reproduce is the CSVs.
+- On the 142,870 rows both datasets share, 93 of 110 features are identical; 17 differ (VIX, VIX3M term
+  structure, DXY momentum on 66–69% of rows: the 2026-08-26 same-day cross-asset leak fix; derivatives
+  on 0.5–2.9%). Labels agree on 99.99%. Swapping v14's values for those 17 into C0's data changes
+  nothing (0.5800 vs 0.5800); dropping them costs 0.006.
+- Dropping the 2,175 v14-only rows from v14's data takes its retrain from 0.5936 to 0.5838: one missing
+  month, the most recent and most heavily weighted before the cutoff, accounts for about two thirds of
+  the C0 − I gap.
