@@ -30,6 +30,9 @@ not only training.
 - **Serving fix (not done; needed before any model ships):** read the ratio from the closed 4h fapi
   kline (`/fapi/v1/klines?interval=4h`, the completed bar's taker-buy volume) instead of
   `takerlongshortRatio`, so the value at the decision is final.
+  **Done after the result, at the user's request (`1ae91a3` on `cal-grader-fix`):** `fetchLiveDerivatives`
+  reads `/fapi/v1/klines?interval=4h&startTime=<last closed window>`, and the 5-minute derivatives cache
+  is invalidated when the closed window changes (`derivCacheFresh`). Box deploy pending.
 
 **2. `derivativesCombined` was clamped ±2 in training and ±3 in serving.** 12.5% of training rows have
 three or four derivative signals agreeing. Training now clamps ±3 (`scripts/derivatives.ts`).
@@ -165,6 +168,6 @@ history. **Don't re-propose daily or lagged depth features.** Untested and not t
 archive: intraday depth at the decision (Vision publishes it, but the live book cannot reach ±1% on
 BTC/ETH, so serving could not reproduce it).
 
-The serving-side taker fix (read the closed 4h kline instead of `takerlongshortRatio`) is still needed
-before ANY future model ships, because training now computes the closed-window ratio. It is not urgent
-for v14: v14 uses taker in 2 of 2,187 splits.
+The serving-side taker fix (read the closed 4h kline instead of `takerlongshortRatio`) was needed before
+any future model ships, because training now computes the closed-window ratio; made the same day
+(`1ae91a3`, above).

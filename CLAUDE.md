@@ -674,8 +674,10 @@ User: *"can this be added?"* (historical depth; the taker train/serve mismatch),
   within 0.5% on 99.9% of 6,179 archived rows; the old source was one arbitrary 5-minute row of the daily
   metrics file (corr 0.015). `derivativesCombined` is clamped ±3 in training as in serving (was ±2; 12.5%
   of rows). **Serving is still wrong at the decision:** in the first 5 minutes after a 4h close fapi returns
-  a partial window 81% of the time, and the cron scores then. Fix before any new model ships: read the
-  closed 4h fapi kline's taker-buy volume. Not done; v14 uses taker in 2 of 2,187 splits.
+  a partial window 81% of the time, and the cron scores then. **Serving fixed the same day at the user's
+  request (`1ae91a3` on `cal-grader-fix`, 968 tests):** `fetchLiveDerivatives` reads the closed 4h fapi kline
+  (`takerFromClosedKline`), and the 5-minute derivatives cache is invalidated when the closed window
+  changes (`derivCacheFresh`); mirrored into the working tree. Box deploy pending the user's command.
 - **Depth:** Vision `bookDepth` daily medians for 77 symbols from 2023 (`bookdepth_backfill.py`), five
   features lagged two days so serving could build them from the same files (the live 500-level book
   spans only ±0.14% on BTC). **Mean ΔAUC D − B −0.0012 [−0.0031, +0.0005], 1/3 folds positive** — the size
