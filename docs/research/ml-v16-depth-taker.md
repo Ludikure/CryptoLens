@@ -32,7 +32,7 @@ not only training.
   `takerlongshortRatio`, so the value at the decision is final.
   **Done after the result, at the user's request (`1ae91a3` on `cal-grader-fix`):** `fetchLiveDerivatives`
   reads `/fapi/v1/klines?interval=4h&startTime=<last closed window>`, and the 5-minute derivatives cache
-  is invalidated when the closed window changes (`derivCacheFresh`). Box deploy pending.
+  is invalidated when the closed window changes (`derivCacheFresh`). Deployed 2026-12-08 (`/health` serves `1ae91a39cb78`).
 
 **2. `derivativesCombined` was clamped ±2 in training and ±3 in serving.** 12.5% of training rows have
 three or four derivative signals agreeing. Training now clamps ±3 (`scripts/derivatives.ts`).

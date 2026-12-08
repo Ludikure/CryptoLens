@@ -677,7 +677,7 @@ User: *"can this be added?"* (historical depth; the taker train/serve mismatch),
   a partial window 81% of the time, and the cron scores then. **Serving fixed the same day at the user's
   request (`1ae91a3` on `cal-grader-fix`, 968 tests):** `fetchLiveDerivatives` reads the closed 4h fapi kline
   (`takerFromClosedKline`), and the 5-minute derivatives cache is invalidated when the closed window
-  changes (`derivCacheFresh`); mirrored into the working tree. Box deploy pending the user's command.
+  changes (`derivCacheFresh`); mirrored into the working tree. **Deployed** by the user's command via `tools/release-box-image.sh`; `/health` serves `1ae91a39cb78`, cron heartbeat fresh.
 - **Depth:** Vision `bookDepth` daily medians for 77 symbols from 2023 (`bookdepth_backfill.py`), five
   features lagged two days so serving could build them from the same files (the live 500-level book
   spans only ±0.14% on BTC). **Mean ΔAUC D − B −0.0012 [−0.0031, +0.0005], 1/3 folds positive** — the size
