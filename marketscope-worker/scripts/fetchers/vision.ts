@@ -7,7 +7,8 @@
 //   - spot monthly/daily klines (candles)           → replaces api.binance.com klines
 //   - futures um monthly fundingRate (2020+)        → funding, forward-filled to the 4h grid
 //   - futures um monthly premiumIndexKlines 4h      → basisPct history (2020-03+)
-//   - futures um daily metrics (2021-12-01+)        → OI / taker ratio / global long% history
+//   - futures um daily metrics (2021-12-01+)        → OI / global long% history
+//   - futures um monthly/daily klines 4h             → taker buy/sell ratio (since 2026-12-08)
 //
 // Coverage upgrade this enables (vs the fapi-era regen): funding ~50%→~100% (the old merge
 // only wrote 8h funding events to every OTHER 4h bucket — live serving always has current
@@ -183,7 +184,8 @@ export async function visionKlines(
 // ---------- derivatives (futures um) ----------
 
 /// Full-history derivatives from Vision: funding (ffilled to the 4h grid), basisPct from
-/// premium-index klines, OI/taker/long% from daily metrics (2021-12+). Returns the same
+/// premium-index klines, OI/long% from daily metrics (2021-12+), taker ratio from 4h futures
+/// klines. Returns the same
 /// MergedDerivativesHistory shape scripts/derivatives.ts merges D1 on top of.
 export async function visionDerivHistory(
     symbol: string, startMs: number, endMs: number,
@@ -254,9 +256,41 @@ export async function visionDerivHistory(
                 if (Number.isFinite(oi)) b.openInterest = oi;
                 const lsr = parseFloat(c[6]);
                 if (Number.isFinite(lsr) && lsr > 0) b.longPercent = (lsr / (1 + lsr)) * 100;
-                const taker = parseFloat(c[7]);
-                if (Number.isFinite(taker) && taker > 0) b.takerRatio = taker;
+                // c[7] sum_taker_long_short_vol_ratio is NOT used: it is one arbitrary 5-minute
+                // reading inside the bucket, while serving reads fapi's 4h ratio (corr 0.015).
+                // The taker ratio comes from the 4h futures klines below (section 4).
             }
+        }
+    }
+
+    // 4. Taker buy/sell ratio over the 4h window [t, t+4h), from futures um 4h klines:
+    //    taker_buy_volume / (volume − taker_buy_volume). This is the quantity serving reads
+    //    (fapi takerlongshortRatio period=4h → buySellRatio of the last CLOSED 4h window;
+    //    checked against 7,183 box-archived rows 2026-12-08: buyVol equal to the kline sum on
+    //    100% of rows written ≥ 10 min after a close). The backtest evaluates bar t at its close
+    //    (t + 4h) and reads bucket round4H(t), i.e. exactly that window. Monthly dumps, with daily
+    //    stitching for a recent month whose monthly zip is not yet published (as visionKlines).
+    {
+        const parse = (text: string) => {
+            for (const c of csvRows(text)) {
+                const t = toMs(c[0]);
+                if (t < startMs || t >= endMs || t % FOUR_H_MS !== 0) continue;
+                const vol = parseFloat(c[5]), buy = parseFloat(c[9]);
+                const sell = vol - buy;
+                if (Number.isFinite(buy) && Number.isFinite(sell) && buy > 0 && sell > 0) at(t).takerRatio = buy / sell;
+            }
+        };
+        const paths = await pmap(monthList, 6, m =>
+            cached(`${BASE}/futures/um/monthly/klines/${symbol}/4h/${symbol}-4h-${m}.zip`));
+        for (let i = 0; i < monthList.length; i++) {
+            if (paths[i]) { parse(await unzipText(paths[i]!)); continue; }
+            const monthStart = Date.parse(`${monthList[i]}-01T00:00:00Z`);
+            if (Date.now() - monthStart > 75 * DAY_MS) continue;
+            const dayList = [...days(Math.max(monthStart, startMs), Math.min(endMs, Date.now()))]
+                .filter(d => d.startsWith(monthList[i]));
+            const dPaths = await pmap(dayList, 6, d =>
+                cached(`${BASE}/futures/um/daily/klines/${symbol}/4h/${symbol}-4h-${d}.zip`));
+            for (const p of dPaths) if (p) parse(await unzipText(p));
         }
     }
 

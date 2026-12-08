@@ -92,7 +92,9 @@ export function resolveDerivativesAt(
 
     const oiChangePct = prevOI > 0 ? ((openInterest - prevOI) / prevOI) * 100 : 0;
 
-    const derivativesCombined = Math.max(-2, Math.min(2,
+    // ±3, as serving clamps (src/index.ts, the derivSignals block). This was ±2 until 2026-12-08,
+    // which disagreed with serving on the 12.5% of rows where three or four signals align.
+    const derivativesCombined = Math.max(-3, Math.min(3,
         fundingSignal + oiSignal + takerSignal + crowdingSignal,
     ));
 
