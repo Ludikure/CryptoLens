@@ -681,7 +681,7 @@ exact configuration trained on a full regen to 2026-09-29 (C) vs the shipped v14
 - **Live:** v14 is below its estimate since October (0.590 Oct–Nov vs 0.674), but a decline trend is not
   significant (+0.069 [−0.017, +0.157]). The shortfall needs new inputs, not more rows: candidates are
   historical order-book depth (Vision `bookDepth`, 2023+) and fixing the taker-ratio train/serve
-  mismatch (training 5-minute, serving 1-hour, corr 0.015). USDT-M liquidations have no public history.
+  mismatch (training one 5-minute row, serving the 4-hour ratio, corr 0.015). USDT-M liquidations have no public history.
 
 No model, worker or app change.
 

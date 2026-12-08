@@ -236,3 +236,9 @@ shape of finding 1 is unchanged; the October number was 0.01 high.
   changed is outside what these 110 features describe, or it is noise in a 65-day window; this test cannot
   tell which. A next model needs new information (e.g. historical order-book depth, which Vision has from
   2023, or the taker ratio made to mean the same thing in training and serving), pre-declared separately.
+
+**Correction (2026-12-08), finding 3:** the ML feature is served from `fetchLiveDerivatives`
+(`src/index.ts`), which reads fapi `takerlongshortRatio` at **period=4h**, not 1h; the 1h call feeds only
+the LLM prompt's enrichment. The box rows compared above come from that same 4h path, so the
+measurement (corr 0.015) stands; only the label was wrong. Training takes one 5-minute row from inside
+the 4H bucket.
