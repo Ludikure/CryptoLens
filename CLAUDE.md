@@ -282,7 +282,7 @@ Economic events split into RECENTLY RELEASED (with actuals, beat/miss) and UPCOM
 
 `goodR = fwdMaxFavR >= 1.5` — probability of a ≥1.5 ATR favorable move within the forward window. **The label is direction-aware** (`computeFwdMaxFavRDirectional`, BacktestEngine.swift:1022-1026): bias-aligned bars score the excursion in the bias direction, neutral / conflict bars the max of both. (Documented as "direction-agnostic" until 2026-10-11, when the live grader was found scoring max-of-both for every row.) **That window is counted in BARS, not hours, and the two markets differ by 5× (measured 2026-08-26, plan step 4.4):** 6 bars is exactly **24h on crypto** but a median of **120h (5 days) on stocks**, because a stock 4H bar is ET-session aggregated. The 72h persistence head is likewise 72h on crypto and **312h (13 days) on stocks**. Consequences: the stock model predicts a ~5-day excursion, and **no crypto↔stock comparison of any forward metric is valid** — which independently invalidates Part 8's cross-market replication claim. Not converted (that would change every stock label and force a retrain); `fwdSpanHours` now records the actual elapsed hours per row so the units are a fact rather than an inference. The LLM determines direction from momentum; ML answers "trade or not?"
 
-- **Crypto model (v14, retrained 2026-07-06):** LightGBM depth=4, 150 trees — 77 symbols, 145,045 daily-downsampled bars from the full-coverage derivatives regen (`csv_exports_v14`), **WF AUC 0.674** (folds 0.672/0.670/0.678), top-decile precision 76.6%. Config challengers (d5/d6-class) and the pruned-71 feature set all failed the pre-declared ship bar → incumbent config on the FULL (110-feature) set shipped.
+- **Crypto model (v14, retrained 2026-07-06):** LightGBM depth=4, 150 trees — 77 symbols, 145,045 daily-downsampled bars from the full-coverage derivatives regen (`csv_exports_v14`), **WF AUC 0.674** (folds 0.672/0.670/0.678), top-decile precision 76.6%. Config challengers (d5/d6-class) and the pruned-71 feature set all failed the pre-declared ship bar → incumbent config on the FULL (110-feature) set shipped. **A v15 retrain (same config, fresh regen to 2026-09-29) failed its pre-declared bar on Oct–Dec 2026 (2026-12-08, −0.0085 AUC); v14 stays.**
 - **Stock model (v14, retrained 2026-07-06):** XGBoost depth=5, 100 trees — 159 symbols, 252,215 bars (`csv_exports_v14_stocks`), **WF AUC 0.686** (folds 0.678/0.687/0.693), top-decile 78.3%. d6-class challengers again beat prod in 3/3 folds (Δ+0.0042..+0.0043 — second consecutive retrain) but stayed under the +0.005 ship bar → incumbent shipped. If a third retrain repeats this, consider revising the bar.
 - **Features:** 110 (111-feature serving contract minus `volScalarML`, an r=1.000 duplicate of `atrPercentile`; the worker evaluates trees by feature name, so the trimmed training list is serving-safe)
 - **Target:** `goodR = fwdMaxFavR >= 1.5` (max favorable excursion in ATR multiples)
@@ -364,6 +364,7 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `marketscope-worker/test/parity-vs-backtest.test.ts` | 1e-7 fixture-driven worker↔BacktestEngine parity (`npm test`) |
 | `marketscope-worker/test/fixtures/backtest-canonical/*.json` | I/O snapshots produced by `BacktestEngine` "Capture Parity Fixture" button |
 | `ml-training/calibrate_v14.py` | Active training script (both markets) — `crypto\|stocks [--ship]`, challenger evaluation under the audit ship bar, staging in `models_v14/`, ship copies to worker + iOS |
+| `ml-training/retrain_v15.py` | v15 retrain test (`verify` / `run`): Python port of `ml-predict.ts` (must reproduce `drift-auc.ts` first), candidate vs shipped v14 on a held-out window with a day-cluster bootstrap, stages to `models_v15/` only on PASS. 2026-12-08: FAIL. See `docs/research/ml-v15-retrain-2026-12.md` |
 | `ml-training/calibrate_horizon.py` | 72h persistence retrain — writes worker `ml-model-{market}-h72t25.json` DIRECTLY (running it IS shipping) |
 | `ml-training/train_tail_head.py` | Tail head (crypto big-move) — embeds `heads.tail` into the shipped ml-model-crypto.json; run AFTER the main --ship |
 | `ml-training/calibrate_v13_stocks.py` / `calibrate_v11_crypto.py` / `calibrate_v12_stocks.py` | Predecessor scripts (kept for reference) |
@@ -660,6 +661,29 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-12-08 — v15 retrain fails: fresh data does not fix v14's Oct–Nov shortfall; a Vision cache bug had dropped June 2026
+
+User: *"Can we retrain?"* Pre-declared at `4cd7bee` (`docs/research/ml-v15-retrain-2026-12.md`): v14's
+exact configuration trained on a full regen to 2026-09-29 (C) vs the shipped v14 (I), held-out
+2026-10-01 → 12-05, ship only if ΔAUC ≥ +0.005, CI lower bound > 0, top decile within 0.005.
+
+- **Run 1 was invalid.** `scripts/fetchers/vision.ts` cached every Vision 404 forever, including files
+  not yet published: the July regen had recorded June 2026's monthly klines as missing (the daily
+  fallback covers only 75 days), so every regen since silently dropped **June 2026 for all symbols**, and
+  the October one set October funding to a forward-fill and `basisPct` to 0. Found because C0 lost to I
+  and v14's extra rows were all June. **Fix `dbf8b1f`:** a 404 marker written before the file was due
+  (monthly: 15 days after month end; daily: 3 days) is re-requested. Amendment A1 re-ran the same test.
+- **Run 2 (final): FAIL on all three legs.** I 0.5912 / C 0.5827 / C0 (cutoff Jun 30) 0.5805;
+  **C − I −0.0085 [−0.0279, +0.0080]**, C − C0 +0.0022. Five more months add nothing; a fresh model is
+  as bad or slightly worse on the same months. Refit folds 0.664 / 0.683 / 0.656 vs v14's 0.672 / 0.670 /
+  0.678. Nothing staged. 1 of 5 predictions held.
+- **Live:** v14 is below its estimate since October (0.590 Oct–Nov vs 0.674), but a decline trend is not
+  significant (+0.069 [−0.017, +0.157]). The shortfall needs new inputs, not more rows: candidates are
+  historical order-book depth (Vision `bookDepth`, 2023+) and fixing the taker-ratio train/serve
+  mismatch (training 5-minute, serving 1-hour, corr 0.015). USDT-M liquidations have no public history.
+
+No model, worker or app change.
 
 ### 2026-12-07 — Whale deposits into offshore exchanges, from our own chain labels: INCONCLUSIVE, and the effect was which week
 

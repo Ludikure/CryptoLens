@@ -5,6 +5,17 @@ re-proposing anything** — "did we try X?" lives here. Methodology for all of t
 [[edge-methodology]]. When something here gets revived and works, move it to its own note
 and link back.
 
+## Retrain v14's configuration on fresh data to fix its Oct–Nov shortfall (v15) — REJECTED 2026-12-08
+[[ml-v15-retrain-2026-12]], pre-declared `4cd7bee`, Amendment A1 (run 1 invalid: stale Vision 404 cache
+dropped June 2026; fixed `dbf8b1f`, full regen, same test re-run). Held-out 2026-10-01 → 12-05, 4,745 rows.
+```
+I  (shipped v14)            AUC 0.5912  top-decile 0.614
+C  (same config, < Sep 29)  AUC 0.5827  top-decile 0.599   C - I  -0.0085 [-0.0279, +0.0080]
+C0 (same config, < Jun 30)  AUC 0.5805                     C - C0 +0.0022  <- fresh months add nothing
+```
+Fails all three legs of the ship bar. The shortfall since October is not a staleness a retrain fixes; a
+next model needs new inputs, not more rows of the same 110 features.
+
 ## Large BTC inflows into offshore exchanges predict declines (whale deposits) — INCONCLUSIVE 2026-12-07
 [[whale-inflow-test]], pre-declared `7915d39`; series built from the public chain with our own
 point-in-time exchange labels ([[whale-exchange-flows-feasibility]]: OKX/Binance/Bybit/Bitstamp/HTX

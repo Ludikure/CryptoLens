@@ -1,8 +1,8 @@
 # v15 crypto retrain: does five months of fresh data beat the decaying v14? — PRE-DECLARED 2026-12-07
 
-**Status: run 1 INVALID (data defect found after it ran: June 2026 missing from every symbol; October
-funding and basis wrong). Amendment A1 fixes the fetcher and re-runs the same test unchanged on a
-fresh regeneration. Run 1 is recorded below; the pre-declared section is unedited.**
+**Status: FAIL (run 2, final per Amendment A1, 2026-12-08): C − I −0.0085 [−0.0279, +0.0080]; v14 stays.
+Run 1 was INVALID (June 2026 missing from every symbol; October funding and basis wrong) and is kept
+below for the record; the pre-declared section is unedited.**
 
 Related: [[ml-v14-drift-2026-10]] (the October diagnostic, "no retrain"), [[ml-model-versions]],
 [[edge-methodology]].
@@ -184,3 +184,55 @@ label), day-cluster bootstrap:
   chance). 46% of v14's splits (1,006 of 2,187: day of week, ETH/BTC ratio and its 6-bar change, Fear &
   Greed, VIX, VIX term structure, DXY momentum) are on features identical for every coin at a timestamp,
   so they can only time days. November's base rate (0.45) was the lowest of the period.
+
+## Run 2 (final, per Amendment A1)
+
+Fresh regeneration with the fixed fetcher (`dbf8b1f`): 77/77 symbols, 27,056 s, no errors. Checked before
+the run: June 2026 present for all 75 symbols trading then (180 4H bars each; MATIC and XMR end earlier);
+October funding non-zero on 98% of rows and basis restored; through 2026-Q1 the per-quarter coverage of
+funding and basis is identical to v14's stored CSVs. Remaining gaps, the same for every model scored:
+December basis is 0 (the monthly premium-index file is not published until mid-January; 292 H rows),
+PEPE has no derivatives (the futures symbol is 1000PEPEUSDT), BNB funding is partial, and low-volume
+coins carry long runs of exactly-zero basis in Vision's premium-index klines where serving reads a
+non-zero mark/index basis (a train/serve difference that applies to v14 too; v14 has 0 splits on basis).
+
+H: 4,745 rows, 73 symbols, 65 days, base 0.493. C trained on 151,818 rows; **C0 on 145,045, exactly v14's
+row count** (run 1: 142,870 — the missing June). Evaluator verified again (all seven drift-auc values);
+C's JSON export equals native LightGBM.
+
+| model | AUC on H | top-decile precision | Oct | Nov | Dec (292) |
+|---|---:|---:|---:|---:|---:|
+| I (v14) | **0.5912** | **0.614** | 0.6145 | 0.5733 | 0.5378 |
+| C0 (< Jun 30) | 0.5805 | 0.595 | 0.6137 | 0.5573 | 0.4937 |
+| C (< Sep 29) | 0.5827 | 0.599 | 0.6090 | 0.5607 | 0.5246 |
+
+- ΔAUC **C − I −0.0085 [−0.0279, +0.0080]** (primary)
+- C0 − I −0.0108 [−0.0259, +0.0032]
+- C − C0 +0.0022 [−0.0115, +0.0135]
+
+**Ship rule: FAIL on all three legs** (ΔAUC under +0.005, CI lower bound under 0, top decile 0.599 vs the
+0.609 floor). Nothing staged; `models_v15/` not written. Full-data refit walk-forward folds 0.664 / 0.683 /
+0.656 (mean 0.667; v14 at ship 0.672 / 0.670 / 0.678), top decile 0.778 / 0.746 / 0.764.
+
+The I column by month is the corrected regen reading Amendment A1 promised (raw probability, H's daily
+rows): Oct 0.615, Nov 0.573, Dec 0.538, against the defective tail2 column's 0.624 / 0.572 / 0.530. The
+shape of finding 1 is unchanged; the October number was 0.01 high.
+
+**Predictions scored:**
+1. C beats I by +0.005 to +0.03 — **failed** (−0.0085).
+2. CI lower bound within ±0.01 of zero — **failed** (−0.028; not close to a coin flip, close to a clear no).
+3. C0 ≈ I, |Δ| < 0.005 — **failed** (−0.011, CI across zero).
+4. All three models lower in November than October — held.
+5. Refit folds within ±0.005 of v14's — **failed** on every fold (−0.008, +0.013, −0.022).
+
+**What it says.**
+- **Five more months of data add nothing measurable:** C − C0 +0.002 [−0.012, +0.014]. A model that saw
+  July–September does no better on October–December than one that stopped at June.
+- **The rebuilt data is not better than v14's own:** C0 − I −0.011, CI across zero. The two datasets now
+  have the same rows; they differ in the 17 cross-asset and derivative columns run 1 listed (the
+  2026-08-26 same-day VIX/DXY leak fix among them). Not attributed further.
+- **v14's shortfall since October is not something a retrain of the same configuration fixes.** A fresh
+  model trained through late September scores as badly or slightly worse on the same months. What
+  changed is outside what these 110 features describe, or it is noise in a 65-day window; this test cannot
+  tell which. A next model needs new information (e.g. historical order-book depth, which Vision has from
+  2023, or the taker ratio made to mean the same thing in training and serving), pre-declared separately.

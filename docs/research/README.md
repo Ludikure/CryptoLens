@@ -35,6 +35,7 @@ for the graph/backlink view). Links use `[[note-name]]` wikilink syntax.
 
 ### ML models
 - [[ml-model-versions]] — v11 crypto / v13 stock, reliability tables, the "own-data" trap.
+- [[ml-v15-retrain-2026-12]] — v15 retrain (v14 config on data to 2026-09-29) vs v14 on Oct–Dec 2026: −0.0085 AUC, FAIL; fresh months add +0.002. v14 stays (2026-12-08).
 - [[ml-additive-heads]] — meta / quantile / conformal / direction heads; phase experiments.
 
 ### Strategy & execution
