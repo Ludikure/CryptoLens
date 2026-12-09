@@ -790,17 +790,52 @@ export function summarizeDepth(bids: Array<[string, string]>, asks: Array<[strin
   return out;
 }
 
+const FOUR_H_MS = 4 * 3600_000;
+
+/** Open time (ms) of the last CLOSED 4h window at `nowMs`. The cron scores the bar that just
+ *  closed, and the backtest reads the taker ratio of that bar's own window, so this is the
+ *  window the `takerRatioRaw` feature must describe. */
+export function lastClosed4hOpen(nowMs: number): number {
+  return Math.floor(nowMs / FOUR_H_MS) * FOUR_H_MS - FOUR_H_MS;
+}
+
+/** Taker buy / sell volume of the 4h futures kline opening at `openMs`, from a
+ *  `/fapi/v1/klines?interval=4h` response: taker-buy / (volume − taker-buy), the exact quantity
+ *  training reads (scripts/fetchers/vision.ts). Null when that kline is absent or empty.
+ *  Replaces `takerlongshortRatio?period=4h&limit=1`, which in the first ~5 minutes after a 4h
+ *  close — when the cron makes its decision — returned a partial window 81% of the time
+ *  (docs/research/ml-v16-depth-taker.md). */
+export function takerFromClosedKline(klines: any, openMs: number): { buyVol: number; sellVol: number; ratio: number } | null {
+  if (!Array.isArray(klines)) return null;
+  const k = klines.find((r: any) => Array.isArray(r) && Number(r[0]) === openMs);
+  if (!k) return null;
+  const vol = parseFloat(k[5]), buy = parseFloat(k[9]);
+  const sell = vol - buy;
+  if (!(buy > 0) || !(sell > 0)) return null;
+  return { buyVol: buy, sellVol: sell, ratio: buy / sell };
+}
+
+/** A cached fapi bundle is usable while it is under 5 minutes old AND its taker value describes
+ *  the current last-closed window. Without the window check, a bundle fetched at 03:58 would
+ *  serve the 20:00 window to the decision on the 00:00 bar at 04:01. */
+export function derivCacheFresh(e: any, nowMs: number): boolean {
+  return !!e && (nowMs - (e.ts || 0)) < 300_000 && e.takerWindow === lastClosed4hOpen(nowMs);
+}
+
 // Fetch the 7 live fapi/binance derivative endpoints for one symbol concurrently and parse them
 // into the raw values the ML uses. Shared by the cron's bounded-parallel pre-warm and the
 // in-loop cache-miss fallback. Returns 0 for any endpoint that failed (same as the original
 // serial behavior). No OI-delta here — that needs prevOI and is computed in the symbol loop.
-async function fetchLiveDerivatives(symbol: string): Promise<any> {
+// `takerWindow` records which closed window the taker values describe (set even when the
+// kline fetch failed, so a failure retries on the 5-minute cadence rather than every tick).
+async function fetchLiveDerivatives(symbol: string, nowMs: number = Date.now()): Promise<any> {
   const FAPI = 'https://fapi.binance.com';
+  const takerWindow = lastClosed4hOpen(nowMs);
   const J = async (u: string): Promise<any> => { try { const r = await fetch(u); return r.ok ? await r.json() : null; } catch { return null; } };
   const [fr, tlsp, tls, oih, glsa, pi, at] = await Promise.all([
     J(`${FAPI}/fapi/v1/fundingRate?symbol=${symbol}&limit=1`),
     J(`${FAPI}/futures/data/topLongShortPositionRatio?symbol=${symbol}&period=4h&limit=1`),
-    J(`${FAPI}/futures/data/takerlongshortRatio?symbol=${symbol}&period=4h&limit=1`),
+    J(`${FAPI}/fapi/v1/klines?symbol=${symbol}&interval=4h&startTime=${takerWindow}&limit=1`),
     J(`${FAPI}/futures/data/openInterestHist?symbol=${symbol}&period=4h&limit=1`),
     J(`${FAPI}/futures/data/globalLongShortAccountRatio?symbol=${symbol}&period=4h&limit=1`),
     J(`${FAPI}/fapi/v1/premiumIndex?symbol=${symbol}`),
@@ -813,7 +848,8 @@ async function fetchLiveDerivatives(symbol: string): Promise<any> {
   let largeBuyVol = 0, largeSellVol = 0, largeBuyCount = 0, largeSellCount = 0;
   if (fr && fr.length) fundingRate = parseFloat(fr[0].fundingRate) * 100;
   if (tlsp && tlsp.length) topTraderLongPct = parseFloat(tlsp[0].longAccount) * 100;
-  if (tls && tls.length) { takerBuyVol = parseFloat(tls[0].buyVol); takerSellVol = parseFloat(tls[0].sellVol); takerRatio = parseFloat(tls[0].buySellRatio); }
+  const tk = takerFromClosedKline(tls, takerWindow);
+  if (tk) { takerBuyVol = tk.buyVol; takerSellVol = tk.sellVol; takerRatio = tk.ratio; }
   if (oih && oih.length) openInterest = parseFloat(oih[0].sumOpenInterest);
   if (glsa && glsa.length) longPct = parseFloat(glsa[0].longAccount) * 100;
   if (pi) {
@@ -831,7 +867,7 @@ async function fetchLiveDerivatives(symbol: string): Promise<any> {
       if (t.m) { largeSellVol += notional; largeSellCount++; } else { largeBuyVol += notional; largeBuyCount++; }
     }
   }
-  return { fundingRate, openInterest, topTraderLongPct, takerBuyVol, takerSellVol, takerRatio, longPct, markPrice, indexPrice, basisPct, largeBuyVol, largeSellVol, largeBuyCount, largeSellCount };
+  return { fundingRate, openInterest, topTraderLongPct, takerBuyVol, takerSellVol, takerRatio, takerWindow, longPct, markPrice, indexPrice, basisPct, largeBuyVol, largeSellVol, largeBuyCount, largeSellCount };
 }
 
 /** Thrown when EVERY asset failed with an error — a systemic outage, not a quiet market. */
@@ -4352,7 +4388,7 @@ async function computeSymbolPredictions(
   // notification-dedup invariants. Capped to stay under Binance's per-IP rate limit on the single
   // VPN exit. On warm passes _stale is empty, so this is a no-op.
   const _stale = allSymbols.filter(s => s.endsWith('USDT')).filter(s => {
-    const e = derivLiveMap[s]; return !e || (Date.now() - (e.ts || 0)) >= 300_000;
+    return !derivCacheFresh(derivLiveMap[s], Date.now());
   });
   if (_stale.length) {
     await mapLimit(_stale, 5, async (sym) => {
@@ -4457,7 +4493,7 @@ async function computeSymbolPredictions(
         // values + downstream signal/archive computation are identical either way.
         let largeBuyCount = 0, largeSellCount = 0;
         const _dl = derivLiveMap[symbol];
-        if (_dl && (Date.now() - (_dl.ts || 0)) < 300_000) {
+        if (derivCacheFresh(_dl, Date.now())) {
           fundingRate = _dl.fundingRate; openInterest = _dl.openInterest;
           topTraderLongPct = _dl.topTraderLongPct; takerBuyVol = _dl.takerBuyVol;
           takerSellVol = _dl.takerSellVol; takerRatio = _dl.takerRatio;
