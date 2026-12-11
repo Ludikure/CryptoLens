@@ -367,6 +367,7 @@ v14 stocks (252,215 bars, 57.0% baseline goodR; calibration floor 0.3193 — no 
 | `ml-training/retrain_v15.py` | v15 retrain test (`verify` / `run`): Python port of `ml-predict.ts` (must reproduce `drift-auc.ts` first), candidate vs shipped v14 on a held-out window with a day-cluster bootstrap, stages to `models_v15/` only on PASS. 2026-12-08: FAIL. See `docs/research/ml-v15-retrain-2026-12.md` |
 | `ml-training/bookdepth_backfill.py` | Binance Vision futures `bookDepth` → one row per symbol per UTC day (median bid/ask notional within ±1..5%, imbalance at 1% / 5%), 2023-01-01 onward, parsed in memory → `flow_data/ext/bookdepth/` (gitignored). PEPE reads `1000PEPEUSDT` |
 | `ml-training/retrain_v16.py` | v16 test (`selftest` / `run`): v14's config with vs without five lagged depth features, three walk-forward folds, day-cluster bootstrap; reuses `retrain_v15`'s evaluator port. 2026-12-08: NOT INFORMATIVE. See `docs/research/ml-v16-depth-taker.md` |
+| `ml-training/no_stop_sizing.py` | No stop + size by the trailing-year 99th-percentile adverse move vs the stop, per unit of worst-case risk (`check` / `run`), on the scanner/bot shorts and the app's envelope setups through `_payoff` — NOT SUPPORTED on the bot (+0.014 vs +0.198 RU), INCONCLUSIVE on the app. See `docs/research/no-stop-sizing.md` |
 | `ml-training/calibrate_horizon.py` | 72h persistence retrain — writes worker `ml-model-{market}-h72t25.json` DIRECTLY (running it IS shipping) |
 | `ml-training/train_tail_head.py` | Tail head (crypto big-move) — embeds `heads.tail` into the shipped ml-model-crypto.json; run AFTER the main --ship |
 | `ml-training/calibrate_v13_stocks.py` / `calibrate_v11_crypto.py` / `calibrate_v12_stocks.py` | Predecessor scripts (kept for reference) |
@@ -663,6 +664,26 @@ remains:
 Reverse-chronological log of major architectural changes. New sessions should scan from the top — most recent context is most relevant for understanding the current system state.
 
 Entries before 2026-08-26 are in [docs/decisions-archive.md](docs/decisions-archive.md), newest first, continuing where this log stops. They were moved on 2026-09-18 because this file is loaded whole into every session, and at 368 KB it no longer fit a local model's window.
+
+### 2026-12-11 — "No stop, control the size instead" tested: on the bot's trades it keeps ~7% of the profit at the same risk
+
+User, after a YouTube video arguing against stop losses: *"Test it."* Pre-declared at `f1d1b19`
+(`docs/research/no-stop-sizing.md`), no amendments. Same entries and targets through `_payoff`, the
+stop removed, each no-stop position sized by the symbol's trailing-year 99th-percentile adverse move
+over the hold (W) instead of the stop distance; judged per unit of worst-case risk (RU).
+
+- **Bot shorts (57,085 out-of-fold scanner proposals, 1 ATR / 5R / 72h): RU +0.198 with the stop vs
+  +0.014 without, Δ −0.184 [−0.335, −0.027], 1/11 half-years → NOT SUPPORTED.** Per trade in percent of
+  price the two are equal (+0.38% / +0.42%); W is 14.9× the stop (19% BTC, 35% alts over 72h), so the
+  stop buys ~15× the position (41% vs 2.9% of equity per 1% of risk). 0.05R stop slippage or the bot's
+  four coins alone put the CI's upper edge at +0.007 / +0.012.
+- **App setups: INCONCLUSIVE both sides.** The 4 ATR LONG stop does cut winners in price terms (+0.55%
+  vs +0.17% per trade, CI clear; +2.8% held 30 days), worth +0.03 / +0.05 RU, CIs spanning zero, on
+  survivor-only coins.
+- **No-stop shorts held 30 days broke their own sizing:** worst trade −10.4 RU, worst week −2.0 RU per
+  trade, against −1.43 R / −1.16 R with the stop.
+
+Predictions: 1 held, 2 half, 3 failed. **No code change**; the bot's and the app's stops stay.
 
 ### 2026-12-08b — Order-book depth adds nothing to the crypto model (v16); the taker ratio is now the same quantity in training and serving
 

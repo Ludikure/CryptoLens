@@ -35,6 +35,7 @@ for the graph/backlink view). Links use `[[note-name]]` wikilink syntax.
 
 ### ML models
 - [[ml-model-versions]] — v11 crypto / v13 stock, reliability tables, the "own-data" trap.
+- [[no-stop-sizing]] — no stop, position sized by the worst 3-day move, vs the stop at equal worst-case risk: bot shorts +0.014 vs +0.198 per unit of risk, NOT SUPPORTED; app setups INCONCLUSIVE (2026-12-11).
 - [[ml-v16-depth-taker]] — daily order-book depth (lagged 2 days) as five extra features: ΔAUC −0.0012 [−0.0031, +0.0005], NOT INFORMATIVE; taker ratio now from 4h futures klines in training (2026-12-08).
 - [[ml-v15-retrain-2026-12]] — v15 retrain (v14 config on data to 2026-09-29) vs v14 on Oct–Dec 2026: −0.0085 AUC, FAIL; fresh months add +0.002. v14 stays (2026-12-08).
 - [[ml-additive-heads]] — meta / quantile / conformal / direction heads; phase experiments.

@@ -5,6 +5,21 @@ re-proposing anything** — "did we try X?" lives here. Methodology for all of t
 [[edge-methodology]]. When something here gets revived and works, move it to its own note
 and link back.
 
+## Trade without a stop and control risk by position size instead — REJECTED on the bot's trades 2026-12-11
+[[no-stop-sizing]], pre-declared `f1d1b19`, from a YouTube video. Same entries and targets, stop removed,
+each position sized by the symbol's trailing-year 99th-percentile adverse move (W) instead of the stop
+distance; compared per unit of worst-case risk (RU).
+```
+bot shorts (1 ATR / 5R)   RU stop +0.198  no stop +0.014  Δ -0.184 [-0.335, -0.027]  1/11 half-years
+                          per trade, % of price: +0.38% vs +0.42% (same); W / stop 14.9x
+app LONG (4 ATR / 1.5R)   Δ +0.029 [-0.013, +0.070] INCONCLUSIVE; per trade +0.55% vs +0.17% (CI clear)
+app SHORT (2 ATR / 1.5R)  Δ -0.006 [-0.075, +0.062] INCONCLUSIVE
+no-stop shorts held 30d   worst trade -10.4 RU, worst week -2.0 RU per trade (stop: -1.43 R, -1.16 R)
+```
+The stop does not cost the trade anything; it buys ~15x the position for the same worst case. The one
+real effect: the app's 4 ATR LONG stop cuts winners in % of price, which per unit of risk is a wash
+and is flattered by survivor-only coins. Don't re-propose "no stop, size small" for the bot's shorts.
+
 ## Daily order-book depth (Vision bookDepth, lagged 2 days) as crypto-model features (v16) — REJECTED 2026-12-08
 [[ml-v16-depth-taker]], pre-declared `ab50e8a`. v14's exact configuration (B) vs the same plus five depth
 features (D: log depth within ±1% / ±5%, imbalance at 1% / 5%, depth vs its 30-day median), three
